@@ -1,0 +1,81 @@
+name: Authored cloth arm surface
+
+on:
+  pull_request:
+    paths:
+      - 'packages/meshvenn_humanoid/**'
+      - 'scripts/*cloth*'
+      - 'example/v2/modular/StytchDummyCloth*/**'
+      - 'implementations/glb_export/**'
+      - 'implementations/authored_source.py'
+      - 'operators/modular_*.py'
+      - '.github/workflows/cloth_arm_surface.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/meshvenn_humanoid/**'
+      - 'scripts/*cloth*'
+      - 'example/v2/modular/StytchDummyCloth*/**'
+      - 'implementations/glb_export/**'
+      - 'implementations/authored_source.py'
+      - 'operators/modular_*.py'
+      - '.github/workflows/cloth_arm_surface.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloth-arm-surface-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  surface:
+    name: Authored arm source, native rig and portable export
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pure authoring and immutable-loop regressions
+        env:
+          PYTHONPATH: packages/meshvenn_humanoid/src
+        run: python -m unittest discover -s packages/meshvenn_humanoid/tests -v
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: .blender
+          key: blender-linux-x64-5.2.1
+      - name: Download Blender
+        if: steps.blender.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .blender
+          curl --fail --show-error --location --retry 5 --retry-all-errors \
+            --connect-timeout 20 --max-time 600 --output "${RUNNER_TEMP}/blender.tar.xz" \
+            https://download.blender.org/release/Blender5.2/blender-5.2.1-linux-x64.tar.xz
+          xz --test "${RUNNER_TEMP}/blender.tar.xz"
+          tar -xJf "${RUNNER_TEMP}/blender.tar.xz" -C .blender --strip-components=1
+      - name: Reopen authored source, compare authority and re-export
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_cloth_arm_surface.py --
+          --fixture example/v2/modular/StytchDummyClothArms --output output/cloth-arm-source
+      - name: Render intentional shape change with direct LBS normals
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/render_cloth_surface.py --
+          --reference example/v2/modular/StytchDummyCloth/character.glb
+          --candidate example/v2/modular/StytchDummyClothArms/character.glb
+          --output output/cloth-arm-renders
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authored-cloth-arm-evidence
+          path: |
+            output/cloth-arm-source/
+            output/cloth-arm-renders/
+          if-no-files-found: warn

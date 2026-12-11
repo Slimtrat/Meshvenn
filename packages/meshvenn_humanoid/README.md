@@ -20,3 +20,19 @@ For an embedded engine or agent, construct `HumanoidLoop(trusted_port, workspace
 The profile does not claim general humanoid recognition, aesthetic quality, watertightness or Stytch acceptance. Its surface/appearance reports can expose unresolved findings; successful deformation checks are not a general character certificate. Unsupported animated, constrained, non-native or ambiguous sources are retained without an inferred repair. Stronger visual/topology policies require their own measured criteria and regeneration ports; they must not be silently treated as passing.
 
 Run tests with `python -m unittest discover -s packages/meshvenn_humanoid/tests`. Real Blender/GLB regeneration and pipeline integration are exercised separately on the pinned generated dummy fixture. The fixture is not a known 3D ground truth.
+
+`surface.round_arm_sections` is a separate, explicit source-authoring operation.
+It consumes whole-face anatomical ownership and native three-segment arm chains,
+reduces excessive front/back depth and can curve overly flat side panels. Native
+front is -Y, up is Z; approximately horizontal rest arms are required. Shared
+boundaries and all non-arm vertices are protected. The helper is standard-library
+only and returns new points plus measurements; it does not edit the caller's
+input, rig, weights, UVs or materials. Its aspect/contour parameters are authoring
+choices, not camera-calibrated reconstruction or anatomical recognition.
+
+This operation is **not** silently enabled in the weight regeneration supervisor.
+That supervisor's unchanged-geometry policy and frozen limits remain intact.
+An intentional surface variant needs new ownership fingerprints, sockets, source
+identity, export/reimport checks and independent consumer qualification. The
+cloth example authoring and reproduction commands are documented in
+`docs/cloth-arm-surface.md` at the repository root.
