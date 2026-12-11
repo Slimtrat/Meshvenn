@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "asset_id": "stytch-dummy-cloth-arms-v3",
+  "variant": "rounded-contour-105-050",
+  "sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "editable_source_sha256": "342bd3dec7c097b909846298597e2f8d1857a27c8e55531063daa75bf1a890e6",
+  "source_authoring_revision": "96a72eb28d34ea243a9e1aa3f39bba1c4d7585d1",
+  "engine_revision": "7b79cb5ade3ca08cb0c415f7cece07a993a088a1",
+  "reference_glb_sha256": "2df4fcf7d51efb20fe91d75975f8b61fdf4194ca122fdcbeaab65cfb74b97c29",
+  "reference_source_sha256": "5cd525a32008ca0b9b5c92562cc4c7bc8d22baf2562fd368332b875b015e207d",
+  "license": "GPL-3.0-or-later",
+  "license_authority": "Repository declaration retained from existing source; no new blanket grant over generated inputs or consumer distribution asserted",
+  "explicit_asset_license_grant_recorded": false,
+  "consumer_license_review": "pending",
+  "source_images_changed": false,
+  "weights_uv_rest_rig_changed": false,
+  "geometry_changed_intentionally": true,
+  "consumer_status": "received-only-not-consumer-qualified",
+  "selected": false,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "collision_proxies": null,
+  "publication_authorization": {
+    "recorded": true,
+    "date": "2026-12-11",
+    "destination_public_repository": "Slimtrat/Meshvenn",
+    "scope": [
+      "GLB",
+      "Blender source",
+      "embedded textures",
+      "derived evidence"
+    ],
+    "user_confirmation": "Oui, publier le bundle complet",
+    "consumer_or_license_admission_changed": false
+  }
+}

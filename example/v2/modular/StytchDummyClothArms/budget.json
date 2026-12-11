@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "max_triangles": 18000,
+  "max_source_displacement_m": 0.1,
+  "max_front_projection_error_m": 0.001,
+  "max_height_error_m": 1e-07,
+  "max_protected_vertex_changes": 0,
+  "max_distal_section_ratio": 1.4,
+  "native_limits": {
+    "source_structure_changes": [
+      "max",
+      0.0
+    ],
+    "invalid_weights": [
+      "max",
+      0.0
+    ],
+    "export_failures": [
+      "max",
+      0.0
+    ],
+    "appearance_transport_changes": [
+      "max",
+      0.0
+    ],
+    "rest_position_error": [
+      "max",
+      2e-05
+    ],
+    "proximal_link_error": [
+      "max",
+      0.01
+    ],
+    "distal_link_error": [
+      "max",
+      0.01
+    ],
+    "protected_elbow_error": [
+      "max",
+      0.001
+    ],
+    "shoulder_link_error": [
+      "max",
+      0.02
+    ],
+    "protected_shoulder_error": [
+      "max",
+      0.001
+    ],
+    "elbow_radius_retention": [
+      "min",
+      0.65
+    ],
+    "elbow_area_retention": [
+      "min",
+      0.05
+    ],
+    "elbow_inverted_area_fraction": [
+      "max",
+      0.0
+    ]
+  },
+  "scope": "Intentional source shape authoring; old LOD 5mm approximation budget is not reinterpreted or relaxed",
+  "target_ratio": 1.05,
+  "contour_strength": 0.5
+}
