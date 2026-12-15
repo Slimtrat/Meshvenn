@@ -26,6 +26,12 @@ from scripts.qualify_collision_proxies import cases, global_pose
 from scripts.cloth_replay_math import lbs
 from scripts.author_stytch_doll import source_snapshot
 from meshvenn_collision import digest, load_verified, write_new
+from scripts.collision_probe_sets import (
+    TRAINING_SET_ID,
+    continuous_training_cases,
+    fingerprint,
+)
+from scripts.collision_serialization import canonical_surface
 
 
 def transform_points(matrix, points):
@@ -77,6 +83,16 @@ def clipped_hull(constraints, reference, bone_rest, scale):
             + (POLICY["max_rest_hull_excess_m"] - 0.0005) / scale
             - float(normal @ origin)
         )
+        # A previous profile can already approach the 40mm limit. Preserve
+        # every parent constraint with 1um clearance, without raising that limit.
+        limit = max(limit, float(np.max(points @ local_normal)) + 1e-6 / scale)
+        maximum_limit = (
+            support
+            + (POLICY["max_rest_hull_excess_m"] - 1e-5) / scale
+            - float(normal @ origin)
+        )
+        if limit > maximum_limit:
+            raise ValueError("Parent constraint leaves no conservative clipping margin")
         if np.max(points @ local_normal) - limit > 1e-7:
             raise ValueError("Clipping would discard a source/feedback constraint")
         planes.append((*local_normal, -limit))
@@ -112,6 +128,9 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--geometry-deps", type=Path, required=True)
     p.add_argument(
+        "--probe-set", choices=("original22", "continuous222"), default="original22"
+    )
+    p.add_argument(
         "--feedback-radius-m", type=float, choices=(0.037, 0.032, 0.025), default=0.037
     )
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
@@ -119,6 +138,20 @@ def main():
     from scipy.spatial import ConvexHull
 
     a.output.mkdir(parents=True, exist_ok=False)
+    probes = list(
+        continuous_training_cases() if a.probe_set == "continuous222" else cases()
+    )
+    if a.probe_set == "continuous222":
+        dump(
+            a.output / "training-probes.json",
+            {
+                "id": TRAINING_SET_ID,
+                "sha256": fingerprint(probes),
+                "cases": [
+                    {"id": label, "rotations": rotations} for label, rotations in probes
+                ],
+            },
+        )
     dump(
         a.output / "budget.json",
         dict(
@@ -166,7 +199,7 @@ def main():
     }
     arrays = raw["arrays"]
     feedback_counts = {n: 0 for n in cohorts}
-    for label, rotations in cases():
+    for label, rotations in probes:
         if not rotations:
             continue
         world = global_pose(raw, rotations)
@@ -228,9 +261,16 @@ def main():
         f"stytch-doll-distal-pose-envelope-{round(a.feedback_radius_m*1000):02d}"
     )
     candidate["profile_version"] = 1
+    if a.probe_set == "continuous222":
+        candidate["profile_id"] += "-continuous222"
+        candidate["profile_version"] = 2
     candidate["authoring"][
         "recipe"
     ] = "frozen-cohort-region-pose-feedback-rest-clipped-v1"
+    if a.probe_set == "continuous222":
+        candidate["authoring"][
+            "recipe"
+        ] = "frozen-cohort-continuous222-feedback-rest-clipped-q6-v2"
     results = []
     for proxy in candidate["proxies"]:
         name = proxy["bone"]
@@ -258,6 +298,8 @@ def main():
             )
             raise
         offset = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, *center.tolist()]
+        if a.probe_set == "continuous222":
+            offset, shape["points"] = canonical_surface(offset, shape["points"])
         proxy["bone_local_transform"], proxy["shape"] = offset, shape
         old_volume = float(base_hulls[name].volume)
         new_volume = float(ConvexHull(np.array(shape["points"])).volume)
@@ -285,6 +327,9 @@ def main():
             "feedback_radius_m": a.feedback_radius_m,
             "policy": POLICY,
             "bones": results,
+            "training_probe_set": a.probe_set,
+            "training_probe_count": len(probes),
+            "training_probe_sha256": fingerprint(probes),
             "cohorts_unchanged": True,
             "scope": "Only public native training probes; no held-out pose feedback, source/weights/rig/threshold edits or consumer admission",
         },

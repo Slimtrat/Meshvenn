@@ -22,5 +22,7 @@ tests/fixtures/diagnostics/provider-attempt-v1/** -text
 tests/fixtures/diagnostics/provider-authoring-v1/build_diagnostic_reference.py text eol=lf
 tests/fixtures/character-quality/*.json text eol=lf
 # Keep the generated humanoid inputs bound to their original byte fingerprints.
+# Collision receipts bind exact JSON bytes on Windows and Linux too.
+example/v2/collision/**/*.json text eol=lf
 example/v2/generated/StytchDummy8Views/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 example/v2/generated/StytchDummyCloth/*.json text eol=lf

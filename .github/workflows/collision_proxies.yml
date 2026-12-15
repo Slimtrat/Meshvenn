@@ -3,22 +3,28 @@ name: Bone-local collision export
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - 'packages/meshvenn_collision/**'
       - 'scripts/*collision*'
       - 'example/v2/collision/**'
       - 'example/v2/modular/StytchDollDistalChains/**'
       - 'implementations/glb_export/modular_gltf.py'
       - 'tests/blender_collision_feasibility.py'
+      - 'tests/test_collision_probe_sets.py'
+      - 'tests/test_collision_serialization.py'
       - '.github/workflows/collision_proxies.yml'
   push:
     branches: [main]
     paths:
+      - '.gitattributes'
       - 'packages/meshvenn_collision/**'
       - 'scripts/*collision*'
       - 'example/v2/collision/**'
       - 'example/v2/modular/StytchDollDistalChains/**'
       - 'implementations/glb_export/modular_gltf.py'
       - 'tests/blender_collision_feasibility.py'
+      - 'tests/test_collision_probe_sets.py'
+      - 'tests/test_collision_serialization.py'
       - '.github/workflows/collision_proxies.yml'
   workflow_dispatch:
 
@@ -46,9 +52,13 @@ jobs:
           python -m pip install --no-deps --find-links dist/collision meshvenn-collision
       - name: Validate actual bytes, anatomy, frames and float32 volume
         run: python -I -m unittest discover -s packages/meshvenn_collision/tests -v
+      - name: Freeze public probe identities and reject training/evaluation leakage
+        run: python -m unittest discover -s tests -p test_collision_probe_sets.py -v
+      - name: Reject native-coordinate rounding and vertex-order platform drift
+        run: python -m unittest discover -s tests -p test_collision_serialization.py -v
   producer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -140,6 +150,35 @@ jobs:
           .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
             --python scripts/qualify_collision_proxies.py -- --bundle output/collision-pose-1 \
             --output output/collision-pose-regenerated --geometry-deps tmp/geometry-deps
+      - name: Qualify denser fitted profile against unchanged source and rest budgets
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_collision_proxies.py --
+          --bundle example/v2/collision/StytchDollDistalChainsContinuous
+          --output output/collision-continuous-rest --geometry-deps tmp/geometry-deps
+      - name: Compare 222 training, 39 exposed development and 69 fresh probes
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_collision_pose_fit.py --
+          --reference example/v2/collision/StytchDollDistalChainsPoseFit
+          --candidate example/v2/collision/StytchDollDistalChainsContinuous
+          --probe-set continuous-v1 --output output/collision-continuous-dense
+          --geometry-deps tmp/geometry-deps
+      - name: Verify published profile and predecessor remain reproducible
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmp output/collision-pose-1/collision-proxies.json example/v2/collision/StytchDollDistalChainsPoseFit/collision-proxies.json
+          for n in 1 2; do
+            .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+              --python scripts/author_collision_pose_fit.py -- \
+              --reference example/v2/collision/StytchDollDistalChainsPoseFit --probe-set continuous222 \
+              --output "output/collision-continuous-$n" --geometry-deps tmp/geometry-deps
+          done
+          cmp output/collision-continuous-1/collision-proxies.json output/collision-continuous-2/collision-proxies.json
+          cmp output/collision-continuous-1/collision-proxies.json example/v2/collision/StytchDollDistalChainsContinuous/collision-proxies.json
+          cmp output/collision-continuous-1/face-ownership.json example/v2/collision/StytchDollDistalChains/face-ownership.json
+          cmp output/collision-continuous-1/training-probes.json example/v2/collision/StytchDollDistalChainsContinuous/training-probes.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

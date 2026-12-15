@@ -29,26 +29,7 @@ from scripts.audit_cloth_replay import evaluated_native
 from scripts.cloth_replay_math import lbs, summary
 from scripts.author_stytch_doll import source_snapshot
 from meshvenn_humanoid.blender.source import weights as source_weights
-
-
-def cases():
-    yield "rest", {}
-    for stem, axis, angles in (
-        ("upper_arm", "Z", (45, 90)),
-        ("forearm", "Z", (45, 90)),
-        ("thigh", "X", (45, 90)),
-        ("shin", "X", (45, 90)),
-        ("foot", "X", (30, 60)),
-    ):
-        for side in ("L", "R"):
-            for angle in angles:
-                yield f"{stem}.{side}-{angle}", {f"{stem}.{side}": (axis, angle)}
-    yield "compound", {
-        "forearm.L": ("Z", 90),
-        "upper_arm.R": ("Z", 45),
-        "thigh.L": ("X", 45),
-        "shin.L": ("X", 90),
-    }
+from scripts.collision_probe_sets import original_cases as cases
 
 
 def global_pose(raw, rotations):
