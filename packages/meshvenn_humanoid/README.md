@@ -36,3 +36,10 @@ An intentional surface variant needs new ownership fingerprints, sockets, source
 identity, export/reimport checks and independent consumer qualification. The
 cloth example authoring and reproduction commands are documented in
 `docs/cloth-arm-surface.md` at the repository root.
+
+`roundness.round_arm_panels` is the optional local follow-up for an already
+authored surface. It observes frozen rest sections, protects hands and shared
+seams, and returns a bounded Y-only edit plus section diagnostics. The selected
+cloth recipe uses a 20 mm incremental bound from 723A. It is separate from the
+weight supervisor and from artistic/consumer acceptance. See
+`docs/cloth-arm-roundness.md` and the labelled BA96 review bundle.

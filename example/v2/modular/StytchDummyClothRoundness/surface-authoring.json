@@ -1,0 +1,380 @@
+{
+  "policy": {
+    "schema_version": 1,
+    "max_triangles": 18000,
+    "max_source_displacement_m": 0.02,
+    "max_front_projection_error_m": 0.001,
+    "max_height_error_m": 1e-07,
+    "max_protected_vertex_changes": 0,
+    "max_distal_section_ratio": 1.4,
+    "native_limits": {
+      "source_structure_changes": [
+        "max",
+        0.0
+      ],
+      "invalid_weights": [
+        "max",
+        0.0
+      ],
+      "export_failures": [
+        "max",
+        0.0
+      ],
+      "appearance_transport_changes": [
+        "max",
+        0.0
+      ],
+      "rest_position_error": [
+        "max",
+        2e-05
+      ],
+      "proximal_link_error": [
+        "max",
+        0.01
+      ],
+      "distal_link_error": [
+        "max",
+        0.01
+      ],
+      "protected_elbow_error": [
+        "max",
+        0.001
+      ],
+      "shoulder_link_error": [
+        "max",
+        0.02
+      ],
+      "protected_shoulder_error": [
+        "max",
+        0.001
+      ],
+      "elbow_radius_retention": [
+        "min",
+        0.65
+      ],
+      "elbow_area_retention": [
+        "min",
+        0.05
+      ],
+      "elbow_inverted_area_fraction": [
+        "max",
+        0.0
+      ]
+    },
+    "scope": "New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
+    "min_mean_panel_excess_reduction": 0.1,
+    "panel_strength": 0.65
+  },
+  "reference_asset_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "reference_source_sha256": "342bd3dec7c097b909846298597e2f8d1857a27c8e55531063daa75bf1a890e6",
+  "shape": {
+    "algorithm": "owned-arm-panel-curvature-v4",
+    "strength": 0.65,
+    "max_displacement_m": 0.019999,
+    "protected_position_changes": 0,
+    "protected_vertices": 6157,
+    "regions": {
+      "left-arm": {
+        "changed_vertices": 1303,
+        "before_mean_excess85": 0.2062791169372579,
+        "after_mean_excess85": 0.1232181636223215,
+        "sections": [
+          {
+            "s": 0.12708845804027247,
+            "excess85": 0.25999711699993977,
+            "depth": 0.12316089567362846,
+            "after_ratio": 0.845408589307458
+          },
+          {
+            "s": 0.15139255453546124,
+            "excess85": 0.18444083340614847,
+            "depth": 0.11682311847586291,
+            "after_ratio": 0.8374460863399124
+          },
+          {
+            "s": 0.17569665103065002,
+            "excess85": 0.10797739965122259,
+            "depth": 0.12720984311507988,
+            "after_ratio": 0.9560942010049444
+          },
+          {
+            "s": 0.20000074752583877,
+            "excess85": 0.08718631382039027,
+            "depth": 0.12846400472431624,
+            "after_ratio": 0.9765417549725994
+          },
+          {
+            "s": 0.22430484402102754,
+            "excess85": 0.08430320513448507,
+            "depth": 0.13162533450831113,
+            "after_ratio": 0.9642879897309685
+          },
+          {
+            "s": 0.24860894051621632,
+            "excess85": 0.0878709026877126,
+            "depth": 0.1343474635762129,
+            "after_ratio": 0.9806186037765577
+          },
+          {
+            "s": 0.27291303701140507,
+            "excess85": 0.07729161779052013,
+            "depth": 0.1342728763227844,
+            "after_ratio": 0.9816415629783317
+          },
+          {
+            "s": 0.2972171335065938,
+            "excess85": 0.06372772968449264,
+            "depth": 0.1311854199857292,
+            "after_ratio": 0.9696119696545831
+          },
+          {
+            "s": 0.3215212300017826,
+            "excess85": 0.07314502543990505,
+            "depth": 0.12825655300182187,
+            "after_ratio": 0.9943085441735604
+          },
+          {
+            "s": 0.34582532649697134,
+            "excess85": 0.09925468477103833,
+            "depth": 0.12048666024737724,
+            "after_ratio": 0.9640675094961931
+          },
+          {
+            "s": 0.3701294229921601,
+            "excess85": 0.16847662487362702,
+            "depth": 0.11675145006313926,
+            "after_ratio": 0.9280526333990061
+          },
+          {
+            "s": 0.3944335194873489,
+            "excess85": 0.17153726547245413,
+            "depth": 0.09735178415494158,
+            "after_ratio": 0.7601127235825116
+          },
+          {
+            "s": 0.41873761598253767,
+            "excess85": 0.11873376254394478,
+            "depth": 0.1229903897188496,
+            "after_ratio": 1.003738787810243
+          },
+          {
+            "s": 0.4430417124777264,
+            "excess85": 0.14111180843662013,
+            "depth": 0.1337414952232852,
+            "after_ratio": 1.0018140055334215
+          }
+        ]
+      },
+      "right-arm": {
+        "changed_vertices": 1276,
+        "before_mean_excess85": 0.1405829375931755,
+        "after_mean_excess85": 0.10626423690250011,
+        "sections": [
+          {
+            "s": 0.12759487718308515,
+            "excess85": 0.2519798747513039,
+            "depth": 0.14271174076225426,
+            "after_ratio": 1.0003899687821012
+          },
+          {
+            "s": 0.1516346524389874,
+            "excess85": 0.15195473007341503,
+            "depth": 0.11863775424063491,
+            "after_ratio": 0.8637518881881432
+          },
+          {
+            "s": 0.17567442769488964,
+            "excess85": 0.08932578319679271,
+            "depth": 0.1305786288892748,
+            "after_ratio": 0.9637005577720663
+          },
+          {
+            "s": 0.1997142029507919,
+            "excess85": 0.06856100011880528,
+            "depth": 0.12966659008962075,
+            "after_ratio": 0.9763159531264034
+          },
+          {
+            "s": 0.22375397820669413,
+            "excess85": 0.0748884669320788,
+            "depth": 0.12641972311325106,
+            "after_ratio": 0.9757581562035281
+          },
+          {
+            "s": 0.24779375346259638,
+            "excess85": 0.07250621771371618,
+            "depth": 0.12197518200336882,
+            "after_ratio": 0.9952686966920605
+          },
+          {
+            "s": 0.27183352871849864,
+            "excess85": 0.06342440994688661,
+            "depth": 0.11963904893448779,
+            "after_ratio": 0.9869024498718693
+          },
+          {
+            "s": 0.29587330397440087,
+            "excess85": 0.043458629645846354,
+            "depth": 0.11697999285737379,
+            "after_ratio": 0.972238893010675
+          },
+          {
+            "s": 0.31991307923030315,
+            "excess85": 0.0561961437938453,
+            "depth": 0.11505314463032862,
+            "after_ratio": 0.9647256053217972
+          },
+          {
+            "s": 0.3439528544862054,
+            "excess85": 0.12367745024306956,
+            "depth": 0.11354146530080172,
+            "after_ratio": 0.9695997135203747
+          },
+          {
+            "s": 0.36799262974210767,
+            "excess85": 0.0971419615594353,
+            "depth": 0.11296689327292003,
+            "after_ratio": 0.9530606253560274
+          },
+          {
+            "s": 0.3920324049980099,
+            "excess85": 0.16488851790167475,
+            "depth": 0.11054197289514842,
+            "after_ratio": 0.9006095326029183
+          },
+          {
+            "s": 0.4160721802539121,
+            "excess85": 0.11309211887042704,
+            "depth": 0.11626959214979114,
+            "after_ratio": 0.941183411897621
+          },
+          {
+            "s": 0.44011195550981436,
+            "excess85": 0.1166040118877048,
+            "depth": 0.12139249311812904,
+            "after_ratio": 1.0020159291775126
+          }
+        ]
+      }
+    },
+    "scope": "Local intentional rest shape; unchanged X/Z, hand vertices, shared seams, weights, topology, rig and UVs"
+  },
+  "max_displacement_m": 0.019999001175165176,
+  "max_front_projection_error_m": 0.0,
+  "max_height_error_m": 0.0,
+  "unexpected_authority_changes": [],
+  "native_profile": {
+    "proximal_link_error": 0.000189493511254088,
+    "distal_link_error": 1.7224495579556381e-06,
+    "protected_elbow_error": 0.0,
+    "shoulder_link_error": 1.5298419654045957e-06,
+    "protected_shoulder_error": 0.0,
+    "elbow_radius_retention": 0.7126297265860051,
+    "elbow_area_retention": 0.17018407726326967,
+    "elbow_inverted_area_fraction": 0.0
+  },
+  "native_evidence": {
+    "probes": [
+      {
+        "bone": "forearm.L",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.7107428216587087e-06,
+        "proximal_error": 0.0,
+        "radius_retention": 0.925121625066253,
+        "area_retention": 0.6359389302050501,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "forearm.L",
+        "degrees": 90,
+        "protected_error": 0.0,
+        "distal_error": 1.209441654051789e-06,
+        "proximal_error": 0.0,
+        "radius_retention": 0.7126297265860051,
+        "area_retention": 0.17913300743873883,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "upper_arm.L",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.5298419654045957e-06,
+        "proximal_error": 5.495139587853425e-07
+      },
+      {
+        "bone": "upper_arm.L",
+        "degrees": 70,
+        "protected_error": 0.0,
+        "distal_error": 1.1554411539400677e-06,
+        "proximal_error": 7.035349318436687e-07
+      },
+      {
+        "bone": "forearm.R",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.466711722704222e-06,
+        "proximal_error": 0.00010245200045467451,
+        "radius_retention": 0.9251606717813445,
+        "area_retention": 0.6279080361621123,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "forearm.R",
+        "degrees": 90,
+        "protected_error": 0.0,
+        "distal_error": 1.7224495579556381e-06,
+        "proximal_error": 0.000189493511254088,
+        "radius_retention": 0.7127951406271588,
+        "area_retention": 0.17018407726326967,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "upper_arm.R",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.3618223193749722e-06,
+        "proximal_error": 6.661868790477586e-07
+      },
+      {
+        "bone": "upper_arm.R",
+        "degrees": 70,
+        "protected_error": 0.0,
+        "distal_error": 1.0640788513186457e-06,
+        "proximal_error": 6.640275292230365e-07
+      }
+    ],
+    "rest_restore_error": 0.0,
+    "region_counts": {
+      "L": {
+        "proximal": 211,
+        "shoulder_rigid": 25,
+        "distal": 627,
+        "ring": 241,
+        "protected": 4321
+      },
+      "R": {
+        "proximal": 202,
+        "shoulder_rigid": 26,
+        "distal": 655,
+        "ring": 230,
+        "protected": 4299
+      }
+    }
+  },
+  "failed_native_checks": {},
+  "checks": {
+    "authority_preserved": true,
+    "triangle_budget": true,
+    "source_displacement": true,
+    "front_projection": true,
+    "height": true,
+    "protected_vertices": true,
+    "arm_sections": true,
+    "native_profile": true,
+    "panel_roundness": true
+  },
+  "passed": true,
+  "visual_acceptance": false,
+  "consumer_admission": false
+}

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "reference_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "trials": [
+    {
+      "artifact_sha256": "8989090119b8367d6f65a32cd726c6e3ff1265e042612ff385e6d97bde79d607",
+      "source_sha256": "493aa67b23c72e220cc89cef25bb866125bcea2fce7313124afaa6ce4275d2d2",
+      "formula": "Corner-only inward ellipse excess clipping",
+      "status": "retained-not-selected: central panels still flat",
+      "policy": {
+        "schema_version": 1,
+        "max_triangles": 18000,
+        "max_source_displacement_m": 0.02,
+        "max_front_projection_error_m": 0.001,
+        "max_height_error_m": 1e-07,
+        "max_protected_vertex_changes": 0,
+        "max_distal_section_ratio": 1.4,
+        "native_limits": {
+          "source_structure_changes": [
+            "max",
+            0.0
+          ],
+          "invalid_weights": [
+            "max",
+            0.0
+          ],
+          "export_failures": [
+            "max",
+            0.0
+          ],
+          "appearance_transport_changes": [
+            "max",
+            0.0
+          ],
+          "rest_position_error": [
+            "max",
+            2e-05
+          ],
+          "proximal_link_error": [
+            "max",
+            0.01
+          ],
+          "distal_link_error": [
+            "max",
+            0.01
+          ],
+          "protected_elbow_error": [
+            "max",
+            0.001
+          ],
+          "shoulder_link_error": [
+            "max",
+            0.02
+          ],
+          "protected_shoulder_error": [
+            "max",
+            0.001
+          ],
+          "elbow_radius_retention": [
+            "min",
+            0.65
+          ],
+          "elbow_area_retention": [
+            "min",
+            0.05
+          ],
+          "elbow_inverted_area_fraction": [
+            "max",
+            0.0
+          ]
+        },
+        "scope": "New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
+        "min_mean_panel_excess_reduction": 0.1,
+        "panel_strength": 0.65
+      },
+      "max_displacement_m": 0.019999001175165176,
+      "region_metrics": {
+        "left-arm": {
+          "before_mean_excess85": 0.2062791169372579,
+          "after_mean_excess85": 0.1234627208243531
+        },
+        "right-arm": {
+          "before_mean_excess85": 0.1405829375931755,
+          "after_mean_excess85": 0.11074761615050674
+        }
+      },
+      "source_checks": {
+        "authority_preserved": true,
+        "triangle_budget": true,
+        "source_displacement": true,
+        "front_projection": true,
+        "height": true,
+        "protected_vertices": true,
+        "arm_sections": true,
+        "native_profile": true,
+        "panel_roundness": true
+      }
+    },
+    {
+      "artifact_sha256": "987de85f316f5095abfe2897ec0f41f03ee05c2754273e89e76677a4bc8505c4",
+      "source_sha256": "03e94ef7e7dd1bf5c5c5bf603fdc8fbe1d9db61d5bb255dea90256d6c804314b",
+      "formula": "Shrink-only transverse curvature",
+      "status": "retained-not-selected: shallow dents retained; lower shape score alone insufficient",
+      "policy": {
+        "schema_version": 1,
+        "max_triangles": 18000,
+        "max_source_displacement_m": 0.02,
+        "max_front_projection_error_m": 0.001,
+        "max_height_error_m": 1e-07,
+        "max_protected_vertex_changes": 0,
+        "max_distal_section_ratio": 1.4,
+        "native_limits": {
+          "source_structure_changes": [
+            "max",
+            0.0
+          ],
+          "invalid_weights": [
+            "max",
+            0.0
+          ],
+          "export_failures": [
+            "max",
+            0.0
+          ],
+          "appearance_transport_changes": [
+            "max",
+            0.0
+          ],
+          "rest_position_error": [
+            "max",
+            2e-05
+          ],
+          "proximal_link_error": [
+            "max",
+            0.01
+          ],
+          "distal_link_error": [
+            "max",
+            0.01
+          ],
+          "protected_elbow_error": [
+            "max",
+            0.001
+          ],
+          "shoulder_link_error": [
+            "max",
+            0.02
+          ],
+          "protected_shoulder_error": [
+            "max",
+            0.001
+          ],
+          "elbow_radius_retention": [
+            "min",
+            0.65
+          ],
+          "elbow_area_retention": [
+            "min",
+            0.05
+          ],
+          "elbow_inverted_area_fraction": [
+            "max",
+            0.0
+          ]
+        },
+        "scope": "New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
+        "min_mean_panel_excess_reduction": 0.1,
+        "panel_strength": 0.65
+      },
+      "max_displacement_m": 0.019999001175165176,
+      "region_metrics": {
+        "left-arm": {
+          "before_mean_excess85": 0.2062791169372579,
+          "after_mean_excess85": 0.08793473283543843
+        },
+        "right-arm": {
+          "before_mean_excess85": 0.1405829375931755,
+          "after_mean_excess85": 0.08581538159212558
+        }
+      },
+      "source_checks": {
+        "authority_preserved": true,
+        "triangle_budget": true,
+        "source_displacement": true,
+        "front_projection": true,
+        "height": true,
+        "protected_vertices": true,
+        "arm_sections": true,
+        "native_profile": true,
+        "panel_roundness": true
+      }
+    },
+    {
+      "artifact_sha256": "ba96ae99448886973ffe115228a4063af73d1cb01c4803f444cc679529c980f7",
+      "source_sha256": "7613d77f5d4585b4856b8bf08e575c508be1e106ef613111570361631ed1a3eb",
+      "formula": "Smooth odd monotone section-depth map",
+      "status": "selected-for-producer-review",
+      "policy": {
+        "schema_version": 1,
+        "max_triangles": 18000,
+        "max_source_displacement_m": 0.02,
+        "max_front_projection_error_m": 0.001,
+        "max_height_error_m": 1e-07,
+        "max_protected_vertex_changes": 0,
+        "max_distal_section_ratio": 1.4,
+        "native_limits": {
+          "source_structure_changes": [
+            "max",
+            0.0
+          ],
+          "invalid_weights": [
+            "max",
+            0.0
+          ],
+          "export_failures": [
+            "max",
+            0.0
+          ],
+          "appearance_transport_changes": [
+            "max",
+            0.0
+          ],
+          "rest_position_error": [
+            "max",
+            2e-05
+          ],
+          "proximal_link_error": [
+            "max",
+            0.01
+          ],
+          "distal_link_error": [
+            "max",
+            0.01
+          ],
+          "protected_elbow_error": [
+            "max",
+            0.001
+          ],
+          "shoulder_link_error": [
+            "max",
+            0.02
+          ],
+          "protected_shoulder_error": [
+            "max",
+            0.001
+          ],
+          "elbow_radius_retention": [
+            "min",
+            0.65
+          ],
+          "elbow_area_retention": [
+            "min",
+            0.05
+          ],
+          "elbow_inverted_area_fraction": [
+            "max",
+            0.0
+          ]
+        },
+        "scope": "New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
+        "min_mean_panel_excess_reduction": 0.1,
+        "panel_strength": 0.65
+      },
+      "max_displacement_m": 0.019999001175165176,
+      "region_metrics": {
+        "left-arm": {
+          "before_mean_excess85": 0.2062791169372579,
+          "after_mean_excess85": 0.1232181636223215
+        },
+        "right-arm": {
+          "before_mean_excess85": 0.1405829375931755,
+          "after_mean_excess85": 0.10626423690250011
+        }
+      },
+      "source_checks": {
+        "authority_preserved": true,
+        "triangle_budget": true,
+        "source_displacement": true,
+        "front_projection": true,
+        "height": true,
+        "protected_vertices": true,
+        "arm_sections": true,
+        "native_profile": true,
+        "panel_roundness": true
+      }
+    }
+  ],
+  "scope": "Retained manual source-authoring trials. No consumer/art acceptance or new licence grant."
+}

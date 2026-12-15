@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "asset_id": "stytch-dummy-cloth-arms-v4",
+  "variant": "panel-roundness-065",
+  "sha256": "ba96ae99448886973ffe115228a4063af73d1cb01c4803f444cc679529c980f7",
+  "editable_source_sha256": "7613d77f5d4585b4856b8bf08e575c508be1e106ef613111570361631ed1a3eb",
+  "source_authoring_revision": "eb40d4ff394bbddf942d8a0cdb5d933d7643eb8b",
+  "engine_revision": "9dd29e7efd27e8070b3149931f5ce5407edf6725",
+  "reference_glb_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "reference_source_sha256": "342bd3dec7c097b909846298597e2f8d1857a27c8e55531063daa75bf1a890e6",
+  "pose_reference_asset_sha256": "2df4fcf7d51efb20fe91d75975f8b61fdf4194ca122fdcbeaab65cfb74b97c29",
+  "license": "GPL-3.0-or-later",
+  "license_authority": "Repository declaration retained from existing source; no new blanket grant over generated inputs or consumer distribution asserted",
+  "explicit_asset_license_grant_recorded": false,
+  "consumer_license_review": "pending",
+  "source_images_changed": false,
+  "weights_uv_rest_rig_changed": false,
+  "geometry_changed_intentionally": true,
+  "consumer_status": "producer-only-not-consumer-qualified",
+  "selected": false,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "collision_proxies": null,
+  "publication_authorization": {
+    "recorded": true,
+    "destination_public_repository": "Slimtrat/Meshvenn",
+    "parent_publication_authorization": {
+      "recorded": true,
+      "date": "2026-12-11",
+      "destination_public_repository": "Slimtrat/Meshvenn",
+      "scope": [
+        "GLB",
+        "Blender source",
+        "embedded textures",
+        "derived evidence"
+      ],
+      "user_confirmation": "Oui, publier le bundle complet",
+      "consumer_or_license_admission_changed": false
+    },
+    "continuation": {
+      "date": "2026-12-15",
+      "user_instruction": "ok on avance !",
+      "scope": "Continuation of #103 source improvements and merge-ready delivery, using the same already published source family and unchanged embedded maps"
+    },
+    "consumer_or_license_admission_changed": false
+  }
+}

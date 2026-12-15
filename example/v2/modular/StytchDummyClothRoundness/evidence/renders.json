@@ -1,0 +1,35 @@
+{
+  "policy": {
+    "min_front_silhouette_iou": 0.995,
+    "scope": "Intentional source arm depth change. Side/posed silhouette and shading deltas are reported, not passed off as unchanged-source LOD fidelity."
+  },
+  "views": [
+    {
+      "view": "front",
+      "silhouette_iou": 0.9999361280844813,
+      "interior_linear_rgb_rmse": 0.011604279279708862,
+      "intentional_shape_change": false
+    },
+    {
+      "view": "back",
+      "silhouette_iou": 0.9999786643908684,
+      "interior_linear_rgb_rmse": 0.01411950308829546,
+      "intentional_shape_change": true
+    },
+    {
+      "view": "side",
+      "silhouette_iou": 1.0,
+      "interior_linear_rgb_rmse": 0.005516648292541504,
+      "intentional_shape_change": true
+    },
+    {
+      "view": "elbow90",
+      "silhouette_iou": 0.9999482736324842,
+      "interior_linear_rgb_rmse": 0.010445775464177132,
+      "intentional_shape_change": true
+    }
+  ],
+  "passed": true,
+  "visual_acceptance": false,
+  "consumer_admission": false
+}

@@ -28,19 +28,13 @@ def motion(path, count):
         phase = i * 3 / count
         segment = int(phase)
         t = phase - segment
-        shoulder = (
-            (20 + 40 * math.sin(math.pi * t) ** 2)
-            if segment == 0
-            else (35 if segment == 1 else 45 + 15 * math.sin(math.tau * t))
-        )
+        # Every cycle starts/ends at the same pose with zero angular speed.
+        pulse = math.sin(math.pi * t) ** 2
+        shoulder = 20 + (15 if segment == 1 else 40) * pulse
         elbow = (
             0
             if segment == 0
-            else (
-                90 * math.sin(math.pi * t) ** 2
-                if segment == 1
-                else 45 + 30 * math.cos(math.tau * t)
-            )
+            else (90 * pulse if segment == 1 else 60 * math.sin(math.tau * t) ** 2)
         )
         palette = np.tile(np.eye(4), (18, 1, 1))
         for side, sign in (("L", 1), ("R", -1)):

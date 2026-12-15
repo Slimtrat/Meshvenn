@@ -3,6 +3,7 @@ name: Authored cloth arm surface
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - 'packages/meshvenn_humanoid/**'
       - 'scripts/*cloth*'
       - 'example/v2/modular/StytchDummyCloth*/**'
@@ -13,6 +14,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.gitattributes'
       - 'packages/meshvenn_humanoid/**'
       - 'scripts/*cloth*'
       - 'example/v2/modular/StytchDummyCloth*/**'
@@ -71,6 +73,27 @@ jobs:
           --reference example/v2/modular/StytchDummyCloth/character.glb
           --candidate example/v2/modular/StytchDummyClothArms/character.glb
           --output output/cloth-arm-renders
+      - name: Reopen local panel variant and independently compare protected source
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_cloth_arm_surface.py --
+          --fixture example/v2/modular/StytchDummyClothRoundness --output output/cloth-panel-source
+      - name: Render the new panel shape against its exact 723A parent
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/render_cloth_surface.py --
+          --reference example/v2/modular/StytchDummyClothArms/character.glb
+          --candidate example/v2/modular/StytchDummyClothRoundness/character.glb
+          --output output/cloth-panel-renders
+      - name: Install video encoder for the matched public native clip
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Replay public shoulder and elbow motion with direct LBS normals
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/render_cloth_motion.py --
+          --reference example/v2/modular/StytchDummyClothArms/character.glb
+          --candidate example/v2/modular/StytchDummyClothRoundness/character.glb
+          --frames 24 --ffmpeg /usr/bin/ffmpeg --output output/cloth-panel-motion
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,4 +101,7 @@ jobs:
           path: |
             output/cloth-arm-source/
             output/cloth-arm-renders/
+            output/cloth-panel-source/
+            output/cloth-panel-renders/
+            output/cloth-panel-motion/
           if-no-files-found: warn
