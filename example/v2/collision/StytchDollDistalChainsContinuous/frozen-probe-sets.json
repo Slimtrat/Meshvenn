@@ -1,0 +1,3345 @@
+{
+  "fresh": [
+    {
+      "id": "fresh-upper_arm.L-17",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.L-41",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.L-67",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.L-83",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.R-17",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.R-41",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.R-67",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-upper_arm.R-83",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.L-17",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.L-41",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.L-67",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.L-83",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.R-17",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.R-41",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.R-67",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-forearm.R-83",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.L-17",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.L-41",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.L-67",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.L-83",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.R-17",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.R-41",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.R-67",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-thigh.R-83",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.L-17",
+      "rotations": {
+        "shin.L": [
+          "X",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.L-41",
+      "rotations": {
+        "shin.L": [
+          "X",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.L-67",
+      "rotations": {
+        "shin.L": [
+          "X",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.L-83",
+      "rotations": {
+        "shin.L": [
+          "X",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.R-17",
+      "rotations": {
+        "shin.R": [
+          "X",
+          17
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.R-41",
+      "rotations": {
+        "shin.R": [
+          "X",
+          41
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.R-67",
+      "rotations": {
+        "shin.R": [
+          "X",
+          67
+        ]
+      }
+    },
+    {
+      "id": "fresh-shin.R-83",
+      "rotations": {
+        "shin.R": [
+          "X",
+          83
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.L-13",
+      "rotations": {
+        "foot.L": [
+          "X",
+          13
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.L-37",
+      "rotations": {
+        "foot.L": [
+          "X",
+          37
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.L-53",
+      "rotations": {
+        "foot.L": [
+          "X",
+          53
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.R-13",
+      "rotations": {
+        "foot.R": [
+          "X",
+          13
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.R-37",
+      "rotations": {
+        "foot.R": [
+          "X",
+          37
+        ]
+      }
+    },
+    {
+      "id": "fresh-foot.R-53",
+      "rotations": {
+        "foot.R": [
+          "X",
+          53
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-1",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          33.33333333333333
+        ],
+        "upper_arm.L": [
+          "Z",
+          45.0
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-1",
+      "rotations": {
+        "foot.L": [
+          "X",
+          15.0
+        ],
+        "shin.L": [
+          "X",
+          30.0
+        ],
+        "thigh.L": [
+          "X",
+          40.0
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-2",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          56.666666666666664
+        ],
+        "upper_arm.L": [
+          "Z",
+          27.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-2",
+      "rotations": {
+        "foot.L": [
+          "X",
+          25.0
+        ],
+        "shin.L": [
+          "X",
+          55.0
+        ],
+        "thigh.L": [
+          "X",
+          22.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-3",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          17.77777777777778
+        ],
+        "upper_arm.L": [
+          "Z",
+          62.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-3",
+      "rotations": {
+        "foot.L": [
+          "X",
+          35.0
+        ],
+        "shin.L": [
+          "X",
+          13.333333333333332
+        ],
+        "thigh.L": [
+          "X",
+          57.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-4",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          41.111111111111114
+        ],
+        "upper_arm.L": [
+          "Z",
+          18.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-4",
+      "rotations": {
+        "foot.L": [
+          "X",
+          45.0
+        ],
+        "shin.L": [
+          "X",
+          38.33333333333333
+        ],
+        "thigh.L": [
+          "X",
+          13.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-5",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          64.44444444444443
+        ],
+        "upper_arm.L": [
+          "Z",
+          53.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-5",
+      "rotations": {
+        "foot.L": [
+          "X",
+          7.0
+        ],
+        "shin.L": [
+          "X",
+          63.33333333333333
+        ],
+        "thigh.L": [
+          "X",
+          48.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-6",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          25.555555555555557
+        ],
+        "upper_arm.L": [
+          "Z",
+          36.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-6",
+      "rotations": {
+        "foot.L": [
+          "X",
+          17.0
+        ],
+        "shin.L": [
+          "X",
+          21.666666666666664
+        ],
+        "thigh.L": [
+          "X",
+          31.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.L-7",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          48.88888888888889
+        ],
+        "upper_arm.L": [
+          "Z",
+          71.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.L-7",
+      "rotations": {
+        "foot.L": [
+          "X",
+          27.0
+        ],
+        "shin.L": [
+          "X",
+          46.66666666666667
+        ],
+        "thigh.L": [
+          "X",
+          66.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-1",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          33.33333333333333
+        ],
+        "upper_arm.R": [
+          "Z",
+          45.0
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-1",
+      "rotations": {
+        "foot.R": [
+          "X",
+          15.0
+        ],
+        "shin.R": [
+          "X",
+          30.0
+        ],
+        "thigh.R": [
+          "X",
+          40.0
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-2",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          56.666666666666664
+        ],
+        "upper_arm.R": [
+          "Z",
+          27.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-2",
+      "rotations": {
+        "foot.R": [
+          "X",
+          25.0
+        ],
+        "shin.R": [
+          "X",
+          55.0
+        ],
+        "thigh.R": [
+          "X",
+          22.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-3",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          17.77777777777778
+        ],
+        "upper_arm.R": [
+          "Z",
+          62.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-3",
+      "rotations": {
+        "foot.R": [
+          "X",
+          35.0
+        ],
+        "shin.R": [
+          "X",
+          13.333333333333332
+        ],
+        "thigh.R": [
+          "X",
+          57.5
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-4",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          41.111111111111114
+        ],
+        "upper_arm.R": [
+          "Z",
+          18.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-4",
+      "rotations": {
+        "foot.R": [
+          "X",
+          45.0
+        ],
+        "shin.R": [
+          "X",
+          38.33333333333333
+        ],
+        "thigh.R": [
+          "X",
+          13.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-5",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          64.44444444444443
+        ],
+        "upper_arm.R": [
+          "Z",
+          53.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-5",
+      "rotations": {
+        "foot.R": [
+          "X",
+          7.0
+        ],
+        "shin.R": [
+          "X",
+          63.33333333333333
+        ],
+        "thigh.R": [
+          "X",
+          48.75
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-6",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          25.555555555555557
+        ],
+        "upper_arm.R": [
+          "Z",
+          36.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-6",
+      "rotations": {
+        "foot.R": [
+          "X",
+          17.0
+        ],
+        "shin.R": [
+          "X",
+          21.666666666666664
+        ],
+        "thigh.R": [
+          "X",
+          31.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-arm.R-7",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          48.88888888888889
+        ],
+        "upper_arm.R": [
+          "Z",
+          71.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-leg.R-7",
+      "rotations": {
+        "foot.R": [
+          "X",
+          27.0
+        ],
+        "shin.R": [
+          "X",
+          46.66666666666667
+        ],
+        "thigh.R": [
+          "X",
+          66.25
+        ]
+      }
+    },
+    {
+      "id": "fresh-bilateral-1",
+      "rotations": {
+        "foot.L": [
+          "X",
+          9.09090909090909
+        ],
+        "foot.R": [
+          "X",
+          25.454545454545457
+        ],
+        "forearm.L": [
+          "Z",
+          31.666666666666664
+        ],
+        "forearm.R": [
+          "Z",
+          60.55555555555555
+        ],
+        "shin.L": [
+          "X",
+          15.0
+        ],
+        "shin.R": [
+          "X",
+          54.99999999999999
+        ],
+        "thigh.L": [
+          "X",
+          18.0
+        ],
+        "thigh.R": [
+          "X",
+          7.6
+        ],
+        "upper_arm.L": [
+          "Z",
+          42.5
+        ],
+        "upper_arm.R": [
+          "Z",
+          50.625
+        ]
+      }
+    },
+    {
+      "id": "fresh-bilateral-2",
+      "rotations": {
+        "foot.L": [
+          "X",
+          13.181818181818182
+        ],
+        "foot.R": [
+          "X",
+          29.545454545454543
+        ],
+        "forearm.L": [
+          "Z",
+          53.33333333333333
+        ],
+        "forearm.R": [
+          "Z",
+          24.444444444444443
+        ],
+        "shin.L": [
+          "X",
+          25.0
+        ],
+        "shin.R": [
+          "X",
+          65.0
+        ],
+        "thigh.L": [
+          "X",
+          31.0
+        ],
+        "thigh.R": [
+          "X",
+          20.6
+        ],
+        "upper_arm.L": [
+          "Z",
+          26.25
+        ],
+        "upper_arm.R": [
+          "Z",
+          34.375
+        ]
+      }
+    },
+    {
+      "id": "fresh-bilateral-3",
+      "rotations": {
+        "foot.L": [
+          "X",
+          17.272727272727273
+        ],
+        "foot.R": [
+          "X",
+          33.63636363636364
+        ],
+        "forearm.L": [
+          "Z",
+          17.22222222222222
+        ],
+        "forearm.R": [
+          "Z",
+          46.111111111111114
+        ],
+        "shin.L": [
+          "X",
+          35.0
+        ],
+        "shin.R": [
+          "X",
+          6.428571428571429
+        ],
+        "thigh.L": [
+          "X",
+          44.00000000000001
+        ],
+        "thigh.R": [
+          "X",
+          33.6
+        ],
+        "upper_arm.L": [
+          "Z",
+          58.75
+        ],
+        "upper_arm.R": [
+          "Z",
+          66.875
+        ]
+      }
+    }
+  ],
+  "fresh_id": "native-halton-chains-and-isolated-v1",
+  "fresh_sha256": "aa829b683d104aa0ba0ef08f59640b2d57ef24e564ada91ee01bc1e7116eef0e",
+  "previous61_status": "exposed-development-not-held-out",
+  "training": [
+    {
+      "id": "rest",
+      "rotations": {}
+    },
+    {
+      "id": "upper_arm.L-45",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          45
+        ]
+      }
+    },
+    {
+      "id": "upper_arm.L-90",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          90
+        ]
+      }
+    },
+    {
+      "id": "upper_arm.R-45",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          45
+        ]
+      }
+    },
+    {
+      "id": "upper_arm.R-90",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          90
+        ]
+      }
+    },
+    {
+      "id": "forearm.L-45",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          45
+        ]
+      }
+    },
+    {
+      "id": "forearm.L-90",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          90
+        ]
+      }
+    },
+    {
+      "id": "forearm.R-45",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          45
+        ]
+      }
+    },
+    {
+      "id": "forearm.R-90",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          90
+        ]
+      }
+    },
+    {
+      "id": "thigh.L-45",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          45
+        ]
+      }
+    },
+    {
+      "id": "thigh.L-90",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          90
+        ]
+      }
+    },
+    {
+      "id": "thigh.R-45",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          45
+        ]
+      }
+    },
+    {
+      "id": "thigh.R-90",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          90
+        ]
+      }
+    },
+    {
+      "id": "shin.L-45",
+      "rotations": {
+        "shin.L": [
+          "X",
+          45
+        ]
+      }
+    },
+    {
+      "id": "shin.L-90",
+      "rotations": {
+        "shin.L": [
+          "X",
+          90
+        ]
+      }
+    },
+    {
+      "id": "shin.R-45",
+      "rotations": {
+        "shin.R": [
+          "X",
+          45
+        ]
+      }
+    },
+    {
+      "id": "shin.R-90",
+      "rotations": {
+        "shin.R": [
+          "X",
+          90
+        ]
+      }
+    },
+    {
+      "id": "foot.L-30",
+      "rotations": {
+        "foot.L": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "foot.L-60",
+      "rotations": {
+        "foot.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "foot.R-30",
+      "rotations": {
+        "foot.R": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "foot.R-60",
+      "rotations": {
+        "foot.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "compound",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          90
+        ],
+        "shin.L": [
+          "X",
+          90
+        ],
+        "thigh.L": [
+          "X",
+          45
+        ],
+        "upper_arm.R": [
+          "Z",
+          45
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-6",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-12",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-18",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-24",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-30",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-36",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-42",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-48",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-54",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-60",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-66",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-72",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-78",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.L-84",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-6",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-12",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-18",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-24",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-30",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-36",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-42",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-48",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-54",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-60",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-66",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-72",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-78",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-upper_arm.R-84",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-6",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-12",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-18",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-24",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-30",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-36",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-42",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-48",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-54",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-60",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-66",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-72",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-78",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.L-84",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-6",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-12",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-18",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-24",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-30",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-36",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-42",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-48",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-54",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-60",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-66",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-72",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-78",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-forearm.R-84",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-6",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-12",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-18",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-24",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-30",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-36",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-42",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-48",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-54",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-60",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-66",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-72",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-78",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.L-84",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-6",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-12",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-18",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-24",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-30",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-36",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-42",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-48",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-54",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-60",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-66",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-72",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-78",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-thigh.R-84",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-6",
+      "rotations": {
+        "shin.L": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-12",
+      "rotations": {
+        "shin.L": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-18",
+      "rotations": {
+        "shin.L": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-24",
+      "rotations": {
+        "shin.L": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-30",
+      "rotations": {
+        "shin.L": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-36",
+      "rotations": {
+        "shin.L": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-42",
+      "rotations": {
+        "shin.L": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-48",
+      "rotations": {
+        "shin.L": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-54",
+      "rotations": {
+        "shin.L": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-60",
+      "rotations": {
+        "shin.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-66",
+      "rotations": {
+        "shin.L": [
+          "X",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-72",
+      "rotations": {
+        "shin.L": [
+          "X",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-78",
+      "rotations": {
+        "shin.L": [
+          "X",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.L-84",
+      "rotations": {
+        "shin.L": [
+          "X",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-6",
+      "rotations": {
+        "shin.R": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-12",
+      "rotations": {
+        "shin.R": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-18",
+      "rotations": {
+        "shin.R": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-24",
+      "rotations": {
+        "shin.R": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-30",
+      "rotations": {
+        "shin.R": [
+          "X",
+          30
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-36",
+      "rotations": {
+        "shin.R": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-42",
+      "rotations": {
+        "shin.R": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-48",
+      "rotations": {
+        "shin.R": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-54",
+      "rotations": {
+        "shin.R": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-60",
+      "rotations": {
+        "shin.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-66",
+      "rotations": {
+        "shin.R": [
+          "X",
+          66
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-72",
+      "rotations": {
+        "shin.R": [
+          "X",
+          72
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-78",
+      "rotations": {
+        "shin.R": [
+          "X",
+          78
+        ]
+      }
+    },
+    {
+      "id": "grid6-shin.R-84",
+      "rotations": {
+        "shin.R": [
+          "X",
+          84
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-6",
+      "rotations": {
+        "foot.L": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-12",
+      "rotations": {
+        "foot.L": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-18",
+      "rotations": {
+        "foot.L": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-24",
+      "rotations": {
+        "foot.L": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-36",
+      "rotations": {
+        "foot.L": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-42",
+      "rotations": {
+        "foot.L": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-48",
+      "rotations": {
+        "foot.L": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.L-54",
+      "rotations": {
+        "foot.L": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-6",
+      "rotations": {
+        "foot.R": [
+          "X",
+          6
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-12",
+      "rotations": {
+        "foot.R": [
+          "X",
+          12
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-18",
+      "rotations": {
+        "foot.R": [
+          "X",
+          18
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-24",
+      "rotations": {
+        "foot.R": [
+          "X",
+          24
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-36",
+      "rotations": {
+        "foot.R": [
+          "X",
+          36
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-42",
+      "rotations": {
+        "foot.R": [
+          "X",
+          42
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-48",
+      "rotations": {
+        "foot.R": [
+          "X",
+          48
+        ]
+      }
+    },
+    {
+      "id": "grid6-foot.R-54",
+      "rotations": {
+        "foot.R": [
+          "X",
+          54
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-20-20",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          20
+        ],
+        "upper_arm.L": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-20-40",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          40
+        ],
+        "upper_arm.L": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-20-60",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          60
+        ],
+        "upper_arm.L": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-40-20",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          20
+        ],
+        "upper_arm.L": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-40-40",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          40
+        ],
+        "upper_arm.L": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-40-60",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          60
+        ],
+        "upper_arm.L": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-60-20",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          20
+        ],
+        "upper_arm.L": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-60-40",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          40
+        ],
+        "upper_arm.L": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.L-60-60",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          60
+        ],
+        "upper_arm.L": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-20-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-20-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-20-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-40-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-40-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-40-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-60-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-60-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-20-60-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-20-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-20-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-20-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-40-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-40-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-40-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-60-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-60-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-40-60-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-20-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-20-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-20-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          20
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-40-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-40-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-40-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          40
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-60-0",
+      "rotations": {
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-60-20",
+      "rotations": {
+        "foot.L": [
+          "X",
+          20
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.L-60-60-40",
+      "rotations": {
+        "foot.L": [
+          "X",
+          40
+        ],
+        "shin.L": [
+          "X",
+          60
+        ],
+        "thigh.L": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-20-20",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          20
+        ],
+        "upper_arm.R": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-20-40",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          40
+        ],
+        "upper_arm.R": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-20-60",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          60
+        ],
+        "upper_arm.R": [
+          "Z",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-40-20",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          20
+        ],
+        "upper_arm.R": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-40-40",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          40
+        ],
+        "upper_arm.R": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-40-60",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          60
+        ],
+        "upper_arm.R": [
+          "Z",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-60-20",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          20
+        ],
+        "upper_arm.R": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-60-40",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          40
+        ],
+        "upper_arm.R": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-arm.R-60-60",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          60
+        ],
+        "upper_arm.R": [
+          "Z",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-20-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-20-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-20-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-40-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-40-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-40-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-60-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-60-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-20-60-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          20
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-20-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-20-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-20-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-40-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-40-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-40-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-60-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-60-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-40-60-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          40
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-20-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-20-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-20-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          20
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-40-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-40-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-40-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          40
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-60-0",
+      "rotations": {
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-60-20",
+      "rotations": {
+        "foot.R": [
+          "X",
+          20
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    },
+    {
+      "id": "chain-leg.R-60-60-40",
+      "rotations": {
+        "foot.R": [
+          "X",
+          40
+        ],
+        "shin.R": [
+          "X",
+          60
+        ],
+        "thigh.R": [
+          "X",
+          60
+        ]
+      }
+    }
+  ],
+  "training_id": "native-grid6-chain20-40-60-v1",
+  "training_sha256": "d4e982b4ddea074049c34a36f6ae24daf25552417678e345e1595ff935cb72bd"
+}

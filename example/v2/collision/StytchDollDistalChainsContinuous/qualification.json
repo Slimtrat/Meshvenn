@@ -1,0 +1,4467 @@
+{
+  "absent_regions": {
+    "left-arm": {
+      "present_bodies": 14,
+      "removed_bodies": 3
+    },
+    "left-leg": {
+      "present_bodies": 14,
+      "removed_bodies": 3
+    },
+    "right-arm": {
+      "present_bodies": 14,
+      "removed_bodies": 3
+    },
+    "right-leg": {
+      "present_bodies": 14,
+      "removed_bodies": 3
+    }
+  },
+  "artifact_sha256": "9e21ddb01c440f222ab0bec04bd60e9d1a7a2bd224a6757c757626c467d41cda",
+  "asset_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "bent_complete_union_5mm_coverage_passed": false,
+  "bent_complete_union_max_skin_gap_m": 0.017233790321011352,
+  "broken_attached_policy": "retain-owned-proxies",
+  "consumer_admission": false,
+  "limits": "Bent-skin fit is observed, not declared skin/terrain contact or Jolt/inertia/passive-limb acceptance",
+  "passed": true,
+  "physics_acceptance": false,
+  "policy": {
+    "adaptive_support_gap_target_m": 0.015,
+    "bent_coverage_is_diagnostic": true,
+    "max_convex_vertices": 256,
+    "max_rest_hull_excess_m": 0.04,
+    "max_rest_owned_vertex_gap_m": 0.001,
+    "max_support_planes": 130,
+    "max_transport_error_m": 2e-06,
+    "scope": "Geometric producer fit only; consumer strict contacts, inertia, joints and gameplay remain separate"
+  },
+  "poses": [
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 0,
+        "skin_gap_m": {
+          "max": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "rest",
+      "kind": "native-rest",
+      "rotations": {},
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 3,
+        "skin_gap_m": {
+          "max": 0.0028258383170462814,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0003774549438694876,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 4,
+          "owned_skin_gap_m": {
+            "max": 0.0028258383170462814,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0019763001381753885
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "upper_arm.L-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.285399679767087e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 7,
+        "skin_gap_m": {
+          "max": 0.010286127849490507,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0007293817940252543,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.01277503908627934,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 8,
+          "owned_skin_gap_m": {
+            "max": 0.023732188508818388,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.018482294898604014
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "upper_arm.L-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "upper_arm.L": [
+          "Z",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.285399679767087e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 2,
+        "skin_gap_m": {
+          "max": 0.003006027509621292,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 1,
+          "owned_skin_gap_m": {
+            "max": 0.0034313374514056386,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 3,
+          "owned_skin_gap_m": {
+            "max": 0.004629244740629847,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 2,
+          "owned_skin_gap_m": {
+            "max": 0.003090520535741466,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0004912285231759814
+          }
+        }
+      ],
+      "id": "upper_arm.R-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 5,
+        "skin_gap_m": {
+          "max": 0.017233790321011352,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 2,
+          "owned_skin_gap_m": {
+            "max": 0.006461766400948813,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 9.373547394093546e-05
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.02400445668348786,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 6,
+          "owned_skin_gap_m": {
+            "max": 0.017233790321011352,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.010113431008221995
+          }
+        }
+      ],
+      "id": "upper_arm.R-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "upper_arm.R": [
+          "Z",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 10,
+        "skin_gap_m": {
+          "max": 0.004640449124054385,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 6,
+          "owned_skin_gap_m": {
+            "max": 0.03412066906387333,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.01506685321038228
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 22,
+          "owned_skin_gap_m": {
+            "max": 0.011962280405457208,
+            "median": 0.0,
+            "p95": 0.0033899037740979464,
+            "p99": 0.00721379545068789
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 38,
+          "owned_skin_gap_m": {
+            "max": 0.08059495980100978,
+            "median": 0.0,
+            "p95": 0.02799489916610002,
+            "p99": 0.06437069026078458
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "forearm.L-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.285399679767087e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 4,
+        "skin_gap_m": {
+          "max": 0.0030210630960466928,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.04982303232475584,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.03198905268635823
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 31,
+          "owned_skin_gap_m": {
+            "max": 0.022078756320896595,
+            "median": 0.0,
+            "p95": 0.00816070926948418,
+            "p99": 0.017367584200492753
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 26,
+          "owned_skin_gap_m": {
+            "max": 0.06403907114115277,
+            "median": 0.0,
+            "p95": 0.017981486092035485,
+            "p99": 0.05335578124722013
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "forearm.L-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.285399679767087e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 11,
+        "skin_gap_m": {
+          "max": 0.004222653246213109,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 16,
+          "owned_skin_gap_m": {
+            "max": 0.046637864790415706,
+            "median": 0.0,
+            "p95": 0.007845070932096635,
+            "p99": 0.0318980896674828
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 22,
+          "owned_skin_gap_m": {
+            "max": 0.01604679860399693,
+            "median": 0.0,
+            "p95": 0.0025778919623920733,
+            "p99": 0.009847730732066684
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 34,
+          "owned_skin_gap_m": {
+            "max": 0.08599374886034161,
+            "median": 0.0,
+            "p95": 0.0536489593206886,
+            "p99": 0.0813987174503525
+          }
+        }
+      ],
+      "id": "forearm.R-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 3,
+        "skin_gap_m": {
+          "max": 0.002473324547184638,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 18,
+          "owned_skin_gap_m": {
+            "max": 0.07208361291577896,
+            "median": 0.0,
+            "p95": 0.020219134638278135,
+            "p99": 0.053683304335983666
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 30,
+          "owned_skin_gap_m": {
+            "max": 0.030039518810173645,
+            "median": 0.0,
+            "p95": 0.006623359196863971,
+            "p99": 0.024139651972772975
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 42,
+          "owned_skin_gap_m": {
+            "max": 0.1370217728435306,
+            "median": 0.0,
+            "p95": 0.08703692336585485,
+            "p99": 0.13309208927919897
+          }
+        }
+      ],
+      "id": "forearm.R-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "forearm.R": [
+          "Z",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 10,
+        "skin_gap_m": {
+          "max": 0.004492216042946974,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 5,
+          "owned_skin_gap_m": {
+            "max": 0.003073050772155287,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 8.373709151201334e-05,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 13,
+          "owned_skin_gap_m": {
+            "max": 0.020126196929696652,
+            "median": 0.0,
+            "p95": 0.002280153269788344,
+            "p99": 0.018621899659726215
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "thigh.L-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 0,
+        "skin_gap_m": {
+          "max": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.00013649095772025376,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 29,
+          "owned_skin_gap_m": {
+            "max": 0.0684082502917089,
+            "median": 0.0,
+            "p95": 0.04666208150718186,
+            "p99": 0.06740399862084613
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "thigh.L-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "thigh.L": [
+          "X",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 10,
+        "skin_gap_m": {
+          "max": 0.004628808001719733,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 4,
+          "owned_skin_gap_m": {
+            "max": 0.0028662801743774583,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 14,
+          "owned_skin_gap_m": {
+            "max": 0.020695624910732305,
+            "median": 0.0,
+            "p95": 0.0020706284510018237,
+            "p99": 0.0200747422905273
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "thigh.R-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 0,
+        "skin_gap_m": {
+          "max": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 8.864982155240844e-06,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 29,
+          "owned_skin_gap_m": {
+            "max": 0.06902766043051828,
+            "median": 0.0,
+            "p95": 0.04688164449426575,
+            "p99": 0.06852201688277847
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "thigh.R-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "thigh.R": [
+          "X",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 10,
+        "skin_gap_m": {
+          "max": 0.0034852457013741715,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 10,
+          "owned_skin_gap_m": {
+            "max": 0.0034852457013741715,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0012404516859833249
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 9,
+          "owned_skin_gap_m": {
+            "max": 0.025201903615094293,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.012054366522887553
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 3,
+          "owned_skin_gap_m": {
+            "max": 0.002543648006160377,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.001838727653933538
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "shin.L-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "shin.L": [
+          "X",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 23,
+        "skin_gap_m": {
+          "max": 0.004001476479850925,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 28,
+          "owned_skin_gap_m": {
+            "max": 0.011157489930746535,
+            "median": 0.0,
+            "p95": 0.00032554899833053407,
+            "p99": 0.003268509848735706
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 8,
+          "owned_skin_gap_m": {
+            "max": 0.021944878856051873,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.011669412002251574
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.010317075815067873,
+            "median": 0.0,
+            "p95": 0.00023764165882302245,
+            "p99": 0.008391230856262095
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "shin.L-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "shin.L": [
+          "X",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 9,
+        "skin_gap_m": {
+          "max": 0.003270663319627736,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 9,
+          "owned_skin_gap_m": {
+            "max": 0.003270663319627736,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.000834975447260179
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.021857128312909067,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.010262624243663176
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 5,
+          "owned_skin_gap_m": {
+            "max": 0.006243327332859038,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.00261633302305809
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "shin.R-45",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "shin.R": [
+          "X",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 0,
+        "skin_gap_m": {
+          "max": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 10,
+          "owned_skin_gap_m": {
+            "max": 0.02006151150485797,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0012530953955246693
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 6,
+          "owned_skin_gap_m": {
+            "max": 0.018224463339933616,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.004082328197379847
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 5,
+          "owned_skin_gap_m": {
+            "max": 0.014936962989467084,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.006882620938725071
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "shin.R-90",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "shin.R": [
+          "X",
+          90
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 4,
+        "skin_gap_m": {
+          "max": 0.0022603196464920945,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.0032982414757302485,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0007130547988193465
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 21,
+          "owned_skin_gap_m": {
+            "max": 0.036838378451060125,
+            "median": 0.0,
+            "p95": 0.014523409528757945,
+            "p99": 0.03227291043656887
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 1,
+          "owned_skin_gap_m": {
+            "max": 0.0014949769715743055,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "foot.L-30",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "foot.L": [
+          "X",
+          30
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 1,
+        "skin_gap_m": {
+          "max": 0.002443721397672521,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 6,
+          "owned_skin_gap_m": {
+            "max": 0.016640553025198554,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0002792805555077047
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 18,
+          "owned_skin_gap_m": {
+            "max": 0.04895319095678265,
+            "median": 0.0,
+            "p95": 0.01454029300972174,
+            "p99": 0.04656595028413187
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 1,
+          "owned_skin_gap_m": {
+            "max": 0.002443721397672521,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "foot.L-60",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "foot.L": [
+          "X",
+          60
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 3,
+        "skin_gap_m": {
+          "max": 0.0024135433190922997,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 8,
+          "owned_skin_gap_m": {
+            "max": 0.008561824621502163,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0007220159623345698
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 17,
+          "owned_skin_gap_m": {
+            "max": 0.033944561349727745,
+            "median": 0.0,
+            "p95": 0.017783437592943162,
+            "p99": 0.029174853469553834
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "foot.R-30",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "foot.R": [
+          "X",
+          30
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 1,
+        "skin_gap_m": {
+          "max": 0.0015897445498910356,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 9,
+          "owned_skin_gap_m": {
+            "max": 0.02186861114846605,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0010652355055384643
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 17,
+          "owned_skin_gap_m": {
+            "max": 0.042957685607435625,
+            "median": 0.0,
+            "p95": 0.020067672258288274,
+            "p99": 0.037618284918358676
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0005017808945650578,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ],
+      "id": "foot.R-60",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "foot.R": [
+          "X",
+          60
+        ]
+      },
+      "source_raw_transport_max_m": 4.808097643429441e-07,
+      "strict_consumer_contact_acceptance": false
+    },
+    {
+      "complete_surface_union_fit": {
+        "outside_vertices_above_1mm": 39,
+        "skin_gap_m": {
+          "max": 0.004492216042946974,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "fit": [
+        {
+          "bone": "chest",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "foot.L",
+          "outside_owned_vertices": 28,
+          "owned_skin_gap_m": {
+            "max": 0.01115761506846082,
+            "median": 0.0,
+            "p95": 0.00032559010057936244,
+            "p99": 0.0032685127658532843
+          }
+        },
+        {
+          "bone": "foot.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "forearm.L",
+          "outside_owned_vertices": 7,
+          "owned_skin_gap_m": {
+            "max": 0.04982303232475584,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.03198905268635823
+          }
+        },
+        {
+          "bone": "forearm.R",
+          "outside_owned_vertices": 1,
+          "owned_skin_gap_m": {
+            "max": 0.0034313374514056386,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "hand.L",
+          "outside_owned_vertices": 31,
+          "owned_skin_gap_m": {
+            "max": 0.022078756320896595,
+            "median": 0.0,
+            "p95": 0.00816070926948418,
+            "p99": 0.017367584200492753
+          }
+        },
+        {
+          "bone": "hand.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "head",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "pelvis",
+          "outside_owned_vertices": 5,
+          "owned_skin_gap_m": {
+            "max": 0.003073050772155287,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "shin.L",
+          "outside_owned_vertices": 8,
+          "owned_skin_gap_m": {
+            "max": 0.02194492029238111,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.011669427756343949
+          }
+        },
+        {
+          "bone": "shin.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "spine",
+          "outside_owned_vertices": 3,
+          "owned_skin_gap_m": {
+            "max": 0.004629244740629847,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "thigh.L",
+          "outside_owned_vertices": 20,
+          "owned_skin_gap_m": {
+            "max": 0.020126196929696652,
+            "median": 0.0,
+            "p95": 0.0048598598740646655,
+            "p99": 0.018621899659726215
+          }
+        },
+        {
+          "bone": "thigh.R",
+          "outside_owned_vertices": 0,
+          "owned_skin_gap_m": {
+            "max": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "bone": "upper_arm.L",
+          "outside_owned_vertices": 26,
+          "owned_skin_gap_m": {
+            "max": 0.06403907114115277,
+            "median": 0.0,
+            "p95": 0.017981486092035485,
+            "p99": 0.05335578124722013
+          }
+        },
+        {
+          "bone": "upper_arm.R",
+          "outside_owned_vertices": 2,
+          "owned_skin_gap_m": {
+            "max": 0.003090520535741466,
+            "median": 0.0,
+            "p95": 0.0,
+            "p99": 0.0004912285231759814
+          }
+        }
+      ],
+      "id": "compound",
+      "kind": "native-local-isolated-probe",
+      "rotations": {
+        "forearm.L": [
+          "Z",
+          90
+        ],
+        "shin.L": [
+          "X",
+          90
+        ],
+        "thigh.L": [
+          "X",
+          45
+        ],
+        "upper_arm.R": [
+          "Z",
+          45
+        ]
+      },
+      "source_raw_transport_max_m": 4.7528679414380145e-07,
+      "strict_consumer_contact_acceptance": false
+    }
+  ],
+  "producer_status": "rest-fit-and-pose-transport-qualified-bent-fit-review-required",
+  "rest": [
+    {
+      "bone": "chest",
+      "distance_to_open_source_surface_m": {
+        "max": 0.05492930410404873,
+        "median": 0.002600171095685143,
+        "p95": 0.04018206977887263,
+        "p99": 0.045962230027961126
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.039566692223624175,
+        "median": 0.00247564218466945,
+        "p95": 0.03670256590964024,
+        "p99": 0.039555373973166906
+      },
+      "source_triangles": 826,
+      "source_vertices": 491,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 582,
+        "triangles": 388,
+        "vertices": 196,
+        "volume_native_cubed": 1586.8454434408914
+      }
+    },
+    {
+      "bone": "foot.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.0766240268681629,
+        "median": 0.014183377872969092,
+        "p95": 0.0561922250767118,
+        "p99": 0.0653605663099249
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.039926657902935044,
+        "median": 0.011098447305222772,
+        "p95": 0.039845889878503904,
+        "p99": 0.03988711972222084
+      },
+      "source_triangles": 1584,
+      "source_vertices": 823,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 666,
+        "triangles": 444,
+        "vertices": 224,
+        "volume_native_cubed": 1816.6144808020713
+      }
+    },
+    {
+      "bone": "foot.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.07174394109307314,
+        "median": 0.012788819980655572,
+        "p95": 0.05995676232768774,
+        "p99": 0.06605834593953501
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03998491075202363,
+        "median": 0.010299386646118406,
+        "p95": 0.03985313560077886,
+        "p99": 0.039984240511111026
+      },
+      "source_triangles": 1690,
+      "source_vertices": 867,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 660,
+        "triangles": 440,
+        "vertices": 222,
+        "volume_native_cubed": 1923.361539292986
+      }
+    },
+    {
+      "bone": "forearm.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.0676777377520543,
+        "median": 0.007156628780384717,
+        "p95": 0.03657870576026019,
+        "p99": 0.04252139513785181
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03597320447121172,
+        "median": 0.00627946188376647,
+        "p95": 0.026864802761155875,
+        "p99": 0.032595555740102346
+      },
+      "source_triangles": 390,
+      "source_vertices": 234,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 492.27495152554684
+      }
+    },
+    {
+      "bone": "forearm.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.06648832283850635,
+        "median": 0.00882014532775189,
+        "p95": 0.037101452070018165,
+        "p99": 0.05467518762721016
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03268615660546041,
+        "median": 0.007595030944753448,
+        "p95": 0.02812546073013425,
+        "p99": 0.031198313768126443
+      },
+      "source_triangles": 400,
+      "source_vertices": 239,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 521.4442232375193
+      }
+    },
+    {
+      "bone": "hand.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.041341506336947255,
+        "median": 0.006167233865037637,
+        "p95": 0.017376356155369595,
+        "p99": 0.029209775212253725
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.0219978477444367,
+        "median": 0.00443272300452445,
+        "p95": 0.015610307151641781,
+        "p99": 0.018547809016878296
+      },
+      "source_triangles": 544,
+      "source_vertices": 290,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 382.33066332324694
+      }
+    },
+    {
+      "bone": "hand.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.04522708043157463,
+        "median": 0.008015545045792395,
+        "p95": 0.017886903029692834,
+        "p99": 0.02374212048201938
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.024061932187040044,
+        "median": 0.005889118402768482,
+        "p95": 0.016160143787598207,
+        "p99": 0.022863995859236312
+      },
+      "source_triangles": 546,
+      "source_vertices": 290,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 380.09690485948283
+      }
+    },
+    {
+      "bone": "head",
+      "distance_to_open_source_surface_m": {
+        "max": 0.03215725003950806,
+        "median": 0.003699815652221837,
+        "p95": 0.010005123819274203,
+        "p99": 0.017029345909033104
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.02717512647495603,
+        "median": 0.003261642941526233,
+        "p95": 0.00841978838486784,
+        "p99": 0.013816945747852662
+      },
+      "source_triangles": 2528,
+      "source_vertices": 1303,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 4289.42102903743
+      }
+    },
+    {
+      "bone": "pelvis",
+      "distance_to_open_source_surface_m": {
+        "max": 0.03041849216243016,
+        "median": 0.00494855806605703,
+        "p95": 0.02603041489658285,
+        "p99": 0.030262083411798087
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.024430415518187993,
+        "median": 0.003962823636034373,
+        "p95": 0.017935349225614558,
+        "p99": 0.020187204532250765
+      },
+      "source_triangles": 2028,
+      "source_vertices": 1057,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 570,
+        "triangles": 380,
+        "vertices": 192,
+        "volume_native_cubed": 2740.196916265977
+      }
+    },
+    {
+      "bone": "shin.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.08570490781143221,
+        "median": 0.023132489631825032,
+        "p95": 0.05702978621825013,
+        "p99": 0.0809116871680022
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03958326675531728,
+        "median": 0.01334850752377848,
+        "p95": 0.03758750170362633,
+        "p99": 0.03954359793414427
+      },
+      "source_triangles": 380,
+      "source_vertices": 250,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 582,
+        "triangles": 388,
+        "vertices": 196,
+        "volume_native_cubed": 709.7264574577575
+      }
+    },
+    {
+      "bone": "shin.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.11337235588853439,
+        "median": 0.024936282656360338,
+        "p95": 0.07639541799891687,
+        "p99": 0.10647790939851687
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03998106877557717,
+        "median": 0.017488670154481585,
+        "p95": 0.039501136635871605,
+        "p99": 0.0396358568493548
+      },
+      "source_triangles": 312,
+      "source_vertices": 198,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 618,
+        "triangles": 412,
+        "vertices": 208,
+        "volume_native_cubed": 727.0511400186457
+      }
+    },
+    {
+      "bone": "spine",
+      "distance_to_open_source_surface_m": {
+        "max": 0.09854155774692115,
+        "median": 0.023997783777028214,
+        "p95": 0.06186582152896838,
+        "p99": 0.08708777356500244
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03981932455059683,
+        "median": 0.012477251933888578,
+        "p95": 0.038491607766713995,
+        "p99": 0.03950104421628288
+      },
+      "source_triangles": 1418,
+      "source_vertices": 799,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 576,
+        "triangles": 384,
+        "vertices": 194,
+        "volume_native_cubed": 2542.1266851346736
+      }
+    },
+    {
+      "bone": "thigh.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.046687909931409866,
+        "median": 0.02646800640060649,
+        "p95": 0.04145555436356498,
+        "p99": 0.04479555779177764
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03986012441781257,
+        "median": 0.024856560816369673,
+        "p95": 0.03969299429875856,
+        "p99": 0.03984587416584786
+      },
+      "source_triangles": 372,
+      "source_vertices": 209,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 618,
+        "triangles": 412,
+        "vertices": 208,
+        "volume_native_cubed": 378.8649374214523
+      }
+    },
+    {
+      "bone": "thigh.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.07537483093370426,
+        "median": 0.024561311224781123,
+        "p95": 0.04307588522275183,
+        "p99": 0.053887513074695824
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03969781665875467,
+        "median": 0.020136880872826026,
+        "p95": 0.03954642322881668,
+        "p99": 0.039632130065903604
+      },
+      "source_triangles": 418,
+      "source_vertices": 234,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 600,
+        "triangles": 400,
+        "vertices": 202,
+        "volume_native_cubed": 412.9911510390742
+      }
+    },
+    {
+      "bone": "upper_arm.L",
+      "distance_to_open_source_surface_m": {
+        "max": 0.04575509860262823,
+        "median": 0.007974404986313646,
+        "p95": 0.04014268736560727,
+        "p99": 0.04374595021327824
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.03965758695542917,
+        "median": 0.005042169570788166,
+        "p95": 0.039112180774666966,
+        "p99": 0.039570229825370624
+      },
+      "source_triangles": 414,
+      "source_vertices": 242,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 576,
+        "triangles": 384,
+        "vertices": 194,
+        "volume_native_cubed": 443.1200695093345
+      }
+    },
+    {
+      "bone": "upper_arm.R",
+      "distance_to_open_source_surface_m": {
+        "max": 0.07299785745415797,
+        "median": 0.01105932395188778,
+        "p95": 0.04207757018450183,
+        "p99": 0.06120947411810723
+      },
+      "outside_exact_source_hull_distance_m": {
+        "max": 0.039605135192433166,
+        "median": 0.008643159577789862,
+        "p95": 0.03779268628446645,
+        "p99": 0.03957211186344438
+      },
+      "source_triangles": 402,
+      "source_vertices": 237,
+      "topology": {
+        "closed_convex_hull": true,
+        "edges": 576,
+        "triangles": 384,
+        "vertices": 194,
+        "volume_native_cubed": 469.9741306783194
+      }
+    }
+  ],
+  "rest_max_hull_excess_m": 0.03998491075202363,
+  "rest_max_owned_skin_gap_m": 0.0,
+  "schema_version": 1,
+  "source_authority_unchanged": true,
+  "source_free_sidecar_load_passed": true,
+  "source_raw_max_transport_m": 4.808097643429441e-07
+}

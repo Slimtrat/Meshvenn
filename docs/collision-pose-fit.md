@@ -5,6 +5,10 @@ The original d01bd4b3 profile remains immutable. The new sidecar preserves GLB
 58BB, Blender source, native rests, weights, images, frozen face cohorts and all
 original producer budgets. The wire [contract remains v1](bone-local-collision-v1.md).
 
+This document records the first pose-fit experiment. The separate
+[denser-probe follow-up](collision-continuous-fit.md) keeps this profile immutable
+and explicitly treats its 61 evaluation probes as exposed development data.
+
 ## Necessary geometric bound
 
 A convex proxy whose rest vertices lie within distance `r` of its frozen convex

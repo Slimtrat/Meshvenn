@@ -1,0 +1,17 @@
+{
+  "artifact": "collision-proxies.json",
+  "artifact_sha256": "9e21ddb01c440f222ab0bec04bd60e9d1a7a2bd224a6757c757626c467d41cda",
+  "asset_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "authoring_sha256": "56d6abcfdfc76c44e31a742313b980407fe390ebf924e2f22a764934bf504f36",
+  "consumer_admission": false,
+  "geometry_tool": "SciPy/Qhull HalfspaceIntersection + ConvexHull",
+  "numpy_version": "2.3.4",
+  "physics_acceptance": false,
+  "producer_status": "unqualified-new-pose-fit-candidate",
+  "reference_artifact_sha256": "28316d7bf53c007ee00e53995b9b26035d809d6029560e46e1b181dda234a8f0",
+  "schema_version": 1,
+  "scipy_version": "1.16.3",
+  "source_blend_sha256": "c02f6e29fc215366f891e75f4179e519aeaaa665f5b4feac6c7a41d8d237ae33",
+  "source_unchanged": true,
+  "visual_acceptance": false
+}

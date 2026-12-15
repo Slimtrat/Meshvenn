@@ -30,6 +30,14 @@ from scripts.audit_cloth_replay import evaluated_native
 from scripts.cloth_replay_math import lbs
 from scripts.author_stytch_doll import source_snapshot
 from meshvenn_collision import digest, load_verified
+from scripts.collision_probe_sets import (
+    TRAINING_SET_ID,
+    FRESH_SET_ID,
+    continuous_training_cases,
+    fresh_evaluation_cases,
+    fingerprint,
+    signature,
+)
 
 
 def held_out_cases():
@@ -103,6 +111,9 @@ def main():
     p.add_argument("--candidate", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--geometry-deps", type=Path, required=True)
+    p.add_argument(
+        "--probe-set", choices=("original61", "continuous-v1"), default="original61"
+    )
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     sys.path.insert(0, str(a.geometry_deps.resolve(strict=True)))
     a.output.mkdir(parents=True, exist_ok=False)
@@ -157,11 +168,43 @@ def main():
     before = source_snapshot(mesh, rig)
     owners = json.loads((a.reference / "face-ownership.json").read_text("utf-8"))
     cohorts = reference_cohorts(raw, mesh, owners)
-    expected_cases = dict([*cases(), *held_out_cases()])
+    policy = None
+    if a.probe_set == "continuous-v1":
+        training = list(continuous_training_cases())
+        fresh = list(fresh_evaluation_cases())
+        if set(signature(r) for _, r in training) & set(signature(r) for _, r in fresh):
+            raise ValueError("Evaluation probes overlap fitting inputs")
+        frozen = json.loads((a.candidate / "training-probes.json").read_text("utf-8"))
+        if (
+            frozen["id"] != TRAINING_SET_ID
+            or frozen["sha256"] != fingerprint(training)
+            or fingerprint((row["id"], row["rotations"]) for row in frozen["cases"])
+            != fingerprint(training)
+        ):
+            raise ValueError("Candidate did not use the frozen training set")
+        probes = [(label, r, "training") for label, r in training]
+        probes += [(label, r, "exposed-development") for label, r in held_out_cases()]
+        probes += [(label, r, "fresh-held-out") for label, r in fresh]
+        policy = {
+            "id": a.probe_set,
+            "training_id": TRAINING_SET_ID,
+            "fresh_evaluation_id": FRESH_SET_ID,
+            "training_sha256": fingerprint(training),
+            "fresh_evaluation_sha256": fingerprint(fresh),
+            "training_count": len(training),
+            "fresh_evaluation_count": len(fresh),
+            "previous_61_status": "exposed-development-not-held-out",
+            "development_may_overlap_training": True,
+            "improvement_gate": "No per-probe regression above 2um; at least one fresh-probe maximum gap reduced by more than 2um",
+        }
+    else:
+        probes = [(label, r, "training") for label, r in cases()]
+        probes += [(label, r, "held-out") for label, r in held_out_cases()]
+    expected_cases = {label: r for label, r, _ in probes}
     rows = []
     rig.data.pose_position = "POSE"
     arrays = raw["arrays"]
-    for label, rotations in [*cases(), *held_out_cases()]:
+    for label, rotations, split in probes:
         world = global_pose(raw, rotations)
         for name, matrix in zip(raw["names"], world):
             rig.pose.bones[name].matrix = Matrix(
@@ -190,7 +233,7 @@ def main():
         rows.append(
             {
                 "pose": label,
-                "split": "held-out" if label.startswith("held-") else "training",
+                "split": split,
                 "source_raw_transport_max_m": transport,
                 "reference": old_fit,
                 "candidate": new_fit,
@@ -199,12 +242,22 @@ def main():
                 "verified_gap_lower_bound_m": verified["union_gap_lower_bound_m"],
             }
         )
+        if len(rows) % 25 == 0:
+            print("Compared", len(rows), "/", len(probes), "probes", flush=True)
     for bone in rig.pose.bones:
         bone.matrix_basis.identity()
     bpy.context.view_layer.update()
     if before != source_snapshot(mesh, rig):
         raise ValueError("Dense replay changed original source authority")
-    if (
+    if policy is not None:
+        if not any(
+            r["reference"]["skin_gap_m"]["max"] - r["candidate"]["skin_gap_m"]["max"]
+            > 2e-6
+            for r in rows
+            if r["split"] == "fresh-held-out"
+        ):
+            raise ValueError("No measurable improvement on any fresh evaluation probe")
+    elif (
         max(r["candidate"]["skin_gap_m"]["max"] for r in rows)
         >= max(r["reference"]["skin_gap_m"]["max"] for r in rows) - 2e-6
     ):
@@ -241,6 +294,44 @@ def main():
         "physics_acceptance": False,
         "scope": "Sampled source-vertex coverage on public native probes, including held-out probes. No continuous surface/terrain or solver certificate.",
     }
+    if policy is not None:
+        report["probe_policy"] = policy
+        report["scope"] = (
+            "Sampled source-vertex coverage on frozen training, exposed development and fresh evaluation probes. No continuous surface/terrain or solver certificate."
+        )
+        report["splits"] = {
+            split: {
+                "count": sum(r["split"] == split for r in rows),
+                "reference_5mm_count": sum(
+                    r["reference"]["skin_gap_m"]["max"] <= 0.005
+                    for r in rows
+                    if r["split"] == split
+                ),
+                "candidate_5mm_count": sum(
+                    r["five_mm_vertex_coverage_passed"]
+                    for r in rows
+                    if r["split"] == split
+                ),
+                "reference_max_vertex_gap_m": max(
+                    r["reference"]["skin_gap_m"]["max"]
+                    for r in rows
+                    if r["split"] == split
+                ),
+                "candidate_max_vertex_gap_m": max(
+                    r["candidate"]["skin_gap_m"]["max"]
+                    for r in rows
+                    if r["split"] == split
+                ),
+                "improved_by_more_than_2um": sum(
+                    r["reference"]["skin_gap_m"]["max"]
+                    - r["candidate"]["skin_gap_m"]["max"]
+                    > 2e-6
+                    for r in rows
+                    if r["split"] == split
+                ),
+            }
+            for split in ("training", "exposed-development", "fresh-held-out")
+        }
     dump(a.output / "dense-comparison.json", report)
     print(
         "Dense comparison",
