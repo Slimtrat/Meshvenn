@@ -129,7 +129,20 @@ def main(argv=None):
     for f in files:
         x = json.loads(f.read_text("utf-8-sig"))
         expected = x["AssetSha256"].lower()
-        if expected not in (manifest["sha256"], manifest["reference_asset_sha256"]):
+        allowed = {manifest["sha256"], manifest["reference_asset_sha256"]}
+        if manifest["asset_id"] in (
+            "stytch-dummy-cloth-arms-v4",
+            "stytch-dummy-cloth-arms-v5",
+        ):
+            from scripts.author_cloth_arm_surface import ASSET_SHA, ROUNDNESS_ASSET_SHA
+
+            if (
+                manifest["reference_asset_sha256"] != ROUNDNESS_ASSET_SHA
+                or manifest.get("pose_reference_asset_sha256") != ASSET_SHA
+            ):
+                raise ValueError("Unverified pose-reference ancestry")
+            allowed.add(ASSET_SHA)
+        if expected not in allowed:
             raise ValueError(
                 "Pose targets neither this candidate nor its explicit reference"
             )

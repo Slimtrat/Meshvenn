@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "asset_sha256": {
+    "reference": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+    "candidate": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633"
+  },
+  "frames": 72,
+  "fps": 24,
+  "appearance": "pbr",
+  "probes": [
+    {
+      "frame": 0,
+      "shoulder_degrees": 20.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 1,
+      "shoulder_degrees": 20.681483474218634,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 2,
+      "shoulder_degrees": 22.679491924311225,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 3,
+      "shoulder_degrees": 25.85786437626905,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 4,
+      "shoulder_degrees": 30.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 5,
+      "shoulder_degrees": 34.82361909794959,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 6,
+      "shoulder_degrees": 40.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 7,
+      "shoulder_degrees": 45.17638090205041,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 8,
+      "shoulder_degrees": 50.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 9,
+      "shoulder_degrees": 54.14213562373095,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 10,
+      "shoulder_degrees": 57.32050807568878,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 11,
+      "shoulder_degrees": 59.31851652578136,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 12,
+      "shoulder_degrees": 60.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 13,
+      "shoulder_degrees": 59.31851652578138,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 14,
+      "shoulder_degrees": 57.32050807568878,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 15,
+      "shoulder_degrees": 54.14213562373095,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 16,
+      "shoulder_degrees": 50.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 17,
+      "shoulder_degrees": 45.17638090205041,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 18,
+      "shoulder_degrees": 40.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 19,
+      "shoulder_degrees": 34.823619097949596,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 20,
+      "shoulder_degrees": 30.0,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 21,
+      "shoulder_degrees": 25.857864376269053,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 22,
+      "shoulder_degrees": 22.679491924311233,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 23,
+      "shoulder_degrees": 20.681483474218634,
+      "elbow_degrees": 0
+    },
+    {
+      "frame": 24,
+      "shoulder_degrees": 20.0,
+      "elbow_degrees": 0.0
+    },
+    {
+      "frame": 25,
+      "shoulder_degrees": 20.255556302831987,
+      "elbow_degrees": 1.5333378169919325
+    },
+    {
+      "frame": 26,
+      "shoulder_degrees": 21.00480947161671,
+      "elbow_degrees": 6.028856829700249
+    },
+    {
+      "frame": 27,
+      "shoulder_degrees": 22.196699141100893,
+      "elbow_degrees": 13.180194846605362
+    },
+    {
+      "frame": 28,
+      "shoulder_degrees": 23.75,
+      "elbow_degrees": 22.50000000000001
+    },
+    {
+      "frame": 29,
+      "shoulder_degrees": 25.55885716173109,
+      "elbow_degrees": 33.35314297038654
+    },
+    {
+      "frame": 30,
+      "shoulder_degrees": 27.5,
+      "elbow_degrees": 45.00000000000001
+    },
+    {
+      "frame": 31,
+      "shoulder_degrees": 29.44114283826891,
+      "elbow_degrees": 56.64685702961345
+    },
+    {
+      "frame": 32,
+      "shoulder_degrees": 31.249999999999993,
+      "elbow_degrees": 67.49999999999997
+    },
+    {
+      "frame": 33,
+      "shoulder_degrees": 32.80330085889911,
+      "elbow_degrees": 76.81980515339464
+    },
+    {
+      "frame": 34,
+      "shoulder_degrees": 33.99519052838329,
+      "elbow_degrees": 83.97114317029974
+    },
+    {
+      "frame": 35,
+      "shoulder_degrees": 34.74444369716801,
+      "elbow_degrees": 88.46666218300807
+    },
+    {
+      "frame": 36,
+      "shoulder_degrees": 35.0,
+      "elbow_degrees": 90.0
+    },
+    {
+      "frame": 37,
+      "shoulder_degrees": 34.74444369716801,
+      "elbow_degrees": 88.46666218300807
+    },
+    {
+      "frame": 38,
+      "shoulder_degrees": 33.99519052838329,
+      "elbow_degrees": 83.97114317029977
+    },
+    {
+      "frame": 39,
+      "shoulder_degrees": 32.80330085889911,
+      "elbow_degrees": 76.81980515339464
+    },
+    {
+      "frame": 40,
+      "shoulder_degrees": 31.25,
+      "elbow_degrees": 67.49999999999999
+    },
+    {
+      "frame": 41,
+      "shoulder_degrees": 29.44114283826891,
+      "elbow_degrees": 56.646857029613464
+    },
+    {
+      "frame": 42,
+      "shoulder_degrees": 27.5,
+      "elbow_degrees": 45.00000000000001
+    },
+    {
+      "frame": 43,
+      "shoulder_degrees": 25.55885716173109,
+      "elbow_degrees": 33.35314297038654
+    },
+    {
+      "frame": 44,
+      "shoulder_degrees": 23.750000000000004,
+      "elbow_degrees": 22.50000000000003
+    },
+    {
+      "frame": 45,
+      "shoulder_degrees": 22.196699141100893,
+      "elbow_degrees": 13.180194846605369
+    },
+    {
+      "frame": 46,
+      "shoulder_degrees": 21.00480947161671,
+      "elbow_degrees": 6.028856829700252
+    },
+    {
+      "frame": 47,
+      "shoulder_degrees": 20.25555630283199,
+      "elbow_degrees": 1.5333378169919365
+    },
+    {
+      "frame": 48,
+      "shoulder_degrees": 20.0,
+      "elbow_degrees": 0.0
+    },
+    {
+      "frame": 49,
+      "shoulder_degrees": 20.68148347421863,
+      "elbow_degrees": 4.019237886466812
+    },
+    {
+      "frame": 50,
+      "shoulder_degrees": 22.679491924311236,
+      "elbow_degrees": 15.000000000000046
+    },
+    {
+      "frame": 51,
+      "shoulder_degrees": 25.85786437626905,
+      "elbow_degrees": 30.000000000000007
+    },
+    {
+      "frame": 52,
+      "shoulder_degrees": 29.999999999999982,
+      "elbow_degrees": 44.99999999999994
+    },
+    {
+      "frame": 53,
+      "shoulder_degrees": 34.8236190979496,
+      "elbow_degrees": 55.98076211353319
+    },
+    {
+      "frame": 54,
+      "shoulder_degrees": 40.0,
+      "elbow_degrees": 60.0
+    },
+    {
+      "frame": 55,
+      "shoulder_degrees": 45.1763809020504,
+      "elbow_degrees": 55.98076211353319
+    },
+    {
+      "frame": 56,
+      "shoulder_degrees": 50.000000000000014,
+      "elbow_degrees": 44.99999999999996
+    },
+    {
+      "frame": 57,
+      "shoulder_degrees": 54.14213562373095,
+      "elbow_degrees": 30.000000000000007
+    },
+    {
+      "frame": 58,
+      "shoulder_degrees": 57.320508075688764,
+      "elbow_degrees": 15.000000000000046
+    },
+    {
+      "frame": 59,
+      "shoulder_degrees": 59.31851652578138,
+      "elbow_degrees": 4.019237886466821
+    },
+    {
+      "frame": 60,
+      "shoulder_degrees": 60.0,
+      "elbow_degrees": 8.998558695971147e-31
+    },
+    {
+      "frame": 61,
+      "shoulder_degrees": 59.31851652578138,
+      "elbow_degrees": 4.019237886466814
+    },
+    {
+      "frame": 62,
+      "shoulder_degrees": 57.320508075688764,
+      "elbow_degrees": 15.000000000000034
+    },
+    {
+      "frame": 63,
+      "shoulder_degrees": 54.14213562373095,
+      "elbow_degrees": 29.999999999999993
+    },
+    {
+      "frame": 64,
+      "shoulder_degrees": 50.00000000000003,
+      "elbow_degrees": 44.99999999999993
+    },
+    {
+      "frame": 65,
+      "shoulder_degrees": 45.1763809020504,
+      "elbow_degrees": 55.98076211353319
+    },
+    {
+      "frame": 66,
+      "shoulder_degrees": 40.0,
+      "elbow_degrees": 60.0
+    },
+    {
+      "frame": 67,
+      "shoulder_degrees": 34.82361909794961,
+      "elbow_degrees": 55.980762113533196
+    },
+    {
+      "frame": 68,
+      "shoulder_degrees": 29.999999999999982,
+      "elbow_degrees": 44.99999999999994
+    },
+    {
+      "frame": 69,
+      "shoulder_degrees": 25.857864376269053,
+      "elbow_degrees": 30.000000000000014
+    },
+    {
+      "frame": 70,
+      "shoulder_degrees": 22.679491924311243,
+      "elbow_degrees": 15.000000000000073
+    },
+    {
+      "frame": 71,
+      "shoulder_degrees": 20.68148347421863,
+      "elbow_degrees": 4.019237886466812
+    }
+  ],
+  "comparison_video_sha256": "a2ca24a18dffa5ef0cd122c2cc63d3acc70357c3cd23f76c99f3cb59d2e5e565",
+  "normals": "Direct LBS rest normals; no recomputed posed geometric normals",
+  "pbr_tangents": "Blender UV-derived tangent basis; not an exact Godot shader reproduction",
+  "camera": [
+    [
+      2.7,
+      -4,
+      1.65
+    ],
+    [
+      0,
+      0,
+      1.25
+    ],
+    1.8
+  ],
+  "source_unchanged": true,
+  "private_consumer_data_used": false,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "scope": "Public synthetic native motion. Left=reference; right=candidate, identified by SHA. Independent from private Walk replay and consumer admission."
+}

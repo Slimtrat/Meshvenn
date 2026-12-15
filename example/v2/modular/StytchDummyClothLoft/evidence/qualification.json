@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "asset_sha256": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633",
+  "reference_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "policy": {
+    "schema_version": 1,
+    "max_triangles": 18000,
+    "max_source_displacement_m": 0.045,
+    "max_front_projection_error_m": 0.035,
+    "max_height_error_m": 0.035,
+    "max_protected_vertex_changes": 0,
+    "max_distal_section_ratio": 1.4,
+    "native_limits": {
+      "source_structure_changes": [
+        "max",
+        0.0
+      ],
+      "invalid_weights": [
+        "max",
+        0.0
+      ],
+      "export_failures": [
+        "max",
+        0.0
+      ],
+      "appearance_transport_changes": [
+        "max",
+        0.0
+      ],
+      "rest_position_error": [
+        "max",
+        2e-05
+      ],
+      "proximal_link_error": [
+        "max",
+        0.01
+      ],
+      "distal_link_error": [
+        "max",
+        0.01
+      ],
+      "protected_elbow_error": [
+        "max",
+        0.001
+      ],
+      "shoulder_link_error": [
+        "max",
+        0.02
+      ],
+      "protected_shoulder_error": [
+        "max",
+        0.001
+      ],
+      "elbow_radius_retention": [
+        "min",
+        0.65
+      ],
+      "elbow_area_retention": [
+        "min",
+        0.05
+      ],
+      "elbow_inverted_area_fraction": [
+        "max",
+        0.0
+      ]
+    },
+    "scope": "New native arm volume loft relative to 723A, with intentional front silhouette change; older depth-only and LOD budgets retain their scope",
+    "min_observed_front_displacement_m": 0.01,
+    "min_front_arm_silhouette_change": 0.08
+  },
+  "protected_vertex_count": 6157,
+  "protected_vertex_error_m": 0.0,
+  "front_projection_error_m": 0.025941967964172363,
+  "protected_authority_changes": [],
+  "original_surface": {
+    "vertex_count": 8737,
+    "triangle_count": 17512,
+    "surface_area": 3.2061973998264546,
+    "axis_aligned_area_fraction": 0.09277578594181843,
+    "degenerate_triangles": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 24,
+    "signed_volume_observation": 0.1749519076222327,
+    "verification_status": "unknown",
+    "topology_weld": "coincident positions rounded in the same height-normalized frame; observation only",
+    "scope": "Surface/topology diagnostics; no reference morphology or anatomical certificate"
+  },
+  "candidate_surface": {
+    "vertex_count": 8737,
+    "triangle_count": 17512,
+    "surface_area": 3.189165000790447,
+    "axis_aligned_area_fraction": 0.0870135317512455,
+    "degenerate_triangles": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 24,
+    "signed_volume_observation": 0.17533772740100725,
+    "verification_status": "unknown",
+    "topology_weld": "coincident positions rounded in the same height-normalized frame; observation only",
+    "scope": "Surface/topology diagnostics; no reference morphology or anatomical certificate"
+  },
+  "weights_uv_material_pixels_rig_unchanged": true,
+  "images_pbr_unchanged": true,
+  "no_rebuild_passed": true,
+  "native_profile": {
+    "proximal_link_error": 0.00012516451079208857,
+    "distal_link_error": 0.0007678207722684589,
+    "protected_elbow_error": 0.0,
+    "shoulder_link_error": 2.042592194596541e-06,
+    "protected_shoulder_error": 0.0,
+    "elbow_radius_retention": 0.712443829788025,
+    "elbow_area_retention": 0.15262412112816096,
+    "elbow_inverted_area_fraction": 0.0
+  },
+  "failed_native_checks": {},
+  "native_evidence": {
+    "probes": [
+      {
+        "bone": "forearm.L",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 0.00041607945987512255,
+        "proximal_error": 6.767791698079408e-05,
+        "radius_retention": 0.9253980399024904,
+        "area_retention": 0.6481346517560282,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "forearm.L",
+        "degrees": 90,
+        "protected_error": 0.0,
+        "distal_error": 0.0007678207722684589,
+        "proximal_error": 0.00012516451079208857,
+        "radius_retention": 0.7138567844966922,
+        "area_retention": 0.2028045192604483,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "upper_arm.L",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.950824666599616e-06,
+        "proximal_error": 8.810911406605711e-07
+      },
+      {
+        "bone": "upper_arm.L",
+        "degrees": 70,
+        "protected_error": 0.0,
+        "distal_error": 1.7114310934825147e-06,
+        "proximal_error": 5.879824775693231e-07
+      },
+      {
+        "bone": "forearm.R",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 3.488069285943118e-06,
+        "proximal_error": 0.0,
+        "radius_retention": 0.9250796357373597,
+        "area_retention": 0.6173213778840073,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "forearm.R",
+        "degrees": 90,
+        "protected_error": 0.0,
+        "distal_error": 3.852276922422913e-06,
+        "proximal_error": 0.0,
+        "radius_retention": 0.712443829788025,
+        "area_retention": 0.15262412112816096,
+        "inverted_area_fraction": 0.0
+      },
+      {
+        "bone": "upper_arm.R",
+        "degrees": 45,
+        "protected_error": 0.0,
+        "distal_error": 1.8270707314638453e-06,
+        "proximal_error": 6.272890682454967e-07
+      },
+      {
+        "bone": "upper_arm.R",
+        "degrees": 70,
+        "protected_error": 0.0,
+        "distal_error": 2.042592194596541e-06,
+        "proximal_error": 7.75641251108478e-07
+      }
+    ],
+    "rest_restore_error": 0.0,
+    "region_counts": {
+      "L": {
+        "proximal": 226,
+        "shoulder_rigid": 27,
+        "distal": 793,
+        "ring": 261,
+        "protected": 5843
+      },
+      "R": {
+        "proximal": 211,
+        "shoulder_rigid": 21,
+        "distal": 859,
+        "ring": 248,
+        "protected": 5785
+      }
+    }
+  },
+  "structural_contract_passed": true,
+  "passed": true,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "scope": "New source shape qualification, never unchanged-source LOD fidelity or consumer admission",
+  "intentional_arm_volume_change_max_m": 0.03347892045307783,
+  "front_profile_change_intentional": true
+}

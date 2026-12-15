@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "asset_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+    "poses": 180,
+    "max_native_raw_error_m": 2.4100885120319694e-06,
+    "worst_arm_p95_angle_deg": 22.88058447686729,
+    "mean_arm_p95_angle_deg": 21.159847755981712,
+    "sum_arm_negative_facing": 2459,
+    "max_arm_negative_facing": 32
+  },
+  "candidate": {
+    "asset_sha256": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633",
+    "poses": 180,
+    "max_native_raw_error_m": 2.4100885120319694e-06,
+    "worst_arm_p95_angle_deg": 20.826491786054316,
+    "mean_arm_p95_angle_deg": 19.286039172032083,
+    "sum_arm_negative_facing": 3354,
+    "max_arm_negative_facing": 37
+  },
+  "same_pose_hashes": true,
+  "scope": "Reference transforms, not ECF4 consumer capture. Diagnostics are mixed; no uniform all-pose or aesthetic pass.",
+  "private_raw_data_included": false
+}

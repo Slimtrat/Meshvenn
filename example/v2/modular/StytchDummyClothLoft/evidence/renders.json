@@ -1,0 +1,43 @@
+{
+  "policy": {
+    "min_front_arm_silhouette_change": 0.08,
+    "scope": "Intentional volumetric arm authoring. Require visible arm-only frontal contour change; report whole-character differences without unchanged-source fidelity claims."
+  },
+  "reference_sha256": "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f",
+  "candidate_sha256": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633",
+  "views": [
+    {
+      "view": "front",
+      "silhouette_iou": 0.9815247353912843,
+      "interior_linear_rgb_rmse": 0.027631517499685287,
+      "intentional_shape_change": true
+    },
+    {
+      "view": "back",
+      "silhouette_iou": 0.9817005038686146,
+      "interior_linear_rgb_rmse": 0.026644570752978325,
+      "intentional_shape_change": true
+    },
+    {
+      "view": "side",
+      "silhouette_iou": 0.9999676542890412,
+      "interior_linear_rgb_rmse": 0.009678354486823082,
+      "intentional_shape_change": true
+    },
+    {
+      "view": "elbow90",
+      "silhouette_iou": 0.9673212544789254,
+      "interior_linear_rgb_rmse": 0.02563018724322319,
+      "intentional_shape_change": true
+    }
+  ],
+  "passed": true,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "arm_front": {
+    "silhouette_iou": 0.9155045871559633,
+    "changed_union_fraction": 0.08449541284403672,
+    "reference_pixels": 10309,
+    "candidate_pixels": 10570
+  }
+}

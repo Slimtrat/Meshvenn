@@ -4,6 +4,10 @@ PR #104 delivered a source-faithful modular LOD. It did not clear the visible
 wing-like arm panels in the real Stytch Walk. The new surface variant addresses
 the source shape explicitly, outside the MeshVenn engine and consumer pose code.
 
+The immutable 723A result is the parent of the separate
+[local panel-curvature follow-up](cloth-arm-roundness.md); its additional
+20 mm authoring policy is measured from 723A, with old source budgets retained.
+
 The immutable reference is modular cloth `2df4fcf7…`, source `5cd525a3…`.
 Native rest arm sections measured roughly 30–31 cm front/back depth for
 12–14 cm height, with sampled depth/height ratios up to 2.64. On 180 actual Walk
