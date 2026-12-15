@@ -23,6 +23,7 @@ from meshvenn_humanoid.blender.evaluation import make_regions, measure
 from meshvenn_humanoid.models import LIMITS
 from meshvenn_humanoid.skinning import Segment
 from meshvenn_humanoid.surface import round_arm_sections
+from meshvenn_humanoid.roundness import round_arm_panels
 from scripts.author_stytch_cloth import api, author_spec, fingerprint
 from scripts.author_stytch_doll import source_snapshot
 from scripts.cloth_lod import write_json, surface
@@ -41,22 +42,55 @@ POLICY = dict(
     native_limits=LIMITS,
     scope="Intentional source shape authoring; old LOD 5mm approximation budget is not reinterpreted or relaxed",
 )
+ROUNDNESS_SOURCE_SHA = (
+    "342bd3dec7c097b909846298597e2f8d1857a27c8e55531063daa75bf1a890e6"
+)
+ROUNDNESS_ASSET_SHA = "723a2432e3d1cbc7ebe1a91a260cccd35064a030cda29ea1d3d268116498b24f"
+ROUNDNESS_POLICY = dict(
+    POLICY,
+    max_source_displacement_m=0.02,
+    min_mean_panel_excess_reduction=0.10,
+    scope="New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
+)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
-        "--fixture", type=Path, default=ROOT / "example/v2/modular/StytchDummyCloth"
-    )
+    p.add_argument("--fixture", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--target-ratio", type=float, default=1.05)
     p.add_argument("--contour-strength", type=float, default=0.5)
+    p.add_argument(
+        "--surface-policy",
+        choices=("depth-contour-v3", "panel-roundness-v4"),
+        default="depth-contour-v3",
+    )
+    p.add_argument("--panel-strength", type=float, default=0.65)
     a = p.parse_args(argv if argv is not None else sys.argv[sys.argv.index("--") + 1 :])
-    fixture = a.fixture.resolve(strict=True)
+    refinement = a.surface_policy == "panel-roundness-v4"
+    fixture = (
+        a.fixture
+        or ROOT
+        / "example/v2/modular"
+        / ("StytchDummyClothArms" if refinement else "StytchDummyCloth")
+    ).resolve(strict=True)
+    source_sha, asset_sha = (
+        (ROUNDNESS_SOURCE_SHA, ROUNDNESS_ASSET_SHA)
+        if refinement
+        else (SOURCE_SHA, ASSET_SHA)
+    )
+    policy = ROUNDNESS_POLICY if refinement else POLICY
+    recipe_policy = (
+        dict(policy, panel_strength=a.panel_strength)
+        if refinement
+        else dict(
+            policy, target_ratio=a.target_ratio, contour_strength=a.contour_strength
+        )
+    )
     out = a.output.resolve()
     if (
-        source.digest(fixture / "source.blend") != SOURCE_SHA
-        or source.digest(fixture / "character.glb") != ASSET_SHA
+        source.digest(fixture / "source.blend") != source_sha
+        or source.digest(fixture / "character.glb") != asset_sha
     ):
         raise ValueError(
             "This cloth variant only applies to the exact frozen modular source"
@@ -64,7 +98,7 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=False)
     write_json(
         out / "budget.json",
-        dict(POLICY, target_ratio=a.target_ratio, contour_strength=a.contour_strength),
+        recipe_policy,
     )
     package = importlib.import_module(ROOT.name)
     package.register()
@@ -99,15 +133,25 @@ def main(argv=None):
             for role, side in (("left-arm", "L"), ("right-arm", "R"))
         }
         original_local = [tuple(v.co) for v in mesh.data.vertices]
-        edited, shape = round_arm_sections(
-            original_local,
-            [tuple(f.vertices) for f in mesh.data.polygons],
-            old_spec.ownership[mesh.name],
-            chains,
-            target_ratio=a.target_ratio,
-            contour_strength=a.contour_strength,
-            max_displacement=POLICY["max_source_displacement_m"] - 1e-6,
-        )
+        if refinement:
+            edited, shape = round_arm_panels(
+                original_local,
+                [tuple(f.vertices) for f in mesh.data.polygons],
+                old_spec.ownership[mesh.name],
+                chains,
+                strength=a.panel_strength,
+                max_displacement=policy["max_source_displacement_m"] - 1e-6,
+            )
+        else:
+            edited, shape = round_arm_sections(
+                original_local,
+                [tuple(f.vertices) for f in mesh.data.polygons],
+                old_spec.ownership[mesh.name],
+                chains,
+                target_ratio=a.target_ratio,
+                contour_strength=a.contour_strength,
+                max_displacement=policy["max_source_displacement_m"] - 1e-6,
+            )
         for vertex, point in zip(mesh.data.vertices, edited):
             vertex.co = point
         mesh.data.update()
@@ -146,22 +190,28 @@ def main(argv=None):
         sections = [s for r in shape["regions"].values() for s in r["sections"]]
         checks = dict(
             authority_preserved=not changes,
-            triangle_budget=len(triangles) <= POLICY["max_triangles"],
-            source_displacement=displacement <= POLICY["max_source_displacement_m"],
-            front_projection=front_error <= POLICY["max_front_projection_error_m"],
-            height=height_error <= POLICY["max_height_error_m"],
+            triangle_budget=len(triangles) <= policy["max_triangles"],
+            source_displacement=displacement <= policy["max_source_displacement_m"],
+            front_projection=front_error <= policy["max_front_projection_error_m"],
+            height=height_error <= policy["max_height_error_m"],
             protected_vertices=shape["protected_position_changes"] == 0,
             arm_sections=bool(sections)
             and max(s["after_ratio"] for s in sections)
-            <= POLICY["max_distal_section_ratio"],
+            <= policy["max_distal_section_ratio"],
             native_profile=not failures,
         )
+        if refinement:
+            checks["panel_roundness"] = all(
+                r["before_mean_excess85"] > 0
+                and r["after_mean_excess85"]
+                <= r["before_mean_excess85"]
+                * (1 - policy["min_mean_panel_excess_reduction"])
+                for r in shape["regions"].values()
+            )
         report = dict(
-            policy=dict(
-                POLICY, target_ratio=a.target_ratio, contour_strength=a.contour_strength
-            ),
-            reference_asset_sha256=ASSET_SHA,
-            reference_source_sha256=SOURCE_SHA,
+            policy=recipe_policy,
+            reference_asset_sha256=asset_sha,
+            reference_source_sha256=source_sha,
             shape=shape,
             max_displacement_m=displacement,
             max_front_projection_error_m=front_error,
@@ -192,12 +242,12 @@ def main(argv=None):
         plan = deepcopy(
             json.loads((fixture / "partition-authoring.json").read_text("utf-8"))
         )
-        plan["source_blend_sha256"] = SOURCE_SHA
+        plan["source_blend_sha256"] = source_sha
         plan["source_surface_sha256"] = fingerprint(mesh)
         plan["scope"] = (
             "Same frozen face/landmark indices, explicitly rebound to newly authored arm surface"
         )
-        spec, anchors, normalization = author_spec(mesh, rig, plan, SOURCE_SHA)
+        spec, anchors, normalization = author_spec(mesh, rig, plan, source_sha)
         write_json(out / "partition-authoring.json", plan)
         write_json(out / "authoring.json", spec.to_dict())
         g = api("core.geometry_contracts")
@@ -215,7 +265,7 @@ def main(argv=None):
             rig,
             "canonical-biped-v2",
             {b.name: b.name for b in rig.data.bones},
-            "owned-arm-depth-contour-authoring-v3",
+            shape["algorithm"],
         )
         context = p.PipelineContext(
             scene=bpy.context.scene,
@@ -254,14 +304,22 @@ def main(argv=None):
         )
         manifest = dict(
             schema_version=1,
-            asset_id="stytch-dummy-cloth-arms-v3",
-            variant=f"rounded-contour-{round(a.target_ratio*100):03d}-{round(a.contour_strength*100):03d}",
+            asset_id=(
+                "stytch-dummy-cloth-arms-v4"
+                if refinement
+                else "stytch-dummy-cloth-arms-v3"
+            ),
+            variant=(
+                f"panel-roundness-{round(a.panel_strength*100):03d}"
+                if refinement
+                else f"rounded-contour-{round(a.target_ratio*100):03d}-{round(a.contour_strength*100):03d}"
+            ),
             artifact="character.glb",
             sha256=source.digest(out / "character.glb"),
             editable_source="source.blend",
             editable_source_sha256=source.digest(out / "source.blend"),
-            reference_asset_sha256=ASSET_SHA,
-            reference_source_sha256=SOURCE_SHA,
+            reference_asset_sha256=asset_sha,
+            reference_source_sha256=source_sha,
             triangle_count=len(triangles),
             triangle_budget=18000,
             native_joint_count=18,
@@ -283,8 +341,10 @@ def main(argv=None):
             ),
             scope="New intentional source shape, not an approximation of the old flattened surface; consumer replay/visual review required",
         )
+        if refinement:
+            manifest["pose_reference_asset_sha256"] = ASSET_SHA
         write_json(out / "manifest.json", manifest)
-        if source.digest(fixture / "source.blend") != SOURCE_SHA:
+        if source.digest(fixture / "source.blend") != source_sha:
             raise ValueError("Frozen input changed")
         print(
             "NEW SOURCE",

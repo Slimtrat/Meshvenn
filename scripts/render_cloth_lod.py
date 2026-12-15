@@ -38,12 +38,30 @@ def rendered_pixels(path):
         bpy.data.images.remove(image)
 
 
-def render_asset(path, output):
+def render_asset(
+    path,
+    output,
+    *,
+    views=None,
+    palettes=None,
+    appearance="pbr",
+    samples=None,
+    resolution=None,
+    collect_pixels=True,
+):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path), disable_bone_shape=True)
     material = next(
         o.data.materials[0] for o in bpy.context.scene.objects if o.type == "MESH"
     )
+    if appearance == "clay":
+        material = bpy.data.materials.new("Matched diagnostic clay")
+        material.use_nodes = True
+        bsdf = material.node_tree.nodes.get("Principled BSDF")
+        bsdf.inputs["Base Color"].default_value = (0.55, 0.55, 0.55, 1)
+        bsdf.inputs["Roughness"].default_value = 0.7
+    elif appearance != "pbr":
+        raise ValueError("Unsupported matched appearance")
     for obj in list(bpy.context.scene.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
     reader = api("implementations.glb_export.modular_gltf")
@@ -52,9 +70,11 @@ def render_asset(path, output):
     frames = source.glb_frames(path)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = POLICY["samples"]
+    scene.cycles.samples = POLICY["samples"] if samples is None else samples
     scene.cycles.use_denoising = True
-    scene.render.resolution_x = scene.render.resolution_y = POLICY["resolution"]
+    scene.render.resolution_x = scene.render.resolution_y = (
+        POLICY["resolution"] if resolution is None else resolution
+    )
     scene.render.resolution_percentage = 100
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
@@ -82,13 +102,19 @@ def render_asset(path, output):
     data.type = "ORTHO"
     result = {}
     for label, location, target, scale in (
-        ("front", (0.5, -4, 1.12), (0, 0, 0.98), 2.15),
-        ("back", (-0.5, 4, 1.12), (0, 0, 0.98), 2.15),
-        ("side", (4, -0.5, 1.12), (0, 0, 0.98), 2.15),
-        ("elbow90", (0.447, -4, 1.36), (0.447, 0, 1.30), 0.90),
+        views
+        if views is not None
+        else (
+            ("front", (0.5, -4, 1.12), (0, 0, 0.98), 2.15),
+            ("back", (-0.5, 4, 1.12), (0, 0, 0.98), 2.15),
+            ("side", (4, -0.5, 1.12), (0, 0, 0.98), 2.15),
+            ("elbow90", (0.447, -4, 1.36), (0.447, 0, 1.30), 0.90),
+        )
     ):
         palette = np.tile(np.identity(4), (18, 1, 1))
-        if label == "elbow90":
+        if palettes is not None:
+            palette = palettes[label]
+        elif label == "elbow90":
             pivot = Vector(frames["forearm.L"][i][3] for i in range(3))
             delta = (
                 Matrix.Translation(pivot)
@@ -138,7 +164,8 @@ def render_asset(path, output):
         frame = output / (label + ".png")
         scene.render.filepath = str(frame)
         bpy.ops.render.render(write_still=True)
-        result[label] = rendered_pixels(frame)
+        if collect_pixels:
+            result[label] = rendered_pixels(frame)
         for obj in objects:
             mesh = obj.data
             bpy.data.objects.remove(obj, do_unlink=True)
