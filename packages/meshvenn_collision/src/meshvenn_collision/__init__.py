@@ -2,6 +2,7 @@
 
 from .contracts import SourceSnapshot, validate_document, select_present
 from .io import canonical_bytes, digest, load_verified, write_new
+from .feasibility import union_separation_bound
 
 __all__ = [
     "SourceSnapshot",
@@ -11,4 +12,5 @@ __all__ = [
     "digest",
     "load_verified",
     "write_new",
+    "union_separation_bound",
 ]
