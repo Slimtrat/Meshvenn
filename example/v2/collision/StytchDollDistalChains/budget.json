@@ -1,0 +1,10 @@
+{
+  "adaptive_support_gap_target_m": 0.015,
+  "bent_coverage_is_diagnostic": true,
+  "max_convex_vertices": 256,
+  "max_rest_hull_excess_m": 0.04,
+  "max_rest_owned_vertex_gap_m": 0.001,
+  "max_support_planes": 130,
+  "max_transport_error_m": 2e-06,
+  "scope": "Geometric producer fit only; consumer strict contacts, inertia, joints and gameplay remain separate"
+}
