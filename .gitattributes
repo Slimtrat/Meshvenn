@@ -30,3 +30,5 @@ example/v2/modular/StytchDummyClothRoundness/**/*.json text eol=lf
 example/v2/modular/StytchDummyClothRoundness/previews/*.html text eol=lf
 example/v2/modular/StytchDummyClothLoft/**/*.json text eol=lf
 example/v2/modular/StytchDummyClothLoft/previews/*.html text eol=lf
+example/v2/modular/StytchDummyClothJoints/**/*.json text eol=lf
+example/v2/modular/StytchDummyClothJoints/previews/*.html text eol=lf

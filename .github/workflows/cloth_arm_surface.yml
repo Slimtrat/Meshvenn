@@ -6,6 +6,7 @@ on:
       - '.gitattributes'
       - 'packages/meshvenn_humanoid/**'
       - 'scripts/*cloth*'
+      - 'tests/blender_cloth_joint*'
       - 'example/v2/modular/StytchDummyCloth*/**'
       - 'implementations/glb_export/**'
       - 'implementations/authored_source.py'
@@ -17,6 +18,7 @@ on:
       - '.gitattributes'
       - 'packages/meshvenn_humanoid/**'
       - 'scripts/*cloth*'
+      - 'tests/blender_cloth_joint*'
       - 'example/v2/modular/StytchDummyCloth*/**'
       - 'implementations/glb_export/**'
       - 'implementations/authored_source.py'
@@ -35,7 +37,7 @@ jobs:
   surface:
     name: Authored arm source, native rig and portable export
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -106,6 +108,31 @@ jobs:
           --reference example/v2/modular/StytchDummyClothArms/character.glb
           --candidate example/v2/modular/StytchDummyClothLoft/character.glb
           --frames 24 --ffmpeg /usr/bin/ffmpeg --output output/cloth-panel-motion
+      - name: Reject rigid false positives, collapse, unknowns and motionless false bindings
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python tests/blender_cloth_joint_diagnostics_smoke.py
+      - name: Independently qualify the new arm skin on 72 development and 60 separate probes
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_cloth_joint_weights.py --
+          --fixture example/v2/modular/StytchDummyClothJoints --output output/cloth-joint-source
+      - name: Regenerate bounded arm skin attempts without modifying the parent source
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/author_cloth_joint_weights.py -- --output output/cloth-joint-regenerated
+      - name: Qualify the actually regenerated source and its portable export
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_cloth_joint_weights.py --
+          --fixture output/cloth-joint-regenerated --output output/cloth-joint-regenerated-qualification
+      - name: Render matched new skin motion with direct LBS normals
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/render_cloth_motion.py --
+          --reference example/v2/modular/StytchDummyClothLoft/character.glb
+          --candidate example/v2/modular/StytchDummyClothJoints/character.glb
+          --frames 24 --framing upper-body --ffmpeg /usr/bin/ffmpeg --output output/cloth-joint-motion
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -118,4 +145,8 @@ jobs:
             output/cloth-panel-motion/
             output/cloth-loft-source/
             output/cloth-loft-renders/
+            output/cloth-joint-source/
+            output/cloth-joint-regenerated/
+            output/cloth-joint-regenerated-qualification/
+            output/cloth-joint-motion/
           if-no-files-found: warn

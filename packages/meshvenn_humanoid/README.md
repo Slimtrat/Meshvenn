@@ -49,3 +49,11 @@ native joint chain. It preserves X, shared seams, distal hands, topology, rig
 and skin rows. The selected ECF4 source has a separate 45 mm 3D /35 mm frontal
 authoring bound from 723A, plus an independently rendered minimum visible contour
 change. See `docs/cloth-arm-loft.md`; old depth-only budgets retain their scope.
+
+`joint_weights.refine_arm_weights` is the opt-in fixed-geometry follow-up for
+explicitly owned shoulder/elbow skin rows. Graph diffusion smooths attachments
+while locking shoulder child influences, and a bounded longitudinal split
+distributes elbow flexion. Shared seams, non-arm rows and distal hands stay
+exact. The cloth host tries finite recipes, rejects profile/diagnostic failures,
+then qualifies a separate public pose grid. This does not enable a new policy
+in the engine or the existing supervisor. See `docs/cloth-joint-weights.md`.
