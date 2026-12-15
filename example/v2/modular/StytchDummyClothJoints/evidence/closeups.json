@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "asset_sha256": {
+    "reference": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633",
+    "candidate": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0"
+  },
+  "public_probes": {
+    "shoulder": "grid-032",
+    "elbow90": "motion-036"
+  },
+  "views": [
+    [
+      "shoulder",
+      [
+        0.9,
+        -4,
+        1.48
+      ],
+      [
+        0.34,
+        0,
+        1.37
+      ],
+      0.72
+    ],
+    [
+      "elbow90",
+      [
+        0.9,
+        -4,
+        1.35
+      ],
+      [
+        0.39,
+        0,
+        1.27
+      ],
+      0.72
+    ]
+  ],
+  "normals": "Direct LBS rest normals; no posed-normal repair",
+  "visual_acceptance": false,
+  "consumer_admission": false
+}

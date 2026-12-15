@@ -65,6 +65,7 @@ def main():
     p.add_argument("--ffmpeg", type=Path, required=True)
     p.add_argument("--frames", type=int, default=72)
     p.add_argument("--appearance", choices=("clay", "pbr"), default="clay")
+    p.add_argument("--framing", choices=("full", "upper-body"), default="full")
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if not 12 <= a.frames <= 180:
         raise ValueError("Bound native motion to 12..180 frames")
@@ -77,8 +78,10 @@ def main():
         for n in frames
     ):
         raise ValueError("Matched motion requires the same native rest rig")
+    scale = 1.45 if a.framing == "upper-body" else 1.8
+    target = (0, 0, 1.35) if a.framing == "upper-body" else (0, 0, 1.25)
     views = [
-        (f"frame-{i:03d}", (2.7, -4, 1.65), (0, 0, 1.25), 1.8) for i in range(a.frames)
+        (f"frame-{i:03d}", (2.7, -4, 1.65), target, scale) for i in range(a.frames)
     ]
     identities = {
         key: source.digest(getattr(a, key)) for key in ("reference", "candidate")
@@ -134,6 +137,7 @@ def main():
             frames=a.frames,
             fps=24,
             appearance=a.appearance,
+            framing=a.framing,
             probes=probes,
             comparison_video_sha256=source.digest(video),
             normals="Direct LBS rest normals; no recomputed posed geometric normals",

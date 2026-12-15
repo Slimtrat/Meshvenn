@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "asset_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "same_180_reference_pose_hashes": true,
+  "native_profile": {
+    "proximal_link_error": 0.007402948661580096,
+    "distal_link_error": 0.009063142626634265,
+    "protected_elbow_error": 0.0,
+    "shoulder_link_error": 2.042592194596541e-06,
+    "protected_shoulder_error": 0.0,
+    "elbow_radius_retention": 0.711087789907231,
+    "elbow_area_retention": 0.26448522863860074,
+    "elbow_inverted_area_fraction": 0.0
+  },
+  "protected_authority": {
+    "changed_weight_rows": 2021,
+    "protected_rows": 6584,
+    "protected_row_changes": 0,
+    "geometry_uv_normals_maps_rest_rig_exact": true,
+    "locked_distal_shoulder_influences_exact": true,
+    "raw_source_weight_correspondences": 11247
+  },
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "remaining_findings": "Residual armpit folds and ordinary LBS volume loss; facing observations are not certified inversions. Producer reference replay is not a consumer receipt."
+}

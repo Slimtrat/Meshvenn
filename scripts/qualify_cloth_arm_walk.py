@@ -142,6 +142,15 @@ def main(argv=None):
             ):
                 raise ValueError("Unverified pose-reference ancestry")
             allowed.add(ASSET_SHA)
+        elif manifest["asset_id"] == "stytch-dummy-cloth-arms-v6":
+            from scripts.author_cloth_joint_weights import ASSET_SHA, POSE_REFERENCE_SHA
+
+            if (
+                manifest["reference_asset_sha256"] != ASSET_SHA
+                or manifest.get("pose_reference_asset_sha256") != POSE_REFERENCE_SHA
+            ):
+                raise ValueError("Unverified fixed-geometry skin pose ancestry")
+            allowed.add(POSE_REFERENCE_SHA)
         if expected not in allowed:
             raise ValueError(
                 "Pose targets neither this candidate nor its explicit reference"
