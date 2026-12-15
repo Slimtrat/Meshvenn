@@ -33,3 +33,9 @@ See [the wire contract](../../docs/bone-local-collision-v1.md) and
 [the first profile](../../example/v2/collision/StytchDollDistalChains/README.md).
 Loading without a Blender file is covered; Godot/PCK adaptation and physics
 acceptance remain consumer responsibilities.
+
+Pose-informed fitting and the pure `union_separation_bound` API can prove that
+a requested coverage target conflicts with frozen source envelopes. A zero lower
+bound does not establish coverage. This provides a bounded regeneration stop
+signal; it does not alter source, thresholds or physics admission.
+See [pose fitting and feasibility](../../docs/collision-pose-fit.md).

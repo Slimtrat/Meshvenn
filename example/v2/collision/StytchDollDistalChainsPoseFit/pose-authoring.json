@@ -1,0 +1,130 @@
+{
+  "bones": [
+    {
+      "bone": "chest",
+      "convex_points": 196,
+      "feedback_points": 0,
+      "support_planes": 100,
+      "volume_ratio_to_reference": 1.2459521781577
+    },
+    {
+      "bone": "foot.L",
+      "convex_points": 218,
+      "feedback_points": 920,
+      "support_planes": 111,
+      "volume_ratio_to_reference": 1.147753180629579
+    },
+    {
+      "bone": "foot.R",
+      "convex_points": 218,
+      "feedback_points": 691,
+      "support_planes": 111,
+      "volume_ratio_to_reference": 1.1871151304416094
+    },
+    {
+      "bone": "forearm.L",
+      "convex_points": 192,
+      "feedback_points": 268,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.320929836768825
+    },
+    {
+      "bone": "forearm.R",
+      "convex_points": 192,
+      "feedback_points": 124,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.3741714331080863
+    },
+    {
+      "bone": "hand.L",
+      "convex_points": 192,
+      "feedback_points": 152,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.0585855079068067
+    },
+    {
+      "bone": "hand.R",
+      "convex_points": 192,
+      "feedback_points": 92,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.065384058330358
+    },
+    {
+      "bone": "head",
+      "convex_points": 192,
+      "feedback_points": 0,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.0086916959557588
+    },
+    {
+      "bone": "pelvis",
+      "convex_points": 192,
+      "feedback_points": 0,
+      "support_planes": 98,
+      "volume_ratio_to_reference": 1.0299636436761468
+    },
+    {
+      "bone": "shin.L",
+      "convex_points": 196,
+      "feedback_points": 87,
+      "support_planes": 100,
+      "volume_ratio_to_reference": 1.3858393731906054
+    },
+    {
+      "bone": "shin.R",
+      "convex_points": 206,
+      "feedback_points": 54,
+      "support_planes": 105,
+      "volume_ratio_to_reference": 1.4859203857569188
+    },
+    {
+      "bone": "spine",
+      "convex_points": 194,
+      "feedback_points": 122,
+      "support_planes": 99,
+      "volume_ratio_to_reference": 1.2522379631716838
+    },
+    {
+      "bone": "thigh.L",
+      "convex_points": 208,
+      "feedback_points": 183,
+      "support_planes": 106,
+      "volume_ratio_to_reference": 1.3510253249941557
+    },
+    {
+      "bone": "thigh.R",
+      "convex_points": 202,
+      "feedback_points": 151,
+      "support_planes": 103,
+      "volume_ratio_to_reference": 1.330509820936681
+    },
+    {
+      "bone": "upper_arm.L",
+      "convex_points": 194,
+      "feedback_points": 86,
+      "support_planes": 99,
+      "volume_ratio_to_reference": 1.4076587986724534
+    },
+    {
+      "bone": "upper_arm.R",
+      "convex_points": 194,
+      "feedback_points": 133,
+      "support_planes": 99,
+      "volume_ratio_to_reference": 1.5046444187626682
+    }
+  ],
+  "cohorts_unchanged": true,
+  "feedback_radius_m": 0.037,
+  "policy": {
+    "adaptive_support_gap_target_m": 0.015,
+    "bent_coverage_is_diagnostic": true,
+    "max_convex_vertices": 256,
+    "max_rest_hull_excess_m": 0.04,
+    "max_rest_owned_vertex_gap_m": 0.001,
+    "max_support_planes": 130,
+    "max_transport_error_m": 2e-06,
+    "scope": "Geometric producer fit only; consumer strict contacts, inertia, joints and gameplay remain separate"
+  },
+  "reference_artifact_sha256": "d01bd4b3e54f3873777c9b6528824f41d18d6ab968491e1f973016035a893d87",
+  "scope": "Only public native training probes; no held-out pose feedback, source/weights/rig/threshold edits or consumer admission"
+}

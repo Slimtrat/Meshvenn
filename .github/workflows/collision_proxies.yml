@@ -8,6 +8,7 @@ on:
       - 'example/v2/collision/**'
       - 'example/v2/modular/StytchDollDistalChains/**'
       - 'implementations/glb_export/modular_gltf.py'
+      - 'tests/blender_collision_feasibility.py'
       - '.github/workflows/collision_proxies.yml'
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - 'example/v2/collision/**'
       - 'example/v2/modular/StytchDollDistalChains/**'
       - 'implementations/glb_export/modular_gltf.py'
+      - 'tests/blender_collision_feasibility.py'
       - '.github/workflows/collision_proxies.yml'
   workflow_dispatch:
 
@@ -102,6 +104,42 @@ jobs:
             exit 1
           fi
           python -c "import json; d=json.load(open('output/collision-rejected-proof/qualification.json')); assert not d['passed'] and d['rest_max_hull_excess_m'] > d['policy']['max_rest_hull_excess_m'] and d['source_authority_unchanged']"
+      - name: Replay the published separation certificates against actual source
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/audit_collision_feasibility.py --
+          --verify example/v2/collision/StytchDollDistalChainsPoseFit/feasibility.json
+          --output output/collision-feasibility --geometry-deps tmp/geometry-deps
+      - name: Reject forged witnesses including omitted bodies and NaN frames
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python tests/blender_collision_feasibility.py --
+          example/v2/collision/StytchDollDistalChainsPoseFit/feasibility.json tmp/geometry-deps
+      - name: Qualify pose-aware profile against original frozen rest budgets
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_collision_proxies.py --
+          --bundle example/v2/collision/StytchDollDistalChainsPoseFit
+          --output output/collision-pose-rest --geometry-deps tmp/geometry-deps
+      - name: Compare original and new profiles on 22 training and 39 held-out probes
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_collision_pose_fit.py --
+          --candidate example/v2/collision/StytchDollDistalChainsPoseFit
+          --output output/collision-pose-dense --geometry-deps tmp/geometry-deps
+      - name: Verify deterministic pose fitting without changing the source
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+              --python scripts/author_collision_pose_fit.py -- --output "output/collision-pose-$n" --geometry-deps tmp/geometry-deps
+          done
+          cmp output/collision-pose-1/collision-proxies.json output/collision-pose-2/collision-proxies.json
+          cmp output/collision-pose-1/face-ownership.json example/v2/collision/StytchDollDistalChains/face-ownership.json
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+            --python scripts/qualify_collision_proxies.py -- --bundle output/collision-pose-1 \
+            --output output/collision-pose-regenerated --geometry-deps tmp/geometry-deps
       - uses: actions/upload-artifact@v4
         if: always()
         with:
