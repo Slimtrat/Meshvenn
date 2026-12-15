@@ -130,7 +130,10 @@ def main(argv=None):
         x = json.loads(f.read_text("utf-8-sig"))
         expected = x["AssetSha256"].lower()
         allowed = {manifest["sha256"], manifest["reference_asset_sha256"]}
-        if manifest["asset_id"] == "stytch-dummy-cloth-arms-v4":
+        if manifest["asset_id"] in (
+            "stytch-dummy-cloth-arms-v4",
+            "stytch-dummy-cloth-arms-v5",
+        ):
             from scripts.author_cloth_arm_surface import ASSET_SHA, ROUNDNESS_ASSET_SHA
 
             if (

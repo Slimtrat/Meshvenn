@@ -20,6 +20,7 @@ from scripts.author_cloth_arm_surface import (
     ROUNDNESS_SOURCE_SHA,
     ROUNDNESS_ASSET_SHA,
     ROUNDNESS_POLICY,
+    LOFT_POLICY,
 )
 from meshvenn_humanoid.skinning import Segment
 from meshvenn_humanoid.roundness import arm_sections, section_quality
@@ -44,7 +45,11 @@ def main(argv=None):
     )
     out.mkdir(exist_ok=False, parents=True)
     manifest = json.loads((fixture / "manifest.json").read_text("utf-8"))
-    refinement = manifest["asset_id"] == "stytch-dummy-cloth-arms-v4"
+    loft = manifest["asset_id"] == "stytch-dummy-cloth-arms-v5"
+    refinement = manifest["asset_id"] in (
+        "stytch-dummy-cloth-arms-v4",
+        "stytch-dummy-cloth-arms-v5",
+    )
     reference = (
         a.reference
         or ROOT
@@ -56,7 +61,7 @@ def main(argv=None):
         if refinement
         else (SOURCE_SHA, ASSET_SHA)
     )
-    policy = ROUNDNESS_POLICY if refinement else POLICY
+    policy = LOFT_POLICY if loft else (ROUNDNESS_POLICY if refinement else POLICY)
     write_json(out / "budget.json", policy)
     if (
         source.digest(reference / "source.blend") != source_sha
@@ -135,19 +140,20 @@ def main(argv=None):
                 if frame["coordinates"][i][0] >= frame["wrist"]
             }
         )
-        old_quality, new_quality = section_quality(
-            original[0], frames
-        ), section_quality(current[0], frames)
-        if not all(
-            new_quality[r]["mean_excess85"]
-            <= old_quality[r]["mean_excess85"]
-            * (1 - policy["min_mean_panel_excess_reduction"])
-            for r in frames
-        ):
-            raise ValueError(
-                "Local section roundness did not improve within the frozen policy"
-            )
-        roundness = dict(reference=old_quality, candidate=new_quality)
+        if not loft:
+            old_quality, new_quality = section_quality(
+                original[0], frames
+            ), section_quality(current[0], frames)
+            if not all(
+                new_quality[r]["mean_excess85"]
+                <= old_quality[r]["mean_excess85"]
+                * (1 - policy["min_mean_panel_excess_reduction"])
+                for r in frames
+            ):
+                raise ValueError(
+                    "Local section roundness did not improve within the frozen policy"
+                )
+            roundness = dict(reference=old_quality, candidate=new_quality)
     protected_error = max(math.dist(original[0][i], current[0][i]) for i in protected)
     front_error = max(
         math.hypot(a[0] - b[0], a[2] - b[2]) for a, b in zip(original[0], current[0])
@@ -162,10 +168,22 @@ def main(argv=None):
             )
     if (
         protected_error != 0
-        or front_error != 0
+        or (
+            front_error > policy["max_front_projection_error_m"]
+            if loft
+            else front_error != 0
+        )
         or not 0 < move <= policy["max_source_displacement_m"]
     ):
-        raise ValueError("Source change escaped its explicit arm-depth scope")
+        raise ValueError("Source change escaped its explicit arm authoring scope")
+    if loft and not all(
+        max(abs(original[0][i][2] - current[0][i][2]) for i in f["exclusive"])
+        >= policy["min_observed_front_displacement_m"]
+        for f in frames.values()
+    ):
+        raise ValueError(
+            "Native arm loft did not produce the required frontal profile change"
+        )
     package = __import__("importlib").import_module(ROOT.name)
     package.register()
     try:
@@ -238,6 +256,11 @@ def main(argv=None):
     )
     if roundness is not None:
         report["roundness"] = roundness
+    if loft:
+        report["intentional_arm_volume_change_max_m"] = report.pop(
+            "intentional_arm_depth_change_max_m"
+        )
+        report["front_profile_change_intentional"] = True
     write_json(out / "qualification.json", report)
     if source.digest(fixture / "source.blend") != manifest["editable_source_sha256"]:
         raise ValueError("Frozen source file changed")

@@ -48,6 +48,7 @@ def render_asset(
     samples=None,
     resolution=None,
     collect_pixels=True,
+    mesh_roles=None,
 ):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path), disable_bone_shape=True)
@@ -66,6 +67,19 @@ def render_asset(
         bpy.data.objects.remove(obj, do_unlink=True)
     reader = api("implementations.glb_export.modular_gltf")
     document, binary = reader.read_glb(path)
+    selected_meshes = None
+    if mesh_roles is not None:
+        spec = document["asset"]["extras"]["meshvenn_modular_character"]["spec"]
+        selected_nodes = {
+            r["node_name"] for r in spec["regions"] if r["role"] in mesh_roles
+        }
+        selected_meshes = {
+            n["mesh"]
+            for n in document["nodes"]
+            if n.get("name") in selected_nodes and "mesh" in n
+        }
+        if len(selected_meshes) != len(mesh_roles):
+            raise ValueError("Missing explicit anatomical render regions")
     names = [document["nodes"][i]["name"] for i in document["skins"][0]["joints"]]
     frames = source.glb_frames(path)
     scene = bpy.context.scene
@@ -124,7 +138,9 @@ def render_asset(
             for name in ("forearm.L", "hand.L"):
                 palette[names.index(name)] = np.array(delta)
         objects = []
-        for item in document["meshes"]:
+        for mesh_index, item in enumerate(document["meshes"]):
+            if selected_meshes is not None and mesh_index not in selected_meshes:
+                continue
             for primitive in item["primitives"]:
                 attributes = {
                     k: np.array(reader.read_accessor(document, binary, v))

@@ -24,6 +24,7 @@ from meshvenn_humanoid.models import LIMITS
 from meshvenn_humanoid.skinning import Segment
 from meshvenn_humanoid.surface import round_arm_sections
 from meshvenn_humanoid.roundness import round_arm_panels
+from meshvenn_humanoid.loft import loft_arm_volumes
 from scripts.author_stytch_cloth import api, author_spec, fingerprint
 from scripts.author_stytch_doll import source_snapshot
 from scripts.cloth_lod import write_json, surface
@@ -52,6 +53,15 @@ ROUNDNESS_POLICY = dict(
     min_mean_panel_excess_reduction=0.10,
     scope="New local arm panel authoring relative to immutable 723A; prior shape and LOD budgets remain unchanged",
 )
+LOFT_POLICY = dict(
+    POLICY,
+    max_source_displacement_m=0.045,
+    max_front_projection_error_m=0.035,
+    max_height_error_m=0.035,
+    min_observed_front_displacement_m=0.01,
+    min_front_arm_silhouette_change=0.08,
+    scope="New native arm volume loft relative to 723A, with intentional front silhouette change; older depth-only and LOD budgets retain their scope",
+)
 
 
 def main(argv=None):
@@ -62,12 +72,14 @@ def main(argv=None):
     p.add_argument("--contour-strength", type=float, default=0.5)
     p.add_argument(
         "--surface-policy",
-        choices=("depth-contour-v3", "panel-roundness-v4"),
+        choices=("depth-contour-v3", "panel-roundness-v4", "arm-loft-v5"),
         default="depth-contour-v3",
     )
     p.add_argument("--panel-strength", type=float, default=0.65)
+    p.add_argument("--loft-strength", type=float, default=0.85)
     a = p.parse_args(argv if argv is not None else sys.argv[sys.argv.index("--") + 1 :])
-    refinement = a.surface_policy == "panel-roundness-v4"
+    refinement = a.surface_policy != "depth-contour-v3"
+    loft = a.surface_policy == "arm-loft-v5"
     fixture = (
         a.fixture
         or ROOT
@@ -79,12 +91,16 @@ def main(argv=None):
         if refinement
         else (SOURCE_SHA, ASSET_SHA)
     )
-    policy = ROUNDNESS_POLICY if refinement else POLICY
+    policy = LOFT_POLICY if loft else (ROUNDNESS_POLICY if refinement else POLICY)
     recipe_policy = (
-        dict(policy, panel_strength=a.panel_strength)
-        if refinement
-        else dict(
-            policy, target_ratio=a.target_ratio, contour_strength=a.contour_strength
+        dict(policy, loft_strength=a.loft_strength)
+        if loft
+        else (
+            dict(policy, panel_strength=a.panel_strength)
+            if refinement
+            else dict(
+                policy, target_ratio=a.target_ratio, contour_strength=a.contour_strength
+            )
         )
     )
     out = a.output.resolve()
@@ -133,7 +149,17 @@ def main(argv=None):
             for role, side in (("left-arm", "L"), ("right-arm", "R"))
         }
         original_local = [tuple(v.co) for v in mesh.data.vertices]
-        if refinement:
+        if loft:
+            edited, shape = loft_arm_volumes(
+                original_local,
+                [tuple(f.vertices) for f in mesh.data.polygons],
+                old_spec.ownership[mesh.name],
+                chains,
+                strength=a.loft_strength,
+                max_displacement=policy["max_source_displacement_m"] - 1e-6,
+                max_front_displacement=policy["max_front_projection_error_m"] - 1e-6,
+            )
+        elif refinement:
             edited, shape = round_arm_panels(
                 original_local,
                 [tuple(f.vertices) for f in mesh.data.polygons],
@@ -200,7 +226,13 @@ def main(argv=None):
             <= policy["max_distal_section_ratio"],
             native_profile=not failures,
         )
-        if refinement:
+        if loft:
+            checks["front_profile_change"] = all(
+                r["max_front_displacement_m"]
+                >= policy["min_observed_front_displacement_m"]
+                for r in shape["regions"].values()
+            )
+        elif refinement:
             checks["panel_roundness"] = all(
                 r["before_mean_excess85"] > 0
                 and r["after_mean_excess85"]
@@ -305,14 +337,22 @@ def main(argv=None):
         manifest = dict(
             schema_version=1,
             asset_id=(
-                "stytch-dummy-cloth-arms-v4"
-                if refinement
-                else "stytch-dummy-cloth-arms-v3"
+                "stytch-dummy-cloth-arms-v5"
+                if loft
+                else (
+                    "stytch-dummy-cloth-arms-v4"
+                    if refinement
+                    else "stytch-dummy-cloth-arms-v3"
+                )
             ),
             variant=(
-                f"panel-roundness-{round(a.panel_strength*100):03d}"
-                if refinement
-                else f"rounded-contour-{round(a.target_ratio*100):03d}-{round(a.contour_strength*100):03d}"
+                f"native-volume-loft-{round(a.loft_strength*100):03d}"
+                if loft
+                else (
+                    f"panel-roundness-{round(a.panel_strength*100):03d}"
+                    if refinement
+                    else f"rounded-contour-{round(a.target_ratio*100):03d}-{round(a.contour_strength*100):03d}"
+                )
             ),
             artifact="character.glb",
             sha256=source.digest(out / "character.glb"),
