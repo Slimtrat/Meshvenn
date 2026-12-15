@@ -1,0 +1,15 @@
+{
+  "candidate-arm-mask.png": "6932390880b806f95a3c39207dded1a7bf0f29afee162f1e3632615cdaa7c114",
+  "candidate-back.png": "ec2df48cb27c46a15cbc5af137e56db3a9be5ec29cdc69998f508a1363fe13c7",
+  "candidate-elbow90.png": "b3f141aaa4df5feccec24e87d833aec900e7e355042b2e8db5dec65a805f3990",
+  "candidate-front.png": "63c45cfe20d7e537f6ebb6895d133f954c18b8d364580c0995e9843c252a90fa",
+  "candidate-side.png": "2619a2497dcfbe2224ffbb492c8d56674ffb6f66998b7281fd3c5e6f333b8e53",
+  "clay-comparison.mp4": "9d8b258f3809a1efb155856e3ecb0a5d45f0b0b9aeb9e1b8d74811fe1309618f",
+  "index.html": "c301748abfcbbb26144127784f2c8157a01396a85d7ca19a6f56416118e050e7",
+  "pbr-comparison.mp4": "a2ca24a18dffa5ef0cd122c2cc63d3acc70357c3cd23f76c99f3cb59d2e5e565",
+  "reference-arm-mask.png": "adc3b03c289d06d6705595de294423126a0d2f418a54dea08443b9e5e8a97f7d",
+  "reference-back.png": "ea8b512137137e0f03cb51abee7bccfc7c5de1ad65c1621d9e8d6ea18fa91c96",
+  "reference-elbow90.png": "dd1e0363a779d92e7081e8a7c23f96078c8c75f7c783348de31c3b2f3c756e0c",
+  "reference-front.png": "7127fd285d63fa8d60ce64461e307385a658734eb818e8a8ed7f9b5c49271284",
+  "reference-side.png": "0d0f393eac17fab97a9aae84a89363bb770d8cba713d4fa0cbb004c3208c0564"
+}

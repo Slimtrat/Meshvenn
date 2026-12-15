@@ -43,3 +43,9 @@ seams, and returns a bounded Y-only edit plus section diagnostics. The selected
 cloth recipe uses a 20 mm incremental bound from 723A. It is separate from the
 weight supervisor and from artistic/consumer acceptance. See
 `docs/cloth-arm-roundness.md` and the labelled BA96 review bundle.
+
+`loft.loft_arm_volumes` explicitly reshapes Y/Z arm volumes around the existing
+native joint chain. It preserves X, shared seams, distal hands, topology, rig
+and skin rows. The selected ECF4 source has a separate 45 mm 3D /35 mm frontal
+authoring bound from 723A, plus an independently rendered minimum visible contour
+change. See `docs/cloth-arm-loft.md`; old depth-only budgets retain their scope.

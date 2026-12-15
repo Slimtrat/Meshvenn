@@ -35,7 +35,7 @@ jobs:
   surface:
     name: Authored arm source, native rig and portable export
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -87,12 +87,24 @@ jobs:
           --output output/cloth-panel-renders
       - name: Install video encoder for the matched public native clip
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Independently qualify visible native arm volumes and packed-source export
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_cloth_arm_surface.py --
+          --fixture example/v2/modular/StytchDummyClothLoft --output output/cloth-loft-source
+      - name: Require actual frontal arm silhouette change in matched renders
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/render_cloth_surface.py --
+          --reference example/v2/modular/StytchDummyClothArms/character.glb
+          --candidate example/v2/modular/StytchDummyClothLoft/character.glb
+          --volume-review --output output/cloth-loft-renders
       - name: Replay public shoulder and elbow motion with direct LBS normals
         run: >-
           .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
           --python scripts/render_cloth_motion.py --
           --reference example/v2/modular/StytchDummyClothArms/character.glb
-          --candidate example/v2/modular/StytchDummyClothRoundness/character.glb
+          --candidate example/v2/modular/StytchDummyClothLoft/character.glb
           --frames 24 --ffmpeg /usr/bin/ffmpeg --output output/cloth-panel-motion
       - uses: actions/upload-artifact@v4
         if: always()
@@ -104,4 +116,6 @@ jobs:
             output/cloth-panel-source/
             output/cloth-panel-renders/
             output/cloth-panel-motion/
+            output/cloth-loft-source/
+            output/cloth-loft-renders/
           if-no-files-found: warn

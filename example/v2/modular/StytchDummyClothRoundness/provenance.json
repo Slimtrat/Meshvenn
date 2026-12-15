@@ -16,7 +16,7 @@
   "source_images_changed": false,
   "weights_uv_rest_rig_changed": false,
   "geometry_changed_intentionally": true,
-  "consumer_status": "producer-only-not-consumer-qualified",
+  "consumer_status": "retained-not-selected-visible-change-insufficient",
   "selected": false,
   "visual_acceptance": false,
   "consumer_admission": false,

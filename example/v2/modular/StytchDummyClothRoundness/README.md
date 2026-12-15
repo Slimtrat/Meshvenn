@@ -1,5 +1,9 @@
 # Cloth dummy — local arm curvature
 
+**Retained experiment, not selected:** the user's review found the visible change
+insufficient. Continue with the separate [native volume loft](../StytchDummyClothLoft/).
+The immutable BA96 source and its measurements remain here for comparison.
+
 [Open the labelled before/after viewer](previews/index.html).
 Reference 723A is on the left; this BA96 variant is on the right.
 The viewer includes matched rest/elbow images and two 72-frame native motion
