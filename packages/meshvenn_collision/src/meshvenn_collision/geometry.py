@@ -16,6 +16,13 @@ def vector(value, count=3):
     return tuple(number(x) for x in value)
 
 
+def positive_dimension(value):
+    value = number(value)
+    if value <= 0 or struct.unpack("<f", struct.pack("<f", value))[0] <= 0:
+        raise ValueError("Shape dimensions must remain positive in native float32")
+    return value
+
+
 def sub(a, b):
     return tuple(x - y for x, y in zip(a, b))
 

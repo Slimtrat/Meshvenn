@@ -3,6 +3,8 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 
 from meshvenn_collision import (
     SourceSnapshot,
@@ -99,6 +101,27 @@ class ContractTests(unittest.TestCase):
             asset.write_bytes(b"different-glb")
             with self.assertRaisesRegex(ValueError, "GLB byte"):
                 load_verified(artifact, asset, artifact_sha256=sha, source=source)
+
+    def test_selected_glb_size_is_checked_before_hashing(self):
+        source, doc = fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            artifact = Path(folder) / "collision.json"
+            sha = write_new(artifact, doc, source=source)
+            actual_stat = Path.stat
+
+            def file_stat(path, *args, **kwargs):
+                if path.name == "oversized.glb":
+                    return SimpleNamespace(st_size=256 * 1024 * 1024 + 1)
+                return actual_stat(path, *args, **kwargs)
+
+            with patch.object(Path, "stat", file_stat):
+                with self.assertRaisesRegex(ValueError, "GLB byte budget"):
+                    load_verified(
+                        artifact,
+                        Path(folder) / "oversized.glb",
+                        artifact_sha256=sha,
+                        source=source,
+                    )
 
     def test_duplicate_json_keys_are_rejected_even_with_matching_hash(self):
         source, doc = fixture()
@@ -201,6 +224,9 @@ class ContractTests(unittest.TestCase):
             {"kind": "box", "size": [1, 0, 3]},
             {"kind": "sphere", "radius": True},
             {"kind": "capsule", "radius": 1, "height": 1},
+            {"kind": "sphere", "radius": 1e-100},
+            {"kind": "box", "size": [1, 1e-100, 1]},
+            {"kind": "capsule", "radius": 1e-101, "height": 1e-100},
         ):
             doc["proxies"][0]["shape"] = shape
             with self.assertRaises(ValueError):

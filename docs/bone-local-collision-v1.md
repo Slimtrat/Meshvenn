@@ -69,6 +69,7 @@ Qhull for the hull, checks positive volume and closed hull adjacency/Euler
 topology, and measures the actual exported points. Tiny tessellation faces are
 not treated as authored skin topology or transported as collision triangles.
 The library independently checks noncoplanarity in double and native float32.
+Primitive dimensions must also remain positive after native float32 conversion.
 
 `absence_policy` is exactly:
 
@@ -88,7 +89,8 @@ from skin, and no replacement skeleton is created.
 The sidecar stores the original GLB SHA. A separate `delivery.json` stores
 the sidecar byte SHA, avoiding circular hashes or mutation of the original GLB.
 Callers must select the expected SHA from trusted provenance before loading.
-The library validates actual sidecar AND GLB bytes, then exact metadata against
+The library bounds the sidecar to 2 MiB and the selected GLB to 256 MiB before
+hashing, validates actual sidecar AND GLB bytes, then exact metadata against
 `SourceSnapshot`. The snapshot's bone/region/helper/exclusion mapping is supplied
 by the source adapter, never copied from unverified artifact claims.
 

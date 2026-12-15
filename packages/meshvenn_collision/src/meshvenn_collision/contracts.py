@@ -4,7 +4,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import re
 
-from .geometry import convex, number, rigid, vector
+from .geometry import convex, number, positive_dimension, rigid, vector
 
 CONTRACT = "meshvenn.bone-local-collision"
 FRAME = {
@@ -57,17 +57,15 @@ def validate_shape(shape):
         return convex(shape["points"])
     if kind == "box":
         fields(shape, ("kind", "size"))
-        if any(v <= 0 for v in vector(shape["size"])):
-            raise ValueError("Box full dimensions must be positive")
+        for value in vector(shape["size"]):
+            positive_dimension(value)
     elif kind == "sphere":
         fields(shape, ("kind", "radius"))
-        if number(shape["radius"]) <= 0:
-            raise ValueError("Sphere radius must be positive")
+        positive_dimension(shape["radius"])
     elif kind == "capsule":
         fields(shape, ("kind", "radius", "height"))
-        if (
-            number(shape["radius"]) <= 0
-            or number(shape["height"]) < 2 * shape["radius"]
+        if positive_dimension(shape["height"]) < 2 * positive_dimension(
+            shape["radius"]
         ):
             raise ValueError("Capsule height includes both caps")
     else:

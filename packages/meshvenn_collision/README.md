@@ -20,6 +20,8 @@ JSON rejects duplicate/unknown fields, nonfinite geometry, mirrored/scaled frame
 duplicate/unknown/missing bones, incorrect anatomical roles and ambiguous units.
 Convex point sets must retain a positive 3D volume in both double and float32.
 Sphere, full-size box and total-height Y-axis capsule representations are explicit.
+Their dimensions must remain positive in native float32. Input byte limits are
+2 MiB for a sidecar and 256 MiB for a selected GLB, checked before hashing.
 
 An absent region loses all its owned proxies. Broken but attached anatomy remains
 present. A non-contact helper retains a valid inertia shape; the consumer controls

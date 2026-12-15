@@ -6,6 +6,7 @@ from pathlib import Path
 from .contracts import sha256, validate_document
 
 MAX_BYTES = 2 * 1024 * 1024
+MAX_GLB_BYTES = 256 * 1024 * 1024
 
 
 def canonical_bytes(value):
@@ -41,6 +42,8 @@ def load_verified(path, asset_path, *, artifact_sha256, source):
         raw = stream.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES or hashlib.sha256(raw).hexdigest() != artifact_sha256:
         raise ValueError("Collision sidecar byte identity mismatch")
+    if not 1 <= Path(asset_path).stat().st_size <= MAX_GLB_BYTES:
+        raise ValueError("Selected GLB byte budget exceeded")
     if digest(asset_path) != source.identity["asset_sha256"]:
         raise ValueError("Selected GLB byte identity mismatch")
     value = json.loads(
