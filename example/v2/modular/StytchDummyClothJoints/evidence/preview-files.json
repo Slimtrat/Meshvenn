@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "files": {
+    "previews/clay-comparison.mp4": "40a58fcb1dafc634be685bd574029adce453894f67cba40d82da86416c081cec",
+    "previews/elbow-comparison.png": "f3a512d64b2a32d87240d214066d744bc5d995102484a741f2313e00d76085e8",
+    "previews/index.html": "9888c6bd775f626ce75a47a5f8e050a40f816b9005194e7b285251aa1bbc2b85",
+    "previews/pbr-comparison.mp4": "c1e51c4cbdcb01c1b2ba7ce30b0fcfaf2bad1aec95e4a895deb508add6405448",
+    "previews/shoulder-comparison.png": "49bd42743c20f437fadba8e209be5bf003d5c62c6a1a05b21635b0347f2474ae",
+    "evidence/clay-motion.json": "e4f3f185878d799a088d679e4eb3b6b117ead216d9423beaa0d429d959137ade",
+    "evidence/pbr-motion.json": "162af6895be763064d49722033efd08e558f0a87127aa43c601062613a91d2ba",
+    "evidence/closeups.json": "4d1e4f0e2291c21e22144ab5636b319051554170ccee158f6f2cafd15364c932"
+  }
+}

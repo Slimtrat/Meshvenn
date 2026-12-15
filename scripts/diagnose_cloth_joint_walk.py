@@ -74,6 +74,8 @@ def main(argv=None):
             raise ValueError("Unsupported reference pose identity/convention")
         bones = [dict(b, Index=i) for i, b in enumerate(x["Bones"])]
         parents = [b["Parent"] for b in bones]
+        if parents != raw["parents"]:
+            raise ValueError("Reference native parent hierarchy differs")
         rest = accumulated(bones, raw["names"], parents, "Rest")
         posed = accumulated(bones, raw["names"], parents, "Pose")
         expected = np.array([raw["frames"][n] for n in raw["names"]])

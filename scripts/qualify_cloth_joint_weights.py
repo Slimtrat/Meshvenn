@@ -129,7 +129,12 @@ def main(argv=None):
     raw, new = read_surface(reference / "character.glb"), read_surface(
         fixture / "character.glb"
     )
-    if raw["names"] != new["names"] or raw["frames"] != new["frames"]:
+    if (
+        raw["names"] != new["names"]
+        or raw["frames"] != new["frames"]
+        or raw["node_structure"] != new["node_structure"]
+        or not np.array_equal(raw["inverse_bind"], new["inverse_bind"])
+    ):
         raise ValueError("Native joint identities/rests changed")
     if (
         not np.array_equal(raw["triangles"], new["triangles"])
@@ -193,6 +198,8 @@ def main(argv=None):
     if (
         reexport["names"] != new["names"]
         or reexport["frames"] != new["frames"]
+        or reexport["node_structure"] != new["node_structure"]
+        or not np.array_equal(reexport["inverse_bind"], new["inverse_bind"])
         or not np.array_equal(reexport["triangles"], new["triangles"])
         or any(
             reexport["attributes"][k].shape != new["attributes"][k].shape

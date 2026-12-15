@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "recipe_revision": 2,
+  "max_attempts": 4,
+  "shoulder_fraction": 0.3,
+  "diffusion_steps": 64,
+  "elbow_half_fractions": [
+    0.68,
+    0.7,
+    0.71,
+    0.72
+  ],
+  "native_limits": {
+    "source_structure_changes": [
+      "max",
+      0.0
+    ],
+    "invalid_weights": [
+      "max",
+      0.0
+    ],
+    "export_failures": [
+      "max",
+      0.0
+    ],
+    "appearance_transport_changes": [
+      "max",
+      0.0
+    ],
+    "rest_position_error": [
+      "max",
+      2e-05
+    ],
+    "proximal_link_error": [
+      "max",
+      0.01
+    ],
+    "distal_link_error": [
+      "max",
+      0.01
+    ],
+    "protected_elbow_error": [
+      "max",
+      0.001
+    ],
+    "shoulder_link_error": [
+      "max",
+      0.02
+    ],
+    "protected_shoulder_error": [
+      "max",
+      0.001
+    ],
+    "elbow_radius_retention": [
+      "min",
+      0.65
+    ],
+    "elbow_area_retention": [
+      "min",
+      0.05
+    ],
+    "elbow_inverted_area_fraction": [
+      "max",
+      0.0
+    ]
+  },
+  "min_shoulder_area_p01": 0.3,
+  "max_shoulder_angle_relative": 0.75,
+  "min_elbow_area_p01": 0.2,
+  "min_elbow_area_relative": 1.25,
+  "max_elbow_angle_increase_deg": 0.1,
+  "max_new_facing_observation_increase": 0,
+  "scope": "New fixed-geometry skin source. Frozen finite public probes; no consumer/art/volume/contact certification."
+}

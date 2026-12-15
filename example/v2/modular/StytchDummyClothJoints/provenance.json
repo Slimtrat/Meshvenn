@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "asset_id": "stytch-dummy-cloth-arms-v6",
+  "variant": "owned-joint-weights-v1",
+  "sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "editable_source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "source_authoring_revision": "d7cf5318b0b5981609dcae6f9ae5cbaeb433db6d",
+  "engine_revision": "17cd4a17527569c06410ecb66dce15adcb28065c",
+  "reference_glb_sha256": "ecf4407bc1c4f37875b27f1ce1e9b1491058b98762b46e84c2e1930f48e6c633",
+  "reference_source_sha256": "79c953db5295057f24e91ba045562b3bb9cb52370c54490952db27780f71967f",
+  "pose_reference_asset_sha256": "2df4fcf7d51efb20fe91d75975f8b61fdf4194ca122fdcbeaab65cfb74b97c29",
+  "license": "GPL-3.0-or-later",
+  "license_authority": "Repository declaration retained from existing source; no new blanket grant over generated inputs or consumer distribution asserted",
+  "explicit_asset_license_grant_recorded": false,
+  "consumer_license_review": "pending",
+  "publication_authorization": {
+    "recorded": true,
+    "destination_public_repository": "Slimtrat/Meshvenn",
+    "parent_publication_authorization": {
+      "recorded": true,
+      "date": "2026-12-11",
+      "destination_public_repository": "Slimtrat/Meshvenn",
+      "scope": [
+        "GLB",
+        "Blender source",
+        "embedded textures",
+        "derived evidence"
+      ],
+      "user_confirmation": "Oui, publier le bundle complet",
+      "consumer_or_license_admission_changed": false
+    },
+    "continuation": {
+      "date": "2026-12-15",
+      "scope": "Continuation of #103 owned shoulder/elbow skin authoring on the same already published cloth family and unchanged embedded maps; no consumer usage grant inferred"
+    },
+    "consumer_or_license_admission_changed": false
+  },
+  "source_images_changed": false,
+  "geometry_uv_normals_rest_rig_changed": false,
+  "weights_changed_intentionally": true,
+  "consumer_status": "producer-only-not-consumer-qualified",
+  "selected": false,
+  "visual_acceptance": false,
+  "consumer_admission": false,
+  "collision_proxies": null
+}

@@ -14,6 +14,14 @@ def read_surface(path):
     if len(g.get("skins", [])) != 1:
         raise ValueError("Require one exact native skin")
     names = [g["nodes"][i]["name"] for i in g["skins"][0]["joints"]]
+    joint_nodes = g["skins"][0]["joints"]
+    parent_nodes = {
+        c: i for i, n in enumerate(g["nodes"]) for c in n.get("children", [])
+    }
+    parents = [
+        joint_nodes.index(parent_nodes[i]) if parent_nodes.get(i) in joint_nodes else -1
+        for i in joint_nodes
+    ]
     frames = source.glb_frames(path)
     spec = g["asset"]["extras"]["meshvenn_modular_character"]["spec"]
     roles = {r["node_name"]: r["role"] for r in spec["regions"]}
@@ -40,6 +48,10 @@ def read_surface(path):
         roles=np.array(owners),
         names=names,
         frames=frames,
+        parents=parents,
+        node_structure=[
+            {k: v for k, v in node.items() if k != "extras"} for node in g["nodes"]
+        ],
         inverse_bind=np.array(
             reader.read_accessor(g, binary, g["skins"][0]["inverseBindMatrices"])
         )

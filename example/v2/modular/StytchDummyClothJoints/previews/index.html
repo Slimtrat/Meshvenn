@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épaules et coudes — avant / après</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui,sans-serif; background:#20272c; color:#edf1f3 }
+  body { max-width:1100px; margin:auto; padding:24px }
+  h1 { font-size:clamp(24px,4vw,36px); margin-bottom:10px }
+  p { color:#c8d3d9; line-height:1.55; max-width:850px }
+  .labels { display:grid; grid-template-columns:1fr 1fr; gap:16px; text-align:center; font-weight:700; margin:18px 0 8px }
+  video,img { display:block; width:100%; border-radius:12px; background:#303a41 }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  button,a { color:inherit; font:inherit }
+  button { border:1px solid #6c8493; background:#344650; border-radius:8px; padding:9px 14px; cursor:pointer }
+  button[aria-pressed=true] { border-color:#7ad5ba; background:#264c43 }
+  nav { display:flex; gap:8px; margin:12px 0 }
+  small { color:#aabcc7 }
+  a { color:#8ee4cc }
+</style>
+<h1>Épaules et coudes en mouvement</h1>
+<p>La forme reste identique. La nouvelle répartition des poids adoucit les attaches des épaules et répartit davantage la flexion du coude. Observe les creux des aisselles et l’intérieur des coudes : des plis restent visibles.</p>
+<div class="labels"><span>Avant · ECF4</span><span>Après · 47BC</span></div>
+<video controls autoplay muted loop playsinline preload="metadata" src="clay-comparison.mp4" poster="elbow-comparison.png" aria-label="Comparatif animé : avant à gauche, après à droite"></video>
+<nav aria-label="Apparence">
+  <button type="button" data-video="clay-comparison.mp4" aria-pressed="true">Formes seules</button>
+  <button type="button" data-video="pbr-comparison.mp4" aria-pressed="false">Avec texture</button>
+</nav>
+<h2>Gros plans identiques</h2>
+<p>Avant à gauche, après à droite. Même pose, caméra et lumière.</p>
+<img src="elbow-comparison.png" alt="Coude à 90 degrés : avant à gauche, après à droite">
+<p>Épaule et bras en mouvement latéral :</p>
+<img src="shoulder-comparison.png" alt="Attache de l’épaule : avant à gauche, après à droite">
+<p><a href="../character.glb" download>Télécharger le nouveau GLB</a> · <a href="../source.blend" download>Source Blender</a> · <a href="../evidence/qualification.json">Mesures détaillées</a></p>
+<p><small>Variante producteur. 18 joints natifs, 5 régions, 8 sockets ; géométrie, rig et textures conservés. Poses natives publiques ; normales directement déformées par les os. Validation visuelle finale et intégration Stytch encore ouvertes.</small></p>
+<script>
+  const video=document.querySelector('video');
+  for(const button of document.querySelectorAll('[data-video]')) button.addEventListener('click',()=>{
+    const time=video.currentTime;
+    video.src=button.dataset.video;
+    video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(time,video.duration||0);video.play().catch(()=>{});},{once:true});
+    for(const other of document.querySelectorAll('[data-video]')) other.setAttribute('aria-pressed',String(other===button));
+  });
+</script>
+</html>
