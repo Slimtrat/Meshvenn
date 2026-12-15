@@ -1,0 +1,110 @@
+name: Bone-local collision export
+
+on:
+  pull_request:
+    paths:
+      - 'packages/meshvenn_collision/**'
+      - 'scripts/*collision*'
+      - 'example/v2/collision/**'
+      - 'example/v2/modular/StytchDollDistalChains/**'
+      - 'implementations/glb_export/modular_gltf.py'
+      - '.github/workflows/collision_proxies.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/meshvenn_collision/**'
+      - 'scripts/*collision*'
+      - 'example/v2/collision/**'
+      - 'example/v2/modular/StytchDollDistalChains/**'
+      - 'implementations/glb_export/modular_gltf.py'
+      - '.github/workflows/collision_proxies.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collision-proxies-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install independent library wheel
+        run: |
+          python -m pip wheel --no-deps packages/meshvenn_collision --wheel-dir dist/collision
+          python -m pip install --no-deps --find-links dist/collision meshvenn-collision
+      - name: Validate actual bytes, anatomy, frames and float32 volume
+        run: python -I -m unittest discover -s packages/meshvenn_collision/tests -v
+  producer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: .blender
+          key: blender-linux-x64-5.2.1
+      - name: Download Blender
+        if: steps.blender.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .blender
+          curl --fail --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            --output "${RUNNER_TEMP}/blender.tar.xz" https://download.blender.org/release/Blender5.2/blender-5.2.1-linux-x64.tar.xz
+          xz --test "${RUNNER_TEMP}/blender.tar.xz"
+          tar -xJf "${RUNNER_TEMP}/blender.tar.xz" -C .blender --strip-components=1
+      - name: Install pinned geometry tool separately from runtime library
+        run: python -m pip install --no-deps --target tmp/geometry-deps scipy==1.16.3
+      - name: Independently qualify the published exact-byte sidecar
+        run: >-
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1
+          --python scripts/qualify_collision_proxies.py --
+          --bundle example/v2/collision/StytchDollDistalChains --output output/collision-published
+          --geometry-deps tmp/geometry-deps
+      - name: Regenerate twice without changing the source and verify byte determinism
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+              --python scripts/author_collision_proxies.py -- --output "output/collision-$n" --geometry-deps tmp/geometry-deps
+          done
+          cmp output/collision-1/collision-proxies.json output/collision-2/collision-proxies.json
+          cmp output/collision-1/face-ownership.json output/collision-2/face-ownership.json
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+            --python scripts/qualify_collision_proxies.py -- --bundle output/collision-1 --output output/collision-regenerated \
+            --geometry-deps tmp/geometry-deps
+      - name: Reject a real excessive-fit candidate without relaxing the budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+            --python scripts/author_collision_proxies.py -- --output output/collision-rejected \
+            --adaptive-planes 0 --geometry-deps tmp/geometry-deps
+          if .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+            --python scripts/qualify_collision_proxies.py -- --bundle output/collision-rejected \
+            --output output/collision-rejected-proof --geometry-deps tmp/geometry-deps; then
+            echo 'Excessive source hull unexpectedly qualified' >&2
+            exit 1
+          fi
+          python -c "import json; d=json.load(open('output/collision-rejected-proof/qualification.json')); assert not d['passed'] and d['rest_max_hull_excess_m'] > d['policy']['max_rest_hull_excess_m'] and d['source_authority_unchanged']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collision-source-and-bend-evidence
+          path: output/collision-*/
+          if-no-files-found: warn
