@@ -31,6 +31,7 @@ from scripts.collision_probe_sets import (
     continuous_training_cases,
     fingerprint,
 )
+from scripts.collision_serialization import canonical_surface
 
 
 def transform_points(matrix, points):
@@ -262,13 +263,14 @@ def main():
     candidate["profile_version"] = 1
     if a.probe_set == "continuous222":
         candidate["profile_id"] += "-continuous222"
+        candidate["profile_version"] = 2
     candidate["authoring"][
         "recipe"
     ] = "frozen-cohort-region-pose-feedback-rest-clipped-v1"
     if a.probe_set == "continuous222":
         candidate["authoring"][
             "recipe"
-        ] = "frozen-cohort-continuous222-feedback-rest-clipped-v1"
+        ] = "frozen-cohort-continuous222-feedback-rest-clipped-q6-v2"
     results = []
     for proxy in candidate["proxies"]:
         name = proxy["bone"]
@@ -296,6 +298,8 @@ def main():
             )
             raise
         offset = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, *center.tolist()]
+        if a.probe_set == "continuous222":
+            offset, shape["points"] = canonical_surface(offset, shape["points"])
         proxy["bone_local_transform"], proxy["shape"] = offset, shape
         old_volume = float(base_hulls[name].volume)
         new_volume = float(ConvexHull(np.array(shape["points"])).volume)

@@ -1,6 +1,6 @@
 {
   "artifact": "collision-proxies.json",
-  "artifact_sha256": "9e21ddb01c440f222ab0bec04bd60e9d1a7a2bd224a6757c757626c467d41cda",
+  "artifact_sha256": "b5199e7312ba84724a65988bf65f9089efc0c45cf71079e6a122796fd355ff37",
   "asset_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
   "authoring_sha256": "56d6abcfdfc76c44e31a742313b980407fe390ebf924e2f22a764934bf504f36",
   "consumer_admission": false,

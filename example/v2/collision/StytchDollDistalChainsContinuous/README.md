@@ -1,7 +1,7 @@
 # Denser pose fitting — bounded producer candidate
 
 Source remains GLB `58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b`.
-New sidecar: `9e21ddb01c440f222ab0bec04bd60e9d1a7a2bd224a6757c757626c467d41cda`.
+New sidecar (profile version 2): `b5199e7312ba84724a65988bf65f9089efc0c45cf71079e6a122796fd355ff37`.
 The [28316d7b predecessor](../StytchDollDistalChainsPoseFit/) and
 [original d01bd4b3 profile](../StytchDollDistalChains/) remain unchanged.
 
@@ -14,8 +14,9 @@ The [28316d7b predecessor](../StytchDollDistalChainsPoseFit/) and
   multi-joint arm/leg chains, without consumer captures or gameplay poses.
 - On **69 fresh probes**, 5 mm vertex coverage improves from **44/69 to 53/69**.
   Twenty fresh probes improve by more than 2 micrometres, with no observed
-  per-probe regression. This is the first evaluation of this fixed candidate on
-  this frozen fresh set, not a population-wide success estimate.
+  per-probe regression. These probes never enter geometric fitting feedback.
+  A portability-only rounding fix followed the initial evaluation, without
+  tuning fit parameters against its results. This is no population-wide success estimate.
 - Fresh-set maximum gap stays about **16.83 mm**. The aggregate maximum across
   all 330 comparison rows decreases only from **17.288 to 17.234 mm**.
   **Overall 5 mm acceptance remains false.**

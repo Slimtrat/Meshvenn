@@ -11,6 +11,7 @@ on:
       - 'implementations/glb_export/modular_gltf.py'
       - 'tests/blender_collision_feasibility.py'
       - 'tests/test_collision_probe_sets.py'
+      - 'tests/test_collision_serialization.py'
       - '.github/workflows/collision_proxies.yml'
   push:
     branches: [main]
@@ -23,6 +24,7 @@ on:
       - 'implementations/glb_export/modular_gltf.py'
       - 'tests/blender_collision_feasibility.py'
       - 'tests/test_collision_probe_sets.py'
+      - 'tests/test_collision_serialization.py'
       - '.github/workflows/collision_proxies.yml'
   workflow_dispatch:
 
@@ -52,6 +54,8 @@ jobs:
         run: python -I -m unittest discover -s packages/meshvenn_collision/tests -v
       - name: Freeze public probe identities and reject training/evaluation leakage
         run: python -m unittest discover -s tests -p test_collision_probe_sets.py -v
+      - name: Reject native-coordinate rounding and vertex-order platform drift
+        run: python -m unittest discover -s tests -p test_collision_serialization.py -v
   producer:
     runs-on: ubuntu-latest
     timeout-minutes: 20

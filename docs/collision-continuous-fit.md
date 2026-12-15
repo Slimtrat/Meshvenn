@@ -8,7 +8,8 @@ immutable sidecar, not an engine dependency or a consumer-selected profile.
 
 The source is still GLB 58BB / Blender C02F, with the original 16 surface cohorts,
 17 native bodies, helper, rests, weights, normalization and wire v1. The reference
-is profile `28316d7b`; the new profile contains every reference proxy. It must pass
+is profile `28316d7b`; the new profile contains every reference proxy within the
+existing 2 micrometre numerical allowance. It must pass
 the original 1 mm owned-rest coverage, 40 mm rest excess, 2 micrometre transport,
 130 active-plane and 256 convex-point limits. Masses are not authored here.
 
@@ -41,10 +42,21 @@ needs a smaller clipping margin: each clipping plane retains all constraints wit
 An incompatible constraint rejects instead of raising the limit. The default
 original-22 recipe still reproduces 28316d7b byte-for-byte.
 
+The first unquantized Windows/Linux drafts (`9e21ddb0` /`41c3af81`) differed on
+two thighs because of tiny floating-point drift and unstable raw vertex ordering.
+They remain preserved at PR revision `0cb00bd` and in retained trial outputs.
+Version 2 canonically rounds surface offsets/points to six decimal places in
+native units, merges duplicates, normalizes signed zero and sorts rounded points.
+The combined offset/point rounding bound in rest is below 0.05 micrometres for
+this source, within the existing 2 micrometre containment allowance. The helper
+and old recipe are untouched. Both actual platform drafts canonicalize to the
+same version-2 bytes. Portability was corrected after the initial comparison;
+no fit parameters or pose policy were selected from those evaluation results.
+
 ## Measured result
 
-New sidecar: `9e21ddb01c440f222ab0bec04bd60e9d1a7a2bd224a6757c757626c467d41cda`.
-Maximum 224 convex points, rest excess 39.984911 mm, source/raw transport below
+New sidecar: `b5199e7312ba84724a65988bf65f9089efc0c45cf71079e6a122796fd355ff37`.
+Maximum 224 convex points, rest excess 39.984931 mm, source/raw transport below
 0.585 micrometres. Maximum body-volume ratio to 28316d7b is 1.039617 (right shin).
 Two generations produce identical sidecar bytes. Cohort bytes and helper are unchanged.
 Relative to the original d01 profile, the maximum volume ratio is now 1.544787
@@ -97,4 +109,6 @@ blender [flags] --python scripts/qualify_collision_pose_fit.py --
 Read-only CI runs the old recipes and source-bound forgery controls, the frozen
 probe tests on Linux/Windows, all 330 comparison rows with fresh separation-witness
 verification, and two regenerations checked against the exact published sidecar.
+Three portability regressions cover the actual differing offsets, point ordering,
+signed zero, duplicate vertices and the combined rounding bound.
 Published [evidence bundle](../example/v2/collision/StytchDollDistalChainsContinuous/).
