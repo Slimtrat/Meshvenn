@@ -65,6 +65,15 @@ func check():
     var regions:Dictionary={}
     for region in meta["spec"]["regions"]:regions[region["id"]]=region["node_name"]
     if not need(regions=={"body-core":"Cloth_body_core","head":"Cloth_head","left-arm":"Cloth_left_arm","right-arm":"Cloth_right_arm","left-leg":"Cloth_left_leg","right-leg":"Cloth_right_leg"},"Six explicit source regions required"):return
+    var require_tags:bool=manifest.get("pack_id")=="stytch-patchwork-runtime-v2"
+    var tag_count:int=0
+    if require_tags:
+        for region in meta["spec"]["regions"]:
+            var node_id:int=int(meta["bindings"]["region_nodes"][region["id"]])
+            var extras:Dictionary=json["nodes"][node_id].get("extras",{})
+            if not need(extras.get("meshvenn_region_id")==region["id"],"Native region ID tag missing or invalid: "+region["id"]):return
+            if not need(extras.get("meshvenn_region_role")==region["role"],"Native region role tag missing or invalid: "+region["id"]):return
+            tag_count+=2
     var new_actor:Node3D=actor(args[0]);var original:Node3D=actor(args[2]);var source47:Node3D=actor(args[3])
     if failed:return
     if not need(meshes(new_actor).size()==6 and skeletons(new_actor).size()==1,"Expected unequipped six-mesh body, not pre-equipped hero"):return
@@ -110,7 +119,7 @@ func check():
         var node:int=int(bindings["region_nodes"][region])
         if not need(json["nodes"][node]["name"]==regions[region],"Region binding does not name actual GLB node"):return
     if not need(bindings["sockets"]["attach-head"]["owner_region_node"]==bindings["region_nodes"]["head"],"Head socket owner is not the independent head node"):return
-    var report:Dictionary={"schema_version":1,"passed":true,"character_sha256":FileAccess.get_sha256(args[0]),"native_meshes":6,"native_bones":18,"triangles":tri_count,"native_triangle_corners_bit_exact":true,"native_rest_and_inverse_bind_zero_delta":true,"torso_uv2_vertices":uv_vertices,"torso_uv2_unique":unique.size(),"serial_zone_vertices":inside,"head_owner_verified":true,"verification_status":"unknown","consumer_admission":false,"scope":"Actual GLTFDocument triangle-corner values, binds/rests and live UV2 arrays; headless producer proof only, no GPU/physics/consumer admission"}
+    var report:Dictionary={"schema_version":1,"passed":true,"character_sha256":FileAccess.get_sha256(args[0]),"native_meshes":6,"native_bones":18,"native_region_tags_verified":require_tags,"native_region_tag_count":tag_count,"triangles":tri_count,"native_triangle_corners_bit_exact":true,"native_rest_and_inverse_bind_zero_delta":true,"torso_uv2_vertices":uv_vertices,"torso_uv2_unique":unique.size(),"serial_zone_vertices":inside,"head_owner_verified":true,"verification_status":"unknown","consumer_admission":false,"scope":"Actual GLTFDocument triangle-corner values, binds/rests and live UV2 arrays; headless producer proof only, no GPU/physics/consumer admission"}
     var file:=FileAccess.open(args[4],FileAccess.WRITE);file.store_string(JSON.stringify(report,"  ")+"\n");file.close()
     for item in imported:item.free()
     print("PATCHWORK BASE NATIVE PASS: six meshes,17512 triangles,eighteen original binds and actual UV2")

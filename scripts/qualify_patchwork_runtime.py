@@ -21,7 +21,7 @@ from stytch_workshop import patchwork_runtime as base
 from stytch_workshop import patchwork_runtime_delivery as delivery
 from package_patchwork_runtime import build as package_runtime
 
-DEFAULT_PACK = ROOT / "example/v2/modules/StytchPatchworkRuntimeV1"
+DEFAULT_PACK = ROOT / "example/v2/modules/StytchPatchworkRuntimeV2"
 TESTS = ROOT / "extensions/meshvenn_sketch/tests"
 BAD = re.compile(
     r"(?im)(?:^|\n)(?:ERROR:|SCRIPT ERROR:|WARNING:)|Broken external resource|invalid UID|Can.t load dependency"
@@ -32,11 +32,50 @@ def negative_variants(pack, folder):
     folder.mkdir()
     raw_document, raw_binary = base.read_glb(pack / "character.glb")
     result = {"old_base": base.REFERENCE}
-    for name in ("bad_metadata", "missing_head", "missing_uv2", "reversed_face"):
+    names = ["bad_metadata", "missing_head", "missing_uv2", "reversed_face"]
+    is_v2 = (
+        json.loads((pack / "manifest.json").read_bytes())["pack_id"]
+        == delivery.V2_PACK_ID
+    )
+    if is_v2:
+        result["untagged_runtime"] = (
+            ROOT / "example/v2/modules/StytchPatchworkRuntimeV1/character.glb"
+        )
+        names += [
+            "missing_region_id",
+            "missing_region_role",
+            "wrong_region_id",
+            "wrong_region_role",
+            "swapped_region_roles",
+        ]
+    for name in names:
         document = json.loads(json.dumps(raw_document))
         binary = bytearray(raw_binary)
         contract = document["asset"]["extras"][base.KEY]
-        if name == "bad_metadata":
+        if name in delivery.V2_TAG_NEGATIVES:
+            head = document["nodes"][contract["bindings"]["region_nodes"]["head"]][
+                "extras"
+            ]
+            if name == "missing_region_id":
+                del head["meshvenn_region_id"]
+            elif name == "missing_region_role":
+                del head["meshvenn_region_role"]
+            elif name == "wrong_region_id":
+                head["meshvenn_region_id"] = "body-core"
+            elif name == "wrong_region_role":
+                head["meshvenn_region_role"] = "body-core"
+            else:
+                left = document["nodes"][
+                    contract["bindings"]["region_nodes"]["left-arm"]
+                ]["extras"]
+                right = document["nodes"][
+                    contract["bindings"]["region_nodes"]["right-arm"]
+                ]["extras"]
+                left["meshvenn_region_role"], right["meshvenn_region_role"] = (
+                    right["meshvenn_region_role"],
+                    left["meshvenn_region_role"],
+                )
+        elif name == "bad_metadata":
             contract["bindings"]["sockets"]["attach-head"]["owner_region_node"] = (
                 contract["bindings"]["region_nodes"]["body-core"]
             )
@@ -80,7 +119,7 @@ def run(godot, output, pack=DEFAULT_PACK):
         Path(output).resolve(),
         Path(pack).resolve(),
     )
-    delivery.verify(pack, require_validation=False)
+    runtime = delivery.verify(pack, require_validation=False)
     if output.exists():
         raise FileExistsError("Choose a fresh runtime qualification directory")
     if godot.name.endswith("_console.exe"):
@@ -168,6 +207,17 @@ def run(godot, output, pack=DEFAULT_PACK):
         "missing_uv2": "Actual torso has no complete UV2",
         "reversed_face": "Actual imported triangle-corner geometry, UV0 or skin values changed",
     }
+    if runtime["pack_id"] == delivery.V2_PACK_ID:
+        rejection_reasons.update(
+            {
+                "untagged_runtime": "Native region ID tag missing or invalid: body-core",
+                "missing_region_id": "Native region ID tag missing or invalid: head",
+                "missing_region_role": "Native region role tag missing or invalid: head",
+                "wrong_region_id": "Native region ID tag missing or invalid: head",
+                "wrong_region_role": "Native region role tag missing or invalid: head",
+                "swapped_region_roles": "Native region role tag missing or invalid: left-arm",
+            }
+        )
     for name, path in negatives.items():
         proof = output / ("negative-" + name + ".json")
         stage(
@@ -240,6 +290,7 @@ def run(godot, output, pack=DEFAULT_PACK):
         "contract": "meshvenn.patchwork.runtime-validation",
         "version": 1,
         "passed": True,
+        "pack_id": runtime["pack_id"],
         "character_sha256": delivery.digest((pack / "character.glb").read_bytes()),
         "base_manifest_sha256": delivery.digest((pack / "manifest.json").read_bytes()),
         "runtime_wrapper_sha256": delivery.digest((pack / "runtime.json").read_bytes()),
@@ -267,9 +318,9 @@ def run(godot, output, pack=DEFAULT_PACK):
     delivery.write_json(output / "qualification.json", report)
     shutil.copy2(output / "godot-validation.json", pack / "godot-validation.json")
     delivery.verify(pack)
-    package_runtime(pack, output / "stytch-patchwork-runtime-v1.zip")
+    package_runtime(pack, output / (runtime["pack_id"] + ".zip"))
     print(
-        "PATCHWORK RUNTIME QUALIFICATION PASS: naked six-region import, five negative controls, torso application and isolated source-free PCK",
+        f"PATCHWORK RUNTIME QUALIFICATION PASS: naked six-region import, {len(negatives)} negative controls, torso application and isolated source-free PCK",
         flush=True,
     )
     return report

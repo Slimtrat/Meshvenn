@@ -25,6 +25,57 @@ SEMANTICS = {
 }
 
 
+V1_PACK_ID = "stytch-patchwork-runtime-v1"
+V2_PACK_ID = "stytch-patchwork-runtime-v2"
+V1_NEGATIVES = {
+    "old_base",
+    "bad_metadata",
+    "missing_head",
+    "missing_uv2",
+    "reversed_face",
+}
+V2_TAG_NEGATIVES = {
+    "untagged_runtime",
+    "missing_region_id",
+    "missing_region_role",
+    "wrong_region_id",
+    "wrong_region_role",
+    "swapped_region_roles",
+}
+
+
+def profile(folder):
+    """Select an immutable producer route, never infer a version from a filename."""
+    identity = json.loads((Path(folder) / "manifest.json").read_bytes()).get("pack_id")
+    if identity == V1_PACK_ID:
+        return dict(
+            pack_id=identity,
+            verify=base.verify,
+            base_sha=BASE_SHA,
+            manifest_sha=MANIFEST_SHA,
+            require_region_tags=False,
+        )
+    if identity == V2_PACK_ID:
+        from . import patchwork_runtime_v2 as current
+
+        return dict(
+            pack_id=identity,
+            verify=current.verify,
+            base_sha=current.BASE_SHA,
+            manifest_sha=current.MANIFEST_SHA,
+            require_region_tags=True,
+        )
+    raise ValueError("Unsupported naked-runtime producer identity")
+
+
+def negative_controls(pack_id):
+    if pack_id == V1_PACK_ID:
+        return V1_NEGATIVES
+    if pack_id == V2_PACK_ID:
+        return V1_NEGATIVES | V2_TAG_NEGATIVES
+    raise ValueError("Unsupported native negative-control profile")
+
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -49,7 +100,8 @@ def artifact(folder, record, expected_file):
 def finalize(folder, helper):
     """Pin a separately owned delivery wrapper; never rewrite the base manifest."""
     folder = Path(folder)
-    manifest = base.verify(folder)
+    selected = profile(folder)
+    manifest = selected["verify"](folder)
     destination = folder / "helpers/patchwork_torso_runtime.gd"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(Path(helper).read_bytes())
@@ -57,7 +109,7 @@ def finalize(folder, helper):
     wrapper = {
         "contract": RUNTIME_CONTRACT,
         "version": 1,
-        "pack_id": "stytch-patchwork-runtime-v1",
+        "pack_id": selected["pack_id"],
         "base_manifest": record("manifest.json"),
         "base": record("character.glb"),
         "catalog": record("torso/catalog.json"),
@@ -83,13 +135,14 @@ def finalize(folder, helper):
 
 def verify(folder, *, require_validation=True):
     folder = Path(folder)
-    manifest = base.verify(folder)
-    if digest((folder / "manifest.json").read_bytes()) != MANIFEST_SHA:
+    selected = profile(folder)
+    manifest = selected["verify"](folder)
+    if digest((folder / "manifest.json").read_bytes()) != selected["manifest_sha"]:
         raise ValueError("Exact frozen base manifest identity differs")
     runtime = json.loads((folder / "runtime.json").read_bytes())
     if runtime.get("contract") != RUNTIME_CONTRACT or runtime.get("version") != 1:
         raise ValueError("Unsupported runtime delivery wrapper")
-    if runtime.get("pack_id") != "stytch-patchwork-runtime-v1":
+    if runtime.get("pack_id") != selected["pack_id"]:
         raise ValueError("Wrong runtime pack identity")
     for key, file in (
         ("base_manifest", "manifest.json"),
@@ -100,8 +153,8 @@ def verify(folder, *, require_validation=True):
     ):
         artifact(folder, runtime.get(key), file)
     if (
-        runtime["base"]["sha256"] != BASE_SHA
-        or runtime["base_manifest"]["sha256"] != MANIFEST_SHA
+        runtime["base"]["sha256"] != selected["base_sha"]
+        or runtime["base_manifest"]["sha256"] != selected["manifest_sha"]
     ):
         raise ValueError("Wrong base or manifest identity")
     if runtime.get("uv2_contract") != manifest["torso_uv2"]:
@@ -171,12 +224,12 @@ def verify(folder, *, require_validation=True):
         ):
             raise ValueError("Native proof is stale for this runtime delivery")
         if (
-            report.get("character_sha256") != BASE_SHA
-            or report.get("base_manifest_sha256") != MANIFEST_SHA
+            report.get("character_sha256") != selected["base_sha"]
+            or report.get("base_manifest_sha256") != selected["manifest_sha"]
         ):
             raise ValueError("Native proof targets another base")
         native = report.get("native_base", {})
-        if native.get("character_sha256") != BASE_SHA:
+        if native.get("character_sha256") != selected["base_sha"]:
             raise ValueError("Live native proof targets another base")
         for key in (
             "passed",
@@ -245,14 +298,20 @@ def verify(folder, *, require_validation=True):
             checks = torso.get("checks", [])
             if torso.get("check_count") != len(checks) or len(checks) < 100:
                 raise ValueError("Torso runtime checks are missing")
+        if selected["require_region_tags"]:
+            if report.get("pack_id") != selected["pack_id"]:
+                raise ValueError("Native proof targets another producer version")
+            if (
+                native.get("native_region_tags_verified") is not True
+                or native.get("native_region_tag_count") != 12
+            ):
+                raise ValueError(
+                    "Native proof did not verify both tags on every region node"
+                )
         negatives = report.get("negative_controls", [])
-        if set(negatives) != {
-            "old_base",
-            "bad_metadata",
-            "missing_head",
-            "missing_uv2",
-            "reversed_face",
-        }:
+        if len(negatives) != len(set(negatives)) or set(negatives) != negative_controls(
+            selected["pack_id"]
+        ):
             raise ValueError("Native negative controls are incomplete")
         if (
             report.get("verification_status") != "unknown"

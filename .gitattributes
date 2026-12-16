@@ -63,3 +63,6 @@ example/v2/modules/StytchPatchworkRuntimeV1/** -text
 extensions/meshvenn_sketch/examples/stytch_workshop/patchwork_* -text
 scripts/*patchwork_runtime* -text
 extensions/meshvenn_sketch/tests/godot_patchwork*.gd -text
+
+# Preserve the complete V2 native-region identity delivery.
+example/v2/modules/StytchPatchworkRuntimeV2/** -text

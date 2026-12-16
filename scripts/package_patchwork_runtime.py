@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extensions/meshvenn_sketch/examples"))
 from stytch_workshop import patchwork_runtime_delivery as delivery
 
-DEFAULT_PACK = ROOT / "example/v2/modules/StytchPatchworkRuntimeV1"
+DEFAULT_PACK = ROOT / "example/v2/modules/StytchPatchworkRuntimeV2"
 
 
 def entries(pack):
@@ -47,6 +47,12 @@ def entries(pack):
         "extensions/meshvenn_sketch/tests/godot_patchwork_pck_inventory.gd",
     ):
         files["regeneration/" + name] = ROOT / name
+    if runtime["pack_id"] == delivery.V2_PACK_ID:
+        for name in (
+            "scripts/build_patchwork_runtime_v2.py",
+            "extensions/meshvenn_sketch/examples/stytch_workshop/patchwork_runtime_v2.py",
+        ):
+            files["regeneration/" + name] = ROOT / name
     for name, path in files.items():
         if not path.is_file():
             raise FileNotFoundError("Required delivery file is missing: " + name)
@@ -95,6 +101,7 @@ def build(pack, output, *, qualified_pck=None):
         "contract": "meshvenn.patchwork.runtime-archive",
         "version": 1,
         "archive": output.name,
+        "pack_id": runtime["pack_id"],
         "sha256": delivery.digest(output.read_bytes()),
         "bytes": output.stat().st_size,
         "files": len(payload),
