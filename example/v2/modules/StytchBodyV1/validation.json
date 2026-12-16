@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "salvage-arm-l",
+      "triangles": 2996,
+      "primitives": 3,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 6.350063017634966e-07,
+      "reimport_error_m": 5.344201099433121e-07
+    },
+    {
+      "id": "impact-arm-r",
+      "triangles": 4308,
+      "primitives": 3,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 5.495782033904106e-07,
+      "reimport_error_m": 5.49534775018401e-07
+    },
+    {
+      "id": "trail-leg-l",
+      "triangles": 2720,
+      "primitives": 3,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.6987152068613796e-07,
+      "reimport_error_m": 2.1696418173178245e-07
+    },
+    {
+      "id": "anchor-leg-r",
+      "triangles": 2720,
+      "primitives": 3,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 3.0255228011810686e-07,
+      "reimport_error_m": 3.922714881809952e-07
+    }
+  ],
+  "total_triangles": 12744,
+  "target_character_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "source_preserved": true,
+  "editable_source_sha256": "0de837a93156e728648d1ce4809a12533b4e21e79564c13e9a5820fe08a085a3"
+}

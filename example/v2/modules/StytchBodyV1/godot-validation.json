@@ -1,0 +1,52 @@
+{
+  "body_assembly": {
+    "install_remove_cycles": 5.0,
+    "mask_checks": 64.0,
+    "negative_actions": 8.0,
+    "ok": true,
+    "original_state_preserved": true
+  },
+  "godot_version": "4.7.1-stable (official)",
+  "module_artifacts": {
+    "anchor-leg-r": {
+      "runtime_scene": "dfb1d45be62e91e4bf628a60f5208f32d61866236793f4b2dec1d604f2c663b1",
+      "skinned": "148563f5e7bb23969a9f89a7a3e25c119a9cf63b38ff6d3141592b179463aef2"
+    },
+    "impact-arm-r": {
+      "runtime_scene": "b4cc27ecca55cc7daacc21aad883d08896f07c975c529ee8e6c9dd96c127a6b6",
+      "skinned": "8a2b0db5b8b74d299b701fffb8f3d3e6ab1ad2d3e6a47eb979918c83401073eb"
+    },
+    "salvage-arm-l": {
+      "runtime_scene": "ac77b26d7418eaf27f3070760a326d2a764bbf54840d39cb4468f9a4ad2e6540",
+      "skinned": "928758b0ced803fc6c4a20eb7a4d826fea555903d40be93cace46a9de9e310ae"
+    },
+    "trail-leg-l": {
+      "runtime_scene": "c60a103c56d8ab657d25420f48bdba8e2722f2e5d187917473a049f1943c2c72",
+      "skinned": "28bda2607408f005f17d7b83322127fe535818d19fb47c32cf4615b7647f1aba"
+    }
+  },
+  "native_rests_preserved": true,
+  "native_skeletons": 1.0,
+  "owner_presence_checks": 64.0,
+  "runtime_body_assembly": {
+    "install_remove_cycles": 5,
+    "mask_checks": 64,
+    "negative_actions": 8,
+    "ok": true,
+    "original_state_preserved": true
+  },
+  "runtime_modules": 4,
+  "runtime_native_rests_preserved": true,
+  "runtime_owner_presence_checks": 64,
+  "runtime_rigid_attachments": 0,
+  "schema_version": 1.0,
+  "skinned_modules": 4.0,
+  "source_free_pck": true,
+  "source_glbs_available": false,
+  "static_attachments": 0.0,
+  "target_character_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "runtime_cache_rejections": 9,
+  "stale_import_rejected": true,
+  "tampered_import_rejected": true,
+  "runtime_failure_exit_verified": true
+}

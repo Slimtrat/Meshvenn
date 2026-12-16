@@ -1,0 +1,127 @@
+"""Asset intentions and exact socket ownership; no Stytch gameplay definitions."""
+
+PACK_ID = "stytch-gameplay-v1"
+CATALOG = (
+    (
+        "salvage-claw",
+        "Pince de récupération",
+        "interaction",
+        "equipment",
+        "hand.L",
+        "left-arm",
+        "attach-left-arm",
+        "UpperLeft",
+        "Saisir et déplacer",
+        "Précision et charge à qualifier",
+    ),
+    (
+        "impact-mallet",
+        "Maillet d’atelier",
+        "interaction",
+        "equipment",
+        "hand.R",
+        "right-arm",
+        "attach-right-arm",
+        "UpperRight",
+        "Frapper et pousser",
+        "Inertie et portée à qualifier",
+    ),
+    (
+        "trail-sole-l",
+        "Semelle de piste",
+        "locomotion",
+        "equipment",
+        "foot.L",
+        "left-leg",
+        "attach-left-leg",
+        "LowerLeft",
+        "Déplacement léger",
+        "Adhérence et appuis à qualifier",
+    ),
+    (
+        "anchor-boot-r",
+        "Pied stabilisateur",
+        "locomotion",
+        "equipment",
+        "foot.R",
+        "right-leg",
+        "attach-right-leg",
+        "LowerRight",
+        "Appui large",
+        "Encombrement et poids à qualifier",
+    ),
+    (
+        "haul-rack",
+        "Harnais de portage",
+        "transport",
+        "accessory",
+        "chest",
+        "body-core",
+        "attach-back",
+        "RearCenter",
+        "Porter un objet encombrant",
+        "Charge et dégagement à qualifier",
+    ),
+    (
+        "loot-basket",
+        "Panier de récupération",
+        "transport",
+        "accessory",
+        "spine",
+        "body-core",
+        "attach-backpack",
+        "RearPayload",
+        "Transporter le loot",
+        "Capacité et masse à définir",
+    ),
+    (
+        "visor-guard",
+        "Visière de protection",
+        "protection",
+        "equipment",
+        "head",
+        "body-core",
+        "attach-head",
+        "UpperFront",
+        "Protection frontale",
+        "Visibilité et résistance à définir",
+    ),
+    (
+        "dorsal-shell",
+        "Carapace dorsale",
+        "protection",
+        "equipment",
+        "chest",
+        "body-core",
+        "attach-wing",
+        "UpperRear",
+        "Protection du haut du dos",
+        "Poids et mobilité à qualifier",
+    ),
+)
+
+
+def definitions():
+    return [
+        dict(
+            id=id,
+            label=label,
+            family=family,
+            category=category,
+            parent_joint=bone,
+            owner_region=owner,
+            replaces_region=None,
+            socket_id=socket,
+            consumer_mount=mount,
+            design_intent=dict(
+                role=role, tradeoff=tradeoff, implemented_gameplay=False
+            ),
+            compatibility=dict(
+                exclusive_socket=socket,
+                owner_must_be_present=True,
+                normalization="inherit-once",
+                physical_contact_qualified=False,
+            ),
+        )
+        for id, label, family, category, bone, owner, socket, mount, role, tradeoff in CATALOG
+    ]

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "files": {
+    "previews/accessories-back.png": "2a3b9068b1eea9975f8b22b2ebee6511351c2028d8476fbe5ab80722048ef179",
+    "previews/accessories.png": "05b9b1b0ab3f96e5bf8599b4c7d833614e21a6ecef361aa2b61a9337e65b3bc4",
+    "previews/anchor-boot-r-detail.png": "be0068d56ffef93ab02e20e2abf9fc1a023e4918156fc599a49ea52de098ab7d",
+    "previews/anchor-boot-r.png": "dfd9df9957803c040d1ea4151bd4018f0ea4854e93e887ed8ca1a0d0a2db0191",
+    "previews/articulated.png": "cdd2c73eccc29af94bd628f41a2bbd88aa7c1a18e213a7ac1dba4a73a2de5f69",
+    "previews/complete.png": "814ea09f7a7ee898b1888ae5a7252483185d9c0f9659f022f849bd80b45619cc",
+    "previews/dorsal-shell-detail.png": "33f5ffbc81608cb389b09b25337a100a344d97bdeb398d4d86fba25c407ae7ae",
+    "previews/dorsal-shell.png": "98b19f75264188ac72a5b07bfa338054a0ed7ced4f59164022dbc6ca65be38a9",
+    "previews/equipment.png": "3fa01a09549c26e8c77571069eba914f90a213807b6b8d151f0dbcdce95b3bff",
+    "previews/haul-rack-detail.png": "69eb8a71ce1000db100421b426d3c3364bf8a071cd141e2001e232428fd3ecc9",
+    "previews/haul-rack.png": "90b81d9c60bfc8aad277527096c34d6e45ff5a034aef65505722c775b16ede99",
+    "previews/impact-mallet-detail.png": "1f0f6f341005b3526f5e7d2195573d646f5b04fc8f1e8475309ee91eceed71b5",
+    "previews/impact-mallet.png": "0a92903012db8d8181cbae623f707e5f16f8b4e1b0f6a4dc869ead037f334623",
+    "previews/index.html": "9d32bf29526d6085f5629b3f1a563f9cd0f0634c2cf859885c4cd01e4e05cc4a",
+    "previews/loot-basket-detail.png": "ebe7697b8371f1582c704b68ff2fad593b5b2f9e42541b6326a4327d9ec26c99",
+    "previews/loot-basket.png": "c379504566ae9958badeee4b9630317bff239b1119717345e0e45052d127e15e",
+    "previews/replacements.png": "26f2dbe51ddbed170354f6ba946ee995d6c0234e1ee28d8e8781742ef8ba896a",
+    "previews/salvage-claw-detail.png": "6e97d1e956136b8178c02f41f7b5fe1ee128bc5779d6f7612df9d687e1c2c4f1",
+    "previews/salvage-claw.png": "828631b0af26537c9e0652001ab82bb03337cf7a5f61ee9e20ffa2e2ca648a27",
+    "previews/trail-sole-l-detail.png": "38235ffeebe57b2b3092a38ff5427477e8fc60d712724ac84a22864157e847e7",
+    "previews/trail-sole-l.png": "0ba1b0ed22284a9dbc914ac4449c65f32734df37d500616fee0b9ab7ca4edb4d",
+    "previews/visor-guard-detail.png": "e6288cd13e49d5a1d855d6c6b91506db0d02b03fd672b85125925cc2239ce67d",
+    "previews/visor-guard.png": "bcc29199a4a78eecdaacb396a7863e5e666a9d67cddb3550572c7bce88dd112c"
+  }
+}

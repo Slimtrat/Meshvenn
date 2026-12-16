@@ -21,8 +21,11 @@ parser.add_argument('--compare-pack',type=Path)
 args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=args.pack.resolve()
 pack=json.loads((folder/'pack.json').read_text())
 assert pack['contract']=='meshvenn.sketch.module-pack' and pack['version']==1
-assert Counter(m['category'] for m in pack['modules'])=={'equipment':3,'replacement':4,'accessory':3}
-assert len({m['id'] for m in pack['modules']})==10
+gameplay=pack['pack_id']=='stytch-gameplay-v1'
+body=pack['pack_id']=='stytch-body-v1'
+assert pack['pack_id'] in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1')
+assert Counter(m['category'] for m in pack['modules'])==({'replacement':4} if body else {'equipment':6,'accessory':2} if gameplay else {'equipment':3,'replacement':4,'accessory':3})
+assert len({m['id'] for m in pack['modules']})==(4 if body else 8 if gameplay else 10)
 bpy.ops.wm.open_mainfile(filepath=str(folder/'source.blend'),use_scripts=False)
 source=bpy.data.objects['MeshvennScan'];rig=source.find_armature()
 assert author.source_snapshot(source,rig)==pack['target']['source_snapshot_sha256']
@@ -122,5 +125,5 @@ for definition in pack['modules']:
 assert sum(r['triangles'] for r in reports)<25000
 assert author.source_snapshot(source,rig)==pack['target']['source_snapshot_sha256']
 (folder/'validation.json').write_text(json.dumps({'schema_version':1,'modules':reports,'total_triangles':sum(r['triangles'] for r in reports),
-    'target_character_sha256':pack['target']['character_sha256'],'source_preserved':True},indent=2)+'\n',encoding='utf-8')
-print('WORKSHOP BLENDER PASS:',len(reports),'modules,',sum(r['pose_probes'] for r in reports),'native pose probes, closed geometry, raw/reimport fidelity and six exact mount-local attachments.')
+    'target_character_sha256':pack['target']['character_sha256'],'source_preserved':True,'editable_source_sha256':glb.digest(folder/'source.blend')},indent=2)+'\n',encoding='utf-8')
+print('WORKSHOP BLENDER PASS:',len(reports),'modules,',sum(r['pose_probes'] for r in reports),'native pose probes, closed geometry and raw/reimport/attachment fidelity.')

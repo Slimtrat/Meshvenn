@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-gameplay-v1",
+  "target_character_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "primary_route": "Rigid attachment in the declared socket-local frame, with identity child transform; inherit native normalization exactly once",
+  "alternate_route": "Existing native-skin adapter; exact original eighteen-joint profile required",
+  "replaces_body_regions": false,
+  "gameplay_rules": null,
+  "mass_or_collision_override": null,
+  "consumer_catalogue_activated": false,
+  "modules": [
+    {
+      "id": "salvage-claw",
+      "label": "Pince de récupération",
+      "family": "interaction",
+      "owner_region": "left-arm",
+      "parent_joint": "hand.L",
+      "socket_id": "attach-left-arm",
+      "consumer_mount": "UpperLeft",
+      "design_intent": {
+        "role": "Saisir et déplacer",
+        "tradeoff": "Précision et charge à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-left-arm",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          0.6171181201934814,
+          1.0822886228561401,
+          -0.06735512614250183
+        ],
+        "bounds_max_m": [
+          1.0815545320510864,
+          1.4157018661499023,
+          0.1634465903043747
+        ],
+        "dimensions_m": [
+          0.464436411857605,
+          0.3334132432937622,
+          0.23080171644687653
+        ],
+        "triangles": 1420,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/salvage-claw.glb",
+        "sha256": "5047a1fc13d403d7456f99500e6e488922acc8c9f51f54d97409e8f23ff434d6",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "hand.L",
+          "socket_id": "attach-left-arm",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              0.027807440608739853,
+              -3.368768375366926e-09,
+              1.6589183360338211e-09,
+              0.7613974809646606
+            ],
+            [
+              -1.0368239600211382e-09,
+              0.027807455509901047,
+              -7.637936505489051e-09,
+              1.3202253580093384
+            ],
+            [
+              -8.92032403498888e-09,
+              -9.440555004402995e-10,
+              0.02780744433403015,
+              0.05652676150202751
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/salvage-claw.scn",
+        "sha256": "7b85c6911f479b9a1701da299b139681f87b5a31643c18457bb3ac35e55b3d6e",
+        "source_sha256": "5047a1fc13d403d7456f99500e6e488922acc8c9f51f54d97409e8f23ff434d6",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "impact-mallet",
+      "label": "Maillet d’atelier",
+      "family": "interaction",
+      "owner_region": "right-arm",
+      "parent_joint": "hand.R",
+      "socket_id": "attach-right-arm",
+      "consumer_mount": "UpperRight",
+      "design_intent": {
+        "role": "Frapper et pousser",
+        "tradeoff": "Inertie et portée à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-right-arm",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.8707940578460693,
+          1.157578468322754,
+          -0.01388719491660595
+        ],
+        "bounds_max_m": [
+          -0.5927196741104126,
+          1.3133000135421753,
+          0.4306446611881256
+        ],
+        "dimensions_m": [
+          0.27807438373565674,
+          0.1557215452194214,
+          0.44453185610473156
+        ],
+        "triangles": 2204,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/impact-mallet.glb",
+        "sha256": "f790e4e49b11f7b85cbe93b191ef732ca1fd485cc5396fb72820c5476dfcf167",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "hand.R",
+          "socket_id": "attach-right-arm",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              0.02780744805932045,
+              -5.238689482212067e-10,
+              -7.872586138546467e-09,
+              -0.761158287525177
+            ],
+            [
+              1.9608705770224333e-09,
+              0.0278074461966753,
+              2.837623469531536e-09,
+              1.3195929527282715
+            ],
+            [
+              8.309143595397472e-09,
+              1.7826096154749393e-09,
+              0.027807440608739853,
+              0.05619684234261513
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/impact-mallet.scn",
+        "sha256": "5376c82e67b7f1e4fd11a7f388983aebd2fcb09a7fb7abe505c61d583a125143",
+        "source_sha256": "f790e4e49b11f7b85cbe93b191ef732ca1fd485cc5396fb72820c5476dfcf167",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "trail-sole-l",
+      "label": "Semelle de piste",
+      "family": "locomotion",
+      "owner_region": "left-leg",
+      "parent_joint": "foot.L",
+      "socket_id": "attach-left-leg",
+      "consumer_mount": "LowerLeft",
+      "design_intent": {
+        "role": "Déplacement léger",
+        "tradeoff": "Adhérence et appuis à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-left-leg",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          0.011905523017048836,
+          0.1660401076078415,
+          0.024887654930353165
+        ],
+        "bounds_max_m": [
+          0.37888607382774353,
+          0.3561462163925171,
+          0.4915550649166107
+        ],
+        "dimensions_m": [
+          0.3669805508106947,
+          0.1901061087846756,
+          0.46666740998625755
+        ],
+        "triangles": 1048,
+        "primitives": 2,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/trail-sole-l.glb",
+        "sha256": "44971eeedca66163ee824b11ac26b28dbc29e2a5d3e1fa8b32d58b61ef9bba2c",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "foot.L",
+          "socket_id": "attach-left-leg",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              0.027807455509901047,
+              5.468824837429054e-10,
+              6.539605523769865e-10,
+              0.25062334537506104
+            ],
+            [
+              8.430323106267679e-10,
+              0.02780744433403015,
+              2.7939675018018306e-09,
+              0.3891240656375885
+            ],
+            [
+              -1.2664691517727533e-10,
+              -5.587935891782081e-09,
+              0.027807436883449554,
+              0.02794678322970867
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/trail-sole-l.scn",
+        "sha256": "70d6607ca652f80acf3e29d4ad83cf3d9b6e2f936746a8895b9f8f09ca5965be",
+        "source_sha256": "44971eeedca66163ee824b11ac26b28dbc29e2a5d3e1fa8b32d58b61ef9bba2c",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "anchor-boot-r",
+      "label": "Pied stabilisateur",
+      "family": "locomotion",
+      "owner_region": "right-leg",
+      "parent_joint": "foot.R",
+      "socket_id": "attach-right-leg",
+      "consumer_mount": "LowerRight",
+      "design_intent": {
+        "role": "Appui large",
+        "tradeoff": "Encombrement et poids à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-right-leg",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.4238933026790619,
+          0.15155033767223358,
+          0.01112295500934124
+        ],
+        "bounds_max_m": [
+          0.05439483001828194,
+          0.35642707347869873,
+          0.49155518412590027
+        ],
+        "dimensions_m": [
+          0.4782881326973438,
+          0.20487673580646515,
+          0.48043222911655903
+        ],
+        "triangles": 1344,
+        "primitives": 2,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/anchor-boot-r.glb",
+        "sha256": "ec6b91cc86d4506a1fced5f0331eda73e32c5f29e9474cc8d1e8731620be6043",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "foot.R",
+          "socket_id": "attach-right-leg",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              0.02780744805932045,
+              3.4909858337428545e-10,
+              -8.929568195981119e-11,
+              -0.23415710031986237
+            ],
+            [
+              1.0547246409586819e-10,
+              0.027807479724287987,
+              1.8626449271863521e-09,
+              0.39834216237068176
+            ],
+            [
+              -3.4455666098054394e-10,
+              -3.725290298461914e-09,
+              0.027807464823126793,
+              0.028009682893753052
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/anchor-boot-r.scn",
+        "sha256": "4a55a899c389226e38656b95694313b7fa1fbc75cf6dce428c5e825d54706fcd",
+        "source_sha256": "ec6b91cc86d4506a1fced5f0331eda73e32c5f29e9474cc8d1e8731620be6043",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "haul-rack",
+      "label": "Harnais de portage",
+      "family": "transport",
+      "owner_region": "body-core",
+      "parent_joint": "chest",
+      "socket_id": "attach-back",
+      "consumer_mount": "RearCenter",
+      "design_intent": {
+        "role": "Porter un objet encombrant",
+        "tradeoff": "Charge et dégagement à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-back",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.1932617872953415,
+          1.2385544776916504,
+          -0.42774587869644165
+        ],
+        "bounds_max_m": [
+          0.1932617872953415,
+          1.623499870300293,
+          -0.20577500760555267
+        ],
+        "dimensions_m": [
+          0.386523574590683,
+          0.3849453926086426,
+          0.22197087109088898
+        ],
+        "triangles": 1132,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/haul-rack.glb",
+        "sha256": "a83df3a567287280959b8717a0a9ccc450b37cb4bad3bbe5a8d4926d50dbd292",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "chest",
+          "socket_id": "attach-back",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              -0.02780744805932045,
+              -2.786115364029273e-17,
+              2.4310047308517824e-09,
+              8.742441423237324e-06
+            ],
+            [
+              -6.938893903907228e-17,
+              0.0278074461966753,
+              -4.656612873077393e-10,
+              1.2241052389144897
+            ],
+            [
+              -2.431003398584153e-09,
+              9.313225746154785e-10,
+              -0.027807440608739853,
+              -0.08546437323093414
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/haul-rack.scn",
+        "sha256": "e8330abd96e7637605c5feb15f5de54faf9f520eca7e81212ba2b157ba55a401",
+        "source_sha256": "a83df3a567287280959b8717a0a9ccc450b37cb4bad3bbe5a8d4926d50dbd292",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "loot-basket",
+      "label": "Panier de récupération",
+      "family": "transport",
+      "owner_region": "body-core",
+      "parent_joint": "spine",
+      "socket_id": "attach-backpack",
+      "consumer_mount": "RearPayload",
+      "design_intent": {
+        "role": "Transporter le loot",
+        "tradeoff": "Capacité et masse à définir",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-backpack",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.20855587720870972,
+          0.8564693331718445,
+          -0.4616035521030426
+        ],
+        "bounds_max_m": [
+          0.20855587720870972,
+          1.2822201251983643,
+          -0.19744430482387543
+        ],
+        "dimensions_m": [
+          0.41711175441741943,
+          0.4257507920265198,
+          0.2641592472791672
+        ],
+        "triangles": 3816,
+        "primitives": 4,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/loot-basket.glb",
+        "sha256": "c41539edaff917fdd7df433d1d9ce93ae038ad6b41080335e4ab444befad50f8",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "spine",
+          "socket_id": "attach-backpack",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              -0.0278074499219656,
+              2.5657418756998358e-17,
+              2.4310045088071774e-09,
+              1.2261676602065563e-05
+            ],
+            [
+              0.0,
+              0.0278074461966753,
+              -2.3283064365386963e-10,
+              1.0843112468719482
+            ],
+            [
+              -2.4310040647179676e-09,
+              2.3283064365386963e-10,
+              -0.02780744433403015,
+              -0.0827547013759613
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/loot-basket.scn",
+        "sha256": "00ae30043e7af755fe21f151f7cb42b88e25c8db2b9cdbf30b19557a12c1d732",
+        "source_sha256": "c41539edaff917fdd7df433d1d9ce93ae038ad6b41080335e4ab444befad50f8",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "visor-guard",
+      "label": "Visière de protection",
+      "family": "protection",
+      "owner_region": "body-core",
+      "parent_joint": "head",
+      "socket_id": "attach-head",
+      "consumer_mount": "UpperFront",
+      "design_intent": {
+        "role": "Protection frontale",
+        "tradeoff": "Visibilité et résistance à définir",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-head",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.3309086561203003,
+          1.6128318309783936,
+          -0.005561391357332468
+        ],
+        "bounds_max_m": [
+          0.3309086561203003,
+          1.8881255388259888,
+          0.38652345538139343
+        ],
+        "dimensions_m": [
+          0.6618173122406006,
+          0.2752937078475952,
+          0.3920848467387259
+        ],
+        "triangles": 2080,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/visor-guard.glb",
+        "sha256": "fe82441e33442219faff73d17de0da0263adf4790aa950a9baef41d57b526180",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "head",
+          "socket_id": "attach-head",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              0.0278074499219656,
+              0.0,
+              0.0,
+              -9.208242408931255e-05
+            ],
+            [
+              0.0,
+              0.027807440608739853,
+              7.566995918750763e-10,
+              1.9223034381866455
+            ],
+            [
+              0.0,
+              7.275957614183426e-10,
+              0.027807429432868958,
+              0.05554671213030815
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/visor-guard.scn",
+        "sha256": "bc0e150393a65a9bbfd152ed23ed79db1a7689262707d9a16c95476006f13991",
+        "source_sha256": "fe82441e33442219faff73d17de0da0263adf4790aa950a9baef41d57b526180",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "dorsal-shell",
+      "label": "Carapace dorsale",
+      "family": "protection",
+      "owner_region": "body-core",
+      "parent_joint": "chest",
+      "socket_id": "attach-wing",
+      "consumer_mount": "UpperRear",
+      "design_intent": {
+        "role": "Protection du haut du dos",
+        "tradeoff": "Poids et mobilité à qualifier",
+        "implemented_gameplay": false
+      },
+      "compatibility": {
+        "exclusive_socket": "attach-wing",
+        "owner_must_be_present": true,
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.2509247958660126,
+          1.4849560260772705,
+          -0.37193673849105835
+        ],
+        "bounds_max_m": [
+          0.2509247958660126,
+          1.691522240638733,
+          -0.24277377128601074
+        ],
+        "dimensions_m": [
+          0.5018495917320251,
+          0.2065662145614624,
+          0.1291629672050476
+        ],
+        "triangles": 788,
+        "primitives": 2,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "attachment": {
+        "file": "attachments/dorsal-shell.glb",
+        "sha256": "0e90c2f1cb8aa40577f741fecf90b43d1fdd396a544a39c99f8145b4aa2941d8",
+        "binding": {
+          "kind": "native-socket-local",
+          "parent_joint": "chest",
+          "socket_id": "attach-wing",
+          "local_transform": "identity",
+          "inherits_native_normalization": true,
+          "rest_mount_world": [
+            [
+              -0.02780744805932045,
+              -2.786115364029273e-17,
+              2.4310047308517824e-09,
+              -5.1317038014531136e-06
+            ],
+            [
+              -6.938893903907228e-17,
+              0.0278074461966753,
+              -4.656612873077393e-10,
+              1.2994314432144165
+            ],
+            [
+              -2.431003398584153e-09,
+              9.313225746154785e-10,
+              -0.027807440608739853,
+              -0.07858385145664215
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "runtime_attachment_scene": {
+        "file": "runtime-rigid/dorsal-shell.scn",
+        "sha256": "2ee084fc7e96d439cf2999c1831782350577e10b57cf1aaaadabbb67cd18028e",
+        "source_sha256": "0e90c2f1cb8aa40577f741fecf90b43d1fdd396a544a39c99f8145b4aa2941d8",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    }
+  ],
+  "companion_props": "example/v2/props/StytchChamberV1: unchanged door/chest manifests and hinge clips; optional starter ZIP includes both packs"
+}
