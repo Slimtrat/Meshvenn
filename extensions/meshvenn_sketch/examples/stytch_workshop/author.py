@@ -1,4 +1,4 @@
-"""Author/re-export the original ten-piece workshop pack without engine imports."""
+"""Author/re-export explicit socket module catalogues without engine imports."""
 import argparse
 import hashlib
 import json
@@ -163,6 +163,7 @@ def run(output,from_blend=None,catalog='workshop'):
     bpy.context.view_layer.objects.active=None
     bpy.ops.wm.save_as_mainfile(filepath=str(output/'source.blend'))
     if gameplay:
+        manifest['authoring_mode']='saved-mesh-reexport' if from_blend else 'procedural-generation'
         manifest['editable_source']={'file':'source.blend','sha256':glb.digest(output/'source.blend')}
         (output/'pack.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print('WORKSHOP AUTHOR PASS:',len(modules),'modules; original 18-joint rest/bind profile retained.')

@@ -1,5 +1,11 @@
 # GLB reference examples V2
 
+The [Stytch utility modules](modules/StytchGameplayV1/README.md) add eight original
+socket-bound pieces with editable sources, rigid/skinned GLBs, source-free Godot
+scenes and an optional starter ZIP with the Chamber door/chest. Their own gates
+check source/native binding, owner presence, visual fit and portable delivery;
+they do not change the upstream corpus or activate Stytch gameplay.
+
 The separate [Stytch Chamber props](props/StytchChamberV1/README.md) add an authored
 stone doorway and a hollow loot chest with rigid hinge animations and no skeleton.
 Their own CI validates GLB/PBR delivery, closed geometry, native Godot pivots and

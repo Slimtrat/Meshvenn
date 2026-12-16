@@ -1,7 +1,7 @@
 """Build a qualified utility pack, optionally with the existing door/loot chest."""
 
 import argparse
-import io
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -14,7 +14,7 @@ TOOLS = ROOT / "extensions/meshvenn_sketch/examples/stytch_workshop"
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(ROOT / "scripts"))
 from gameplay_metadata import finalize
-from gameplay_delivery import verify
+from gameplay_delivery import verify, checked_file
 from build_stytch_workshop_pack import build as build_modules
 from build_stytch_chamber_pack import build as build_chamber
 
@@ -23,13 +23,39 @@ def build(pack, output, *, with_chamber=False, revision=None):
     pack, output = Path(pack), Path(output)
     if output.exists():
         raise FileExistsError("Choose a fresh delivery ZIP")
-    revision = (
-        revision
-        or subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-        ).strip()
-    )
-    finalize(pack, revision)
+    if revision is None and (pack / "provenance.json").is_file():
+        current = verify(pack)
+        provenance = json.loads((pack / "provenance.json").read_text("utf-8"))
+        expected = {
+            m["id"]: {
+                k: m[k]["sha256"]
+                for k in (
+                    "skinned",
+                    "attachment",
+                    "runtime_scene",
+                    "runtime_attachment_scene",
+                )
+            }
+            for m in current["modules"]
+        }
+        if (
+            provenance["assets"] != expected
+            or provenance["editable_source"] != current["editable_source"]
+        ):
+            raise ValueError(
+                "Stale provenance; finalize the newly qualified source explicitly"
+            )
+        media = json.loads((pack / "preview-files.json").read_text("utf-8"))
+        for name, sha in media["files"].items():
+            checked_file(pack, dict(file=name, sha256=sha))
+    else:
+        revision = (
+            revision
+            or subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+            ).strip()
+        )
+        finalize(pack, revision)
     if not with_chamber:
         return build_modules(output, pack)
     with tempfile.TemporaryDirectory() as temporary:

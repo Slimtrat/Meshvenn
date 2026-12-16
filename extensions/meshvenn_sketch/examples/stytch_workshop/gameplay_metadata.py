@@ -18,6 +18,7 @@ def finalize(folder, revision):
         encoding="utf-8",
         newline="\n",
     )
+    original = pack.get("authoring_mode") == "procedural-generation"
     write(
         "provenance.json",
         dict(
@@ -25,9 +26,13 @@ def finalize(folder, revision):
             pack_id=pack["pack_id"],
             authoring_revision=revision,
             module_geometry_and_materials=dict(
-                origin="Original deterministic MeshVenn procedural designs",
-                external_image_inputs=[],
-                license="GPL-3.0-or-later",
+                origin=(
+                    "Original deterministic MeshVenn procedural designs"
+                    if original
+                    else "Saved editable mesh re-export; edited input rights unassessed"
+                ),
+                external_image_inputs=[] if original else None,
+                license="GPL-3.0-or-later" if original else None,
             ),
             reference_character=dict(
                 sha256=pack["target"]["character_sha256"],
@@ -104,7 +109,7 @@ def finalize(folder, revision):
     (folder / "previews/index.html").write_text(page, encoding="utf-8", newline="\n")
     files = {
         p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (folder / "previews").iterdir()
+        for p in sorted((folder / "previews").iterdir())
         if p.is_file()
     }
     write("preview-files.json", dict(schema_version=1, files=files))

@@ -84,4 +84,4 @@ for current in rigs:
     for name,angle in (('forearm.L',.95),('forearm.R',-.7),('thigh.R',-.45),('shin.R',1.15)):
         bone=current.pose.bones[name];bone.rotation_mode='XYZ';bone.rotation_euler.x=angle
 bpy.context.view_layer.update();render('articulated','complete')
-print('WORKSHOP RENDER PASS: six native-rig loadout views, including articulated replacements.')
+print('WORKSHOP RENDER PASS:',22 if manifest['pack_id']=='stytch-gameplay-v1' else 6,'reimported module/loadout views, including articulation.')

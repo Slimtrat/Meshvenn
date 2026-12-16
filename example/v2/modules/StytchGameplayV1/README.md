@@ -58,6 +58,10 @@ against the native CPU-skinned rest surface, rather than a MeshInstance transfor
 alone. All geometry is made of closed components; this is not a union-volume,
 watertight whole assembly, collision or load-bearing certificate.
 
+Consumer mount names are integration hints. Their canonical frames must be
+translated explicitly to the declared native socket frames by Stytch; the asset
+harness is not a qualification of the private game's mount binder or gameplay.
+
 The optional starter ZIP includes this pack under `Modules/` and the existing
 animated door/loot chest under `Chamber/`, retaining both independent manifests.
 The props keep their exact dimensions, open cavities, hinge nodes and clips.

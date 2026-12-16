@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-gameplay-v1",
+  "authoring_revision": "268c30e25315296d02188826402b08b2e08d2cd5",
+  "module_geometry_and_materials": {
+    "origin": "Original deterministic MeshVenn procedural designs",
+    "external_image_inputs": [],
+    "license": "GPL-3.0-or-later"
+  },
+  "reference_character": {
+    "sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+    "source_sha256": "c02f6e29fc215366f891e75f4179e519aeaaa665f5b4feac6c7a41d8d237ae33",
+    "role": "Unchanged fit and native binding reference; not contained as a body in module GLBs",
+    "publication_authorization": "Existing public complete-doll bundle authorization; consumer standalone/broadcast grant not inferred"
+  },
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "f967e777161163ae5a503afb32ff503b99d8aac1a2265f32764041940bbe8d17"
+  },
+  "consumer_distribution_review": "pending",
+  "consumer_admission": false,
+  "physical_contact_qualified": false,
+  "visual_acceptance": false,
+  "assets": {
+    "salvage-claw": {
+      "skinned": "ce5c172ab09cc934758322bcecc3b56d3b761f6f32b74f440362d443cb400b95",
+      "attachment": "5047a1fc13d403d7456f99500e6e488922acc8c9f51f54d97409e8f23ff434d6",
+      "runtime_scene": "de01d8c34acaee781e213322591972ac0a02be1754f20fc379305ac188ab78a8",
+      "runtime_attachment_scene": "7b85c6911f479b9a1701da299b139681f87b5a31643c18457bb3ac35e55b3d6e"
+    },
+    "impact-mallet": {
+      "skinned": "ab262a8fd23b53613b282293a570c369acd8200bb58e77be9ef1901505aedf5a",
+      "attachment": "f790e4e49b11f7b85cbe93b191ef732ca1fd485cc5396fb72820c5476dfcf167",
+      "runtime_scene": "babeb751a8fa4772c1877e927d62367d195908333fd71ebff217f71d7fd63609",
+      "runtime_attachment_scene": "5376c82e67b7f1e4fd11a7f388983aebd2fcb09a7fb7abe505c61d583a125143"
+    },
+    "trail-sole-l": {
+      "skinned": "c496fe1287ffa024ed1896db9741a3159a799430d4145db55a5ed479fd9b32e7",
+      "attachment": "44971eeedca66163ee824b11ac26b28dbc29e2a5d3e1fa8b32d58b61ef9bba2c",
+      "runtime_scene": "8a3035ab7962cdfaa2fcfa6dc5f43f79b04649fbf2e470afd4b68a4c38a878c9",
+      "runtime_attachment_scene": "70d6607ca652f80acf3e29d4ad83cf3d9b6e2f936746a8895b9f8f09ca5965be"
+    },
+    "anchor-boot-r": {
+      "skinned": "a6dc3aad888b3959d6d9dcc50a2f6b050ed495ca733ed19d5cb577f83ecee79c",
+      "attachment": "ec6b91cc86d4506a1fced5f0331eda73e32c5f29e9474cc8d1e8731620be6043",
+      "runtime_scene": "8d0973d57a5c7a6797ac17a1064c59d517671779493ab2d905924e3b6a89ee0e",
+      "runtime_attachment_scene": "4a55a899c389226e38656b95694313b7fa1fbc75cf6dce428c5e825d54706fcd"
+    },
+    "haul-rack": {
+      "skinned": "792836b2315814228866ae49ecf1c811018e190d255290072cef70a1ec0380ea",
+      "attachment": "a83df3a567287280959b8717a0a9ccc450b37cb4bad3bbe5a8d4926d50dbd292",
+      "runtime_scene": "8810489ce6cc8caa9ded65bfdec330e850924813a7574f6dd77dbfaa3613a287",
+      "runtime_attachment_scene": "e8330abd96e7637605c5feb15f5de54faf9f520eca7e81212ba2b157ba55a401"
+    },
+    "loot-basket": {
+      "skinned": "bb763a60b357968458e3d8f25d499b18d3cc9c05a7f6f9feb431b85334cb3fd1",
+      "attachment": "c41539edaff917fdd7df433d1d9ce93ae038ad6b41080335e4ab444befad50f8",
+      "runtime_scene": "9d7341cded8398ac0db238c27ff43063be4a5dc7e18c8476456414d942599193",
+      "runtime_attachment_scene": "00ae30043e7af755fe21f151f7cb42b88e25c8db2b9cdbf30b19557a12c1d732"
+    },
+    "visor-guard": {
+      "skinned": "5ca7914dd20af636797df7b22485e7d0ff85e798010cb9f3d1f7a8d03d077a44",
+      "attachment": "fe82441e33442219faff73d17de0da0263adf4790aa950a9baef41d57b526180",
+      "runtime_scene": "89bda0f361e089111e65e1e3e40a968ab12dda9954037e11169f533dfb6f5d97",
+      "runtime_attachment_scene": "bc0e150393a65a9bbfd152ed23ed79db1a7689262707d9a16c95476006f13991"
+    },
+    "dorsal-shell": {
+      "skinned": "6157a12beef04660c9de867225809847f8e5aa4319692440f9cc351d308179f0",
+      "attachment": "0e90c2f1cb8aa40577f741fecf90b43d1fdd396a544a39c99f8145b4aa2941d8",
+      "runtime_scene": "131f788181a8c75c651bf2cb37595f033637c3c1dcc49078e2d5664cda2a606c",
+      "runtime_attachment_scene": "2ee084fc7e96d439cf2999c1831782350577e10b57cf1aaaadabbb67cd18028e"
+    }
+  }
+}

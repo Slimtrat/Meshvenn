@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "salvage-claw",
+      "triangles": 1420,
+      "primitives": 3,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 5.623584797831427e-07,
+      "reimport_error_m": 5.344201099433121e-07
+    },
+    {
+      "id": "impact-mallet",
+      "triangles": 2204,
+      "primitives": 3,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 5.495782033904106e-07,
+      "reimport_error_m": 4.6648014517813863e-07
+    },
+    {
+      "id": "trail-sole-l",
+      "triangles": 1048,
+      "primitives": 2,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 2.682209014892578e-07,
+      "reimport_error_m": 2.5506679435238766e-07
+    },
+    {
+      "id": "anchor-boot-r",
+      "triangles": 1344,
+      "primitives": 2,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 3.1715327963866e-07,
+      "reimport_error_m": 4.182955137821409e-07
+    },
+    {
+      "id": "haul-rack",
+      "triangles": 1132,
+      "primitives": 3,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 3.3717478231665154e-07,
+      "reimport_error_m": 5.092622927804769e-07
+    },
+    {
+      "id": "loot-basket",
+      "triangles": 3816,
+      "primitives": 4,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 3.645648973815696e-07,
+      "reimport_error_m": 3.725290298461914e-07
+    },
+    {
+      "id": "visor-guard",
+      "triangles": 2080,
+      "primitives": 3,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 3.934019332518801e-07,
+      "reimport_error_m": 7.183920729403326e-07
+    },
+    {
+      "id": "dorsal-shell",
+      "triangles": 788,
+      "primitives": 2,
+      "pose_probes": 4,
+      "max_source_raw_error_m": 3.579381768759049e-07,
+      "reimport_error_m": 5.20475168741541e-07
+    }
+  ],
+  "total_triangles": 13832,
+  "target_character_sha256": "58bb85ca53f4bc437b7eb62777ea2d25aeb84aee7b46c4a53f837a507f89849b",
+  "source_preserved": true,
+  "editable_source_sha256": "f967e777161163ae5a503afb32ff503b99d8aac1a2265f32764041940bbe8d17"
+}
