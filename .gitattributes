@@ -32,3 +32,8 @@ example/v2/modular/StytchDummyClothLoft/**/*.json text eol=lf
 example/v2/modular/StytchDummyClothLoft/previews/*.html text eol=lf
 example/v2/modular/StytchDummyClothJoints/**/*.json text eol=lf
 example/v2/modular/StytchDummyClothJoints/previews/*.html text eol=lf
+
+# ImageGen source/recipe and producer evidence have portable exact bytes.
+example/v2/modules/StytchImagegenHarvestV1/**/*.json text eol=lf
+example/v2/modules/StytchImagegenHarvestV1/**/*.md text eol=lf
+example/v2/modules/StytchImagegenHarvestV1/**/*.html text eol=lf

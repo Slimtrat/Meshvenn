@@ -1,0 +1,43 @@
+{
+  "body_assembly": {
+    "install_remove_cycles": 2.0,
+    "mask_checks": 16.0,
+    "negative_actions": 8.0,
+    "ok": true,
+    "original_state_preserved": true
+  },
+  "godot_version": "4.7.1-stable (official)",
+  "module_artifacts": {
+    "harvest-arm-imagegen-v1": {
+      "runtime_scene": "f677e3686d8d4b7c27d6fdcb7ded9a7711daf0d23e2274b0d5099d84877d64f4",
+      "skinned": "f2c1d7d12ffccd3b24c0b8e0582fe27fb0bcc80df86f1dba71174aa59ff9de5c"
+    }
+  },
+  "module_texture_pixels_preserved": true,
+  "native_rests_preserved": true,
+  "native_skeletons": 1.0,
+  "owner_presence_checks": 16.0,
+  "runtime_body_assembly": {
+    "install_remove_cycles": 2,
+    "mask_checks": 16,
+    "negative_actions": 8,
+    "ok": true,
+    "original_state_preserved": true
+  },
+  "runtime_modules": 1,
+  "runtime_native_rests_preserved": true,
+  "runtime_owner_presence_checks": 16,
+  "runtime_rigid_attachments": 0,
+  "runtime_texture_pixels_preserved": true,
+  "schema_version": 1.0,
+  "skinned_modules": 1.0,
+  "source_free_pck": true,
+  "source_glbs_available": false,
+  "static_attachments": 0.0,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "runtime_texture_negative_verified": true,
+  "runtime_cache_rejections": 9,
+  "stale_import_rejected": true,
+  "tampered_import_rejected": true,
+  "runtime_failure_exit_verified": true
+}

@@ -51,6 +51,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install image authoring dependency
+        run: python -m pip install "Pillow>=11,<14"
       - name: Geometry, public projection parity and engine boundary
         run: python -m unittest discover -s extensions/meshvenn_sketch/tests -p 'test_*.py' -v
       - name: Build standalone ZIP

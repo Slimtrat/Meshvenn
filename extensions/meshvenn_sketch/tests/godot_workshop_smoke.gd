@@ -42,7 +42,7 @@ func skinned_world_bounds(node: MeshInstance3D, skeleton: Skeleton3D) -> AABB:
 
 func check():
     var pack: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://pack.json"))
-    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0]}.get(pack.get("pack_id"),[])
+    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0],"stytch-imagegen-harvest-v1":[1,0]}.get(pack.get("pack_id"),[])
     require(expected.size()==2,"Unknown module catalog")
     require(pack["modules"].size()==expected[0],"Incomplete module catalog")
     var avatar: Node3D = load("res://reference.glb").instantiate()
@@ -54,6 +54,7 @@ func check():
     for definition in pack["modules"]:
         var result: Dictionary = Adapter.mount_skinned(avatar,skeleton,"res://",pack,definition["id"],pack["target"]["character_sha256"])
         require(result["ok"],str(result.get("error")))
+        require(load("res://texture_check.gd").verify(result["node"],definition),"Module texture pixels changed")
         installed.append(result)
         var meshes: Array = Adapter._meshes(result["node"])
         require(meshes.size()==1,"Unexpected surface count")
@@ -108,12 +109,12 @@ func check():
     for module in installed:module["node"].free()
     require(Adapter._skeletons(avatar).size()==1 and skeleton.get_bone_count()==18,"Uninstall changed the native rig")
     var assembly: Dictionary = {}
-    if pack["pack_id"]=="stytch-body-v1":
+    if pack["pack_id"] in ["stytch-body-v1","stytch-imagegen-harvest-v1"]:
         assembly=load("res://body_assembly_check.gd").exercise(avatar,skeleton,pack)
         require(assembly.get("ok",false),str(assembly.get("error")))
     print("WORKSHOP GODOT PASS: ",installed.size()," real GLBs on one native skeleton; ",installed.size()*presence_count," owner-presence checks.")
     var report: Dictionary = {"schema_version":1,"godot_version":Engine.get_version_info()["string"],"target_character_sha256":pack["target"]["character_sha256"],
-        "skinned_modules":installed.size(),"static_attachments":static_count,"native_skeletons":1,"owner_presence_checks":installed.size()*presence_count,"native_rests_preserved":true}
+        "skinned_modules":installed.size(),"static_attachments":static_count,"native_skeletons":1,"owner_presence_checks":installed.size()*presence_count,"native_rests_preserved":true,"module_texture_pixels_preserved":true}
     if not assembly.is_empty():report["body_assembly"]=assembly
     report["module_artifacts"]={}
     for definition in pack["modules"]:

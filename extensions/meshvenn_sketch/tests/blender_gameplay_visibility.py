@@ -13,6 +13,7 @@ p.add_argument("--pack", type=Path, required=True)
 p.add_argument("--output", type=Path, required=True)
 p.add_argument("--negative-control", action="store_true")
 a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+a.pack=a.pack.resolve();a.output=a.output.resolve()
 a.output.mkdir(parents=True, exist_ok=False)
 HERE = Path(__file__).resolve().parents[1] / "examples/stytch_workshop"
 sys.path.insert(0, str(HERE))
@@ -25,9 +26,9 @@ scene = bpy.context.scene
 for obj in scene.objects:
     obj.hide_render = True
 source = bpy.data.objects["MeshvennScan"]
-body_replacements = pack["pack_id"] == "stytch-body-v1"
+body_replacements = pack["pack_id"] in ("stytch-body-v1", "stytch-imagegen-harvest-v1")
 regions = {
-    region: bpy.data.objects["Doll_" + region.replace("-", "_")]
+    region: bpy.data.objects[pack["target"].get("region_nodes",{}).get(region,"Doll_" + region.replace("-", "_"))]
     for region in ("body-core", "left-arm", "right-arm", "left-leg", "right-leg")
 }
 occluders = list(regions.values()) if body_replacements else [source]
@@ -38,7 +39,7 @@ models = {
 }
 if a.negative_control:
     hidden = models[pack["modules"][0]["id"]]
-    center = Vector((0, -2, 40))
+    center = Vector((0, 0, 1.1)) if pack["pack_id"]=="stytch-imagegen-harvest-v1" else Vector((0, -2, 40))
     old_center = sum((v.co for v in hidden.data.vertices), Vector()) / len(
         hidden.data.vertices
     )

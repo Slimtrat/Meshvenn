@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "files": {
+    "previews/back.png": "0cb8420dbf685a82ebc4d528067df2029bc8bff3bac83be423f4ff1b408c06d6",
+    "previews/detail-top.png": "9a60084d96b4b88c8140d87c4c881762515dbeb9b436ba476f4cbfb233015a2d",
+    "previews/detail.png": "cd2971ea77029c707b37e3dc5c3ffbe5a5835275921c6031b9ef8e0104f99e49",
+    "previews/elbow-90.png": "872aa84ccd13a18a5b101f879591656bbb8fee99fd57dd710ee622d23b331b30",
+    "previews/front.png": "15c63e3cbc86e177f98f3fd7cb5c947cf4a8bd9367f2bb64a25f1709331f043f",
+    "previews/index.html": "38429acc342865ecb9de74f639b34f28cfbee9eaf2cb6f5447f7a35149ffad39",
+    "previews/mounted.png": "b88ee951c6a531921c140b76df5318057b8259a246817c4b86896f6cfc7cca5d",
+    "previews/native.png": "3e232354aad2d99ba8469b91ade99afb720825019460c7e51c648ee924d24fa3"
+  }
+}

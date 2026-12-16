@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "authoring_mode": "builtin-imagegen-reference-generation",
+  "inputs": {
+    "concept-sheet-v1.png": "12e354e905c8bb081c71b4af4428c7eeebdceeb10747dd5253d56091c4d72d8d",
+    "oblique-v1.png": "abb01663c415630e92ca63136823d3a7f878b37de21bbd033aa05b65eff645a1"
+  },
+  "camera_verified": false,
+  "source_anchor_px": [
+    95,
+    560,
+    1030,
+    1472
+  ],
+  "source_region_correspondence": "upper finger matches upper finger across nominal front/top/back/45 views",
+  "calibration": "Nominal ImageGen instructions only; no calibrated cameras or hidden-surface fidelity claimed",
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0"
+}

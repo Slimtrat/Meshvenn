@@ -19,7 +19,7 @@ func bind(root: Node3D, rig: Skeleton3D, directory: String, manifest: Dictionary
     var seen: Array = []
     for region in REGIONS:
         var mesh = regions.get(region)
-        if not is_instance_valid(mesh) or not mesh is MeshInstance3D or not rig.is_ancestor_of(mesh) or mesh.skin==null or mesh.get_node_or_null(mesh.skeleton)!=rig or mesh in seen or str(mesh.name)!="Doll_"+str(region).replace("-","_"):
+        if not is_instance_valid(mesh) or not mesh is MeshInstance3D or not rig.is_ancestor_of(mesh) or mesh.skin==null or mesh.get_node_or_null(mesh.skeleton)!=rig or mesh in seen or str(mesh.name)!=manifest.get("target",{}).get("region_nodes",{}).get(region,"Doll_"+str(region).replace("-","_")):
             return {"ok":false,"error":"Unique original native region mesh required"}
         seen.append(mesh)
     avatar=root;skeleton=rig;pack_root=directory;character_sha256=actual_character_sha256;pack=manifest.duplicate(true)
