@@ -24,7 +24,7 @@ from run_style_library_godot import run as native_check
 from style_library_delivery import verify, glb_document, image_payload
 from build_stytch_style_library import build
 from generate_dummy_variant import generate
-from test_torso_appearance import run_native_smoke
+from test_torso_appearance import run_native_smoke, run_template_guard_smoke
 
 
 def preserve_emission(pack):
@@ -153,6 +153,7 @@ def run(blender, godot, output, render_size=512):
     ):
         raise ValueError("Actual torso geometry/UV2 generation failed")
     run_native_smoke(godot, output / "torso-helper-native")
+    run_template_guard_smoke(blender, output / "template-guard")
     project = output / "torso-uv2-native"
     project.mkdir()
     (project / "project.godot").write_text(
