@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "forge-boot-l-imagegen-v1",
+      "triangles": 20616,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 9.068308486348542e-07,
+      "reimport_error_m": 9.179345283882867e-07
+    }
+  ],
+  "total_triangles": 20616,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "90cf95731f4dd50864136e65cce08ec9b6bc68c6ac280c1b58f1792811c5c645"
+}

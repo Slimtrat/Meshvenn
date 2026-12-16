@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-imagegen-character-set-v1",
+  "origin": "Builtin ImageGen designs reconstructed by native MeshVenn; declared rig fitting and exact native collar copying live in independent extension",
+  "target": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "reference_source": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "df43282360198d70a3978725b6d28ce6e09119f2819c6d1802c081be24592a4d"
+  },
+  "assembled_character": {
+    "file": "complete-character.glb",
+    "sha256": "93294d811b8e92e1f0fe40a7cf0c3eab4ff64bf566adb85996a44f1092d5fdfa",
+    "consumer_admission": false
+  },
+  "assembly_reference": {
+    "file": "reference-preview.glb",
+    "sha256": "b289301e810e1cd0ea120be8515cf53ead6d27f1a80ca15601453ad5ad1e7dbf",
+    "source_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+    "route": "producer-preview-exact-face-partition",
+    "consumer_admission": false,
+    "partition_sha256": "0e7ad0bbe3eb53591e992c1e446db2ec5f4c80bf27e8bcfffdd2a5408b3c6a2e"
+  },
+  "assets": {
+    "harvest-arm-imagegen-v1": {
+      "skinned": "22ef0846d4bc78c0c496e521329434b26fba03c5b8f0060c6a4a1225ffdb91a4",
+      "runtime_scene": "db48bfe4ea8a104ad43a9cd5dd67383593d86c14896389fe2a6ea9438edea143"
+    },
+    "artisan-head-imagegen-v1": {
+      "skinned": "4441880a126192abe4ac1d7040a0806dff9be1d20f45a53ca27458c1cca7f871",
+      "runtime_scene": "1b3de96a22d47e1cb29fcd4996f78a85c441f1f4ea3c78c0ce6436301fcb4e6a"
+    },
+    "trail-boot-l-imagegen-v1": {
+      "skinned": "a1b997f1303fac38e50d19c863573bdf526ad4f0e14a9620b565ecb9c508a037",
+      "runtime_scene": "e4bc2a2a2b2de0f588dc91aa608a71f1b168c213472a4b38d92daac11b3fed35"
+    },
+    "anchor-sabot-r-imagegen-v1": {
+      "skinned": "bed9f5afe5fe8363bdc1535fae831faf8b3127f1a759155281eb6c901c13fcff",
+      "runtime_scene": "16ae948be1c1bfdcd99fedaaa86a1511e4b8b10b079aabc0ccf3a6f51e3150ea"
+    }
+  },
+  "generated_images_license": null,
+  "consumer_admission": false,
+  "consumer_default": false,
+  "visual_acceptance": false,
+  "physical_contact_qualified": false,
+  "consumer_distribution_review": "pending",
+  "limits": [
+    "Nominal generated cameras remain unverified",
+    "Generated surface colors include shading; projection seams remain visible",
+    "Exact original collar plus 21 explicit head/neck probes is not a universal pose/GPU/physics certificate",
+    "Head needs explicit consumer visibility partition support; derived preview reference has its own identity",
+    "No gameplay capabilities, mass, collision, LOD or performance qualification"
+  ]
+}

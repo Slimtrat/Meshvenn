@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "tool": "image_gen.imagegen",
+  "mode": "built-in reference generation",
+  "transparent_background": true,
+  "theme": "forge-v1",
+  "prompts": [
+    {
+      "file": "inputs/concept-sheet-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic reference design sheet for an actual image-to-3D reconstruction, NOT a character illustration.\nReference image role: the attached cream rag-doll is ONLY a body-proportion and attachment-scale reference. Do NOT copy its cloth materials or wooden toy styling, do NOT depict the full character.\nDesign ONE complete RIGHT replacement arm for a premium stylized industrial forge character: shoulder connector, upper arm, clearly articulated elbow pivot, broad forearm, wrist and one massive integrated hammer gauntlet hand. It must read as a striking, distinct game asset with curved forged gunmetal steel armor, blackened iron shadows, rich hot copper-orange edging and a few broad ember-orange ventilation slots. NO fabric, stitching, wood, teal, leaves or leather. No text. Its three major articulated segments have strong purposeful silhouettes and large elegant curved plates; not a stack of generic cylinders, cubes, loose beads, wires or generic robot blocks. The upper arm is a curving armored shoulder shell that tapers toward a compact copper elbow bearing. The forearm has one generous flared steel anvil-like housing with flowing ribs and copper vents. The hand is a SOLID heavy hammer fist, slightly asymmetric, with a large rounded striking face and copper rim, visibly attached to the wrist. Do not make a claw or separated fingers. Exactly one continuous complete arm, with every joint visibly connected and thick overlapping joint housings.\nDeliver THREE large horizontal strips stacked vertically on a transparent landscape canvas: top strip = perfectly orthographic FRONT view; middle strip = perfectly orthographic TOP view; bottom strip = perfectly orthographic BACK view. Same arm, identical proportions, silhouette details, materials, joint centers and scale in all three views. In EACH strip the shoulder connector is on the LEFT and hammer hand on the RIGHT. The whole arm is fully extended horizontally, elbow straight in its rest T-pose. Shoulder pivot near 8% width, elbow pivot near 37%, wrist pivot near 66%, hammer hand ending near 94%. Keep these shared left/right extents aligned. Allow clear transparent spacing between strips, and transparent margins around all metal. Use broad visible highlights and enough neutral fill light to keep dark metal silhouette and copper surface details readable. No perspective foreshortening, mannequin, floor, cast shadows, smoke, background, labels, arrows, borders, extra objects, lettering or watermarks.",
+      "source_generation": "exec-f399be0f-52ca-4955-8201-b616b314a9c7.png",
+      "reference": "47BC dummy native render for proportions only"
+    },
+    {
+      "file": "inputs/oblique-v1.png",
+      "prompt": "Use case: stylized-concept. The reference shows three views of ONE specific complete industrial forge replacement arm. Generate ONE additional view of EXACTLY THE SAME arm, retaining its exact curved dark gunmetal steel shoulder and upper-arm shells, copper elbow bearing, flowing broad armored forearm with three orange ember ventilation slits, copper wrist collar and solid massive hammer gauntlet at the tip. Same materials, proportions, large plates and copper outlines. No redesign, no cloth, wood, teal, leather, spikes, detached fingers or extra mechanisms.\nSingle orthographic FRONT-TOP 45-degree view: rotate the camera 45 degrees upward around the arm's long horizontal axis, without yawing or foreshortening that horizontal axis. Shoulder connector remains LEFT, hammer fist RIGHT. Fully extended horizontal rest T-pose, elbow not bent. Shoulder, elbow, wrist and hammer all visible and visibly joined. Exactly one continuous complete arm, no separate parts. Make both metal highlights and orange slots clear under neutral even fill lighting. Transparent margins around the whole arm and genuine transparent alpha background. No floor, shadow, smoke, mannequin, labels, dimensions, text, frame or multiple views.",
+      "source_generation": "exec-b78a8eda-52fb-49c8-8a74-4cd75981c039.png",
+      "reference": "inputs/concept-sheet-v1.png"
+    }
+  ]
+}

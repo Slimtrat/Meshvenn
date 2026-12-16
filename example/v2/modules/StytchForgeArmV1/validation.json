@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "source_preserved": true,
+  "editable_source_sha256": "dc78cb911ef26dfdbb46f292ba102c101f2fbd8f7c78fb96615aaee066589972",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "modules": [
+    {
+      "id": "forge-arm-r-imagegen-v1",
+      "triangles": 19640,
+      "primitives": 1,
+      "pose_probes": 36,
+      "max_source_raw_error_m": 3.210672900877398e-07,
+      "reimport_error_m": 2.184383305348092e-07,
+      "closed_shell": true
+    }
+  ],
+  "total_triangles": 19640,
+  "native_fit": {
+    "source_anchors_px": [
+      164.5095828635851,
+      597.4295377677564,
+      1108.2750845546786,
+      1411.3190529875985
+    ],
+    "native_anchors_m": [
+      [
+        -0.16239741444587708,
+        0.0019137319177389145,
+        1.3272827863693237
+      ],
+      [
+        -0.4317411482334137,
+        0.002211935818195343,
+        1.3281688690185547
+      ],
+      [
+        -0.6505829691886902,
+        0.004823203198611736,
+        1.3288886547088623
+      ],
+      [
+        -0.9005638360977173,
+        0.007806028239428997,
+        1.329710841178894
+      ]
+    ],
+    "transverse_scale_from_upper_arm_factor": 0.95,
+    "source_centerline_px": [
+      [
+        164.5095828635851,
+        -2.1645997745208567,
+        12.121758737316798
+      ],
+      [
+        597.4295377677564,
+        0.0,
+        0.0
+      ],
+      [
+        1108.2750845546786,
+        -2.597519729425028,
+        3.0304396843291994
+      ],
+      [
+        1411.3190529875985,
+        -6.060879368658399,
+        14.286358511837655
+      ]
+    ],
+    "mirrored_right_arm": true,
+    "hand_reach_m": 0.25
+  },
+  "scope": "Producer source/raw/reimport fidelity and rigid-segment arm poses only; artistic, contact, consumer and physics qualification separate"
+}

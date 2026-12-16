@@ -1,0 +1,10 @@
+{
+  "pack_id": "stytch-imagegen-head-v1",
+  "manifest_sha256": "ab60de07ba9bca32993a677d6bd1ae1a74c649364afdae95df7375f17668c797",
+  "modules": [
+    {
+      "id": "artisan-head-imagegen-v1",
+      "sha256": "c6d32a00754e51a0dd91e3964f5f817d3e1d0bb29d1eb46f106970ed2660373a"
+    }
+  ]
+}

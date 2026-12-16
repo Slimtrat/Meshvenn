@@ -37,3 +37,23 @@ example/v2/modular/StytchDummyClothJoints/previews/*.html text eol=lf
 example/v2/modules/StytchImagegenHarvestV1/**/*.json text eol=lf
 example/v2/modules/StytchImagegenHarvestV1/**/*.md text eol=lf
 example/v2/modules/StytchImagegenHarvestV1/**/*.html text eol=lf
+
+# ImageGen character-set inputs and producer evidence retain portable identities.
+example/v2/modules/StytchImagegenHeadV1/**/*.json text eol=lf
+example/v2/modules/StytchImagegenLegsV1/**/*.json text eol=lf
+example/v2/modules/StytchImagegenCharacterSetV1/**/*.json text eol=lf
+example/v2/modules/StytchImagegenCharacterSetV1/**/*.md text eol=lf
+example/v2/modules/StytchImagegenCharacterSetV1/**/*.html text eol=lf
+
+# Preserve every authored asset/evidence byte exactly, including intentional CRLF.
+example/v2/modules/StytchImagegenHeadV1/** -text
+example/v2/modules/StytchImagegenLegsV1/** -text
+example/v2/modules/StytchImagegenCharacterSetV1/** -text
+example/v2/modules/StytchCelestialHeadV1/** -text
+example/v2/modules/StytchCelestialLegV1/** -text
+example/v2/modules/StytchForgeArmV1/** -text
+example/v2/modules/StytchForgeLegV1/** -text
+example/v2/modules/StytchCrystalArmV1/** -text
+example/v2/modules/StytchCrystalLegV1/** -text
+example/v2/modules/StytchPatchworkLibraryV1/** -text
+example/v2/appearance/StytchTorsoV1/** -text

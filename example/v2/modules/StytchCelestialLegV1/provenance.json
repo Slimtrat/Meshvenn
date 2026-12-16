@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "set_id": "celestial-v1",
+  "set_label": "Celeste",
+  "set_role": "left-leg",
+  "set_bonus": null,
+  "gameplay_stats": null,
+  "geometry_origin": "Frozen built-in ImageGen views -> native MeshVenn visual hull/surface -> declared native fitting; no primitive substitute",
+  "cameras": "Nominal and unverified",
+  "verification_status": "unknown",
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "reference_source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "950fcc3d0d88be2c6bfb17e7893de41a5f6e2b07b4f6816077ca403685091e69"
+  },
+  "assets": {
+    "celestial-leg-l-v1": {
+      "skinned": "4659c80638c982bef433a957eb3866f94ab7efd6f43a94f6acf79f0c529c5713"
+    }
+  },
+  "consumer_admission": false,
+  "physical_contact_qualified": false,
+  "visual_acceptance": false,
+  "consumer_distribution_review": "pending",
+  "material_authoring": {
+    "roughness": 0.25,
+    "metallic": 0,
+    "physical_calibration": false
+  },
+  "authored_normals": {
+    "method": "neighbor-averaged-authored-vertex-normals",
+    "passes": 12,
+    "max_angle_degrees": 39.26424402878874,
+    "geometry_changed": false
+  }
+}

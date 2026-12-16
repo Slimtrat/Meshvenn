@@ -31,6 +31,18 @@ def run(godot,pack,output):
         print(name+': PASS',flush=True)
         return clean
     stage('import',['--path',project,'--editor','--import'])
+    declared=json.loads((project/'pack.json').read_bytes())
+    strict_color=declared['pack_id']=='stytch-imagegen-character-set-v1'
+    if strict_color:
+        # Default border expansion rewrites RGB even when the PNG's alpha is
+        # unused by an opaque GLB material. This producer route preserves the
+        # exact embedded color pixels before compiling the self-contained scene.
+        changed=False
+        for sidecar in project.rglob('*.png.import'):
+            text=sidecar.read_text(encoding='utf-8')
+            new=text.replace('process/fix_alpha_border=true','process/fix_alpha_border=false')
+            if new!=text:sidecar.write_text(new,encoding='utf-8',newline='\n');changed=True
+        if changed:stage('strict_color_import',['--path',project,'--editor','--import'])
     stage('compile',['--path',project,'--script','compile_runtime.gd'],'WORKSHOP COMPILE PASS')
     # Only runtime records are produced by Godot; preserve every original frame,
     # number, owner and input fingerprint in the portable authoring manifest.
@@ -87,12 +99,13 @@ def run(godot,pack,output):
         if 'WORKSHOP SOURCE-FREE PCK PASS' in rigid_failed or report_path.read_bytes()!=previous_report:
             raise RuntimeError('Failed rigid runtime replaced its proof report')
         report['runtime_rigid_failure_exit_verified']=True
-    if original['pack_id']=='stytch-imagegen-harvest-v1':
+    if original['pack_id'] in ('stytch-imagegen-harvest-v1','stytch-imagegen-character-set-v1'):
         failed_texture=stage('runtime_negative_texture',['--main-pack',pck,'--script','res://runtime_check.gd','--',report_path,'--negative-texture'],
             'WORKSHOP RUNTIME FAIL: Module texture pixels changed',cwd=isolated,expected_exit=1)
         if 'WORKSHOP SOURCE-FREE PCK PASS' in failed_texture or report_path.read_bytes()!=previous_report:
             raise RuntimeError('Failed texture runtime replaced its proof report')
         report['runtime_texture_negative_verified']=True
+    if strict_color:report['texture_import_policy']={'fix_alpha_border':False,'premult_alpha':False,'scope':'Producer exact-color compilation; consumer imports remain separate'}
     report.update(runtime_cache_rejections=9,stale_import_rejected=True,tampered_import_rejected=True,runtime_failure_exit_verified=True)
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     shutil.copy2(project/'pack.json',pack/'pack.json')

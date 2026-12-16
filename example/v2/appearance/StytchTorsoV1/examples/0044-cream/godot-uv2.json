@@ -1,0 +1,19 @@
+{
+  "actual_imported_vertices": 3665,
+  "character_sha256": "2e2b9eef669ad95022d8e92258a4480a9ec67ef909f2bc232d4ea207c47fd46d",
+  "godot_version": "4.7.1-stable (official)",
+  "passed": true,
+  "schema_version": 1,
+  "scope": "Actual native Godot GLTFDocument Mesh.ARRAY_TEX_UV2 from the derived GLB, complete finite varying arrays and serial-zone support. GPU rendering and consumer admission not inferred.",
+  "serial_zone_vertices": 4,
+  "surfaces": [
+    {
+      "surface": 0,
+      "uv2_values": 3665,
+      "vertices": 3665
+    }
+  ],
+  "torso_node": "Cloth_body_core",
+  "unique_uv2_values": 1205,
+  "uv2_present": true
+}

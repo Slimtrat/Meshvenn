@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "90cf95731f4dd50864136e65cce08ec9b6bc68c6ac280c1b58f1792811c5c645",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "forge-boot-l-imagegen-v1",
+      "sha256": "f99df6d6b94d00ec61aa76004f17d95503107be006843a89ed7038b0de878817",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

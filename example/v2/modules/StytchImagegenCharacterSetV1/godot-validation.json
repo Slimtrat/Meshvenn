@@ -1,0 +1,64 @@
+{
+  "body_assembly": {
+    "install_remove_cycles": 5.0,
+    "mask_checks": 128.0,
+    "negative_actions": 8.0,
+    "ok": true,
+    "original_state_preserved": true,
+    "torso_visibility_preserved": true
+  },
+  "godot_version": "4.7.1-stable (official)",
+  "module_artifacts": {
+    "anchor-sabot-r-imagegen-v1": {
+      "runtime_scene": "16ae948be1c1bfdcd99fedaaa86a1511e4b8b10b079aabc0ccf3a6f51e3150ea",
+      "skinned": "bed9f5afe5fe8363bdc1535fae831faf8b3127f1a759155281eb6c901c13fcff"
+    },
+    "artisan-head-imagegen-v1": {
+      "runtime_scene": "1b3de96a22d47e1cb29fcd4996f78a85c441f1f4ea3c78c0ce6436301fcb4e6a",
+      "skinned": "4441880a126192abe4ac1d7040a0806dff9be1d20f45a53ca27458c1cca7f871"
+    },
+    "harvest-arm-imagegen-v1": {
+      "runtime_scene": "db48bfe4ea8a104ad43a9cd5dd67383593d86c14896389fe2a6ea9438edea143",
+      "skinned": "22ef0846d4bc78c0c496e521329434b26fba03c5b8f0060c6a4a1225ffdb91a4"
+    },
+    "trail-boot-l-imagegen-v1": {
+      "runtime_scene": "e4bc2a2a2b2de0f588dc91aa608a71f1b168c213472a4b38d92daac11b3fed35",
+      "skinned": "a1b997f1303fac38e50d19c863573bdf526ad4f0e14a9620b565ecb9c508a037"
+    }
+  },
+  "module_texture_pixels_preserved": true,
+  "native_reference_route": "derived-producer-preview",
+  "native_reference_sha256": "b289301e810e1cd0ea120be8515cf53ead6d27f1a80ca15601453ad5ad1e7dbf",
+  "native_rests_preserved": true,
+  "native_skeletons": 1.0,
+  "owner_presence_checks": 128.0,
+  "runtime_body_assembly": {
+    "install_remove_cycles": 5,
+    "mask_checks": 128,
+    "negative_actions": 8,
+    "ok": true,
+    "original_state_preserved": true,
+    "torso_visibility_preserved": true
+  },
+  "runtime_modules": 4,
+  "runtime_native_rests_preserved": true,
+  "runtime_owner_presence_checks": 128,
+  "runtime_rigid_attachments": 0,
+  "runtime_texture_pixels_preserved": true,
+  "schema_version": 1.0,
+  "skinned_modules": 4.0,
+  "source_free_pck": true,
+  "source_glbs_available": false,
+  "static_attachments": 0.0,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "runtime_texture_negative_verified": true,
+  "texture_import_policy": {
+    "fix_alpha_border": false,
+    "premult_alpha": false,
+    "scope": "Producer exact-color compilation; consumer imports remain separate"
+  },
+  "runtime_cache_rejections": 9,
+  "stale_import_rejected": true,
+  "tampered_import_rejected": true,
+  "runtime_failure_exit_verified": true
+}

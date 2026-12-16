@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "dc78cb911ef26dfdbb46f292ba102c101f2fbd8f7c78fb96615aaee066589972",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "forge-arm-r-imagegen-v1",
+      "sha256": "5c694f51eff8bd212482d9eee6c82ca75da528c655eb319cdbdf4136edc0019f",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

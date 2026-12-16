@@ -42,9 +42,13 @@ func skinned_world_bounds(node: MeshInstance3D, skeleton: Skeleton3D) -> AABB:
 
 func check():
     var pack: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://pack.json"))
-    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0],"stytch-imagegen-harvest-v1":[1,0]}.get(pack.get("pack_id"),[])
+    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0],"stytch-imagegen-harvest-v1":[1,0],"stytch-imagegen-character-set-v1":[4,0]}.get(pack.get("pack_id"),[])
     require(expected.size()==2,"Unknown module catalog")
     require(pack["modules"].size()==expected[0],"Incomplete module catalog")
+    var reference_identity: String = pack["target"]["character_sha256"]
+    if pack["target"].has("assembly_reference"):
+        reference_identity=pack["target"]["assembly_reference"]["sha256"]
+    require(FileAccess.get_sha256("res://reference.glb")==reference_identity,"Actual reference bytes do not match the declared source or derived preview")
     var avatar: Node3D = load("res://reference.glb").instantiate()
     root.add_child(avatar)
     var skeleton: Skeleton3D = Adapter._skeletons(avatar)[0]
@@ -65,9 +69,10 @@ func check():
         require(meshes[0].get_active_material(0)!=template_mesh.get_active_material(0),"Module materials are shared between characters")
         template.free()
     require(Adapter._skeletons(avatar).size()==1,"Duplicate native skeleton survived installation")
-    var presence_count: int = 32 if pack["pack_id"]=="stytch-gameplay-v1" else 16
+    var presence_count: int = 32 if pack["pack_id"]=="stytch-gameplay-v1" else (32 if pack["pack_id"]=="stytch-imagegen-character-set-v1" else 16)
     for mask in presence_count:
-        var presence: Dictionary = {"body-core":bool(mask&16) if presence_count==32 else true,"left-arm":bool(mask&1),"right-arm":bool(mask&2),"left-leg":bool(mask&4),"right-leg":bool(mask&8)}
+        var presence: Dictionary = {"body-core":bool(mask&16) if pack["pack_id"]=="stytch-gameplay-v1" else true,"left-arm":bool(mask&1),"right-arm":bool(mask&2),"left-leg":bool(mask&4),"right-leg":bool(mask&8)}
+        if pack["pack_id"]=="stytch-imagegen-character-set-v1":presence["head"]=bool(mask&16)
         for module in installed:
             require(Adapter.apply_presence(module,presence)["ok"],"Presence frame rejected")
             require(module["node"].visible==presence[module["definition"]["owner_region"]],"Absent anatomy resurrected equipment")
@@ -109,12 +114,14 @@ func check():
     for module in installed:module["node"].free()
     require(Adapter._skeletons(avatar).size()==1 and skeleton.get_bone_count()==18,"Uninstall changed the native rig")
     var assembly: Dictionary = {}
-    if pack["pack_id"] in ["stytch-body-v1","stytch-imagegen-harvest-v1"]:
+    if pack["pack_id"] in ["stytch-body-v1","stytch-imagegen-harvest-v1","stytch-imagegen-character-set-v1"]:
         assembly=load("res://body_assembly_check.gd").exercise(avatar,skeleton,pack)
         require(assembly.get("ok",false),str(assembly.get("error")))
     print("WORKSHOP GODOT PASS: ",installed.size()," real GLBs on one native skeleton; ",installed.size()*presence_count," owner-presence checks.")
     var report: Dictionary = {"schema_version":1,"godot_version":Engine.get_version_info()["string"],"target_character_sha256":pack["target"]["character_sha256"],
         "skinned_modules":installed.size(),"static_attachments":static_count,"native_skeletons":1,"owner_presence_checks":installed.size()*presence_count,"native_rests_preserved":true,"module_texture_pixels_preserved":true}
+    report["native_reference_sha256"]=reference_identity
+    report["native_reference_route"]="derived-producer-preview" if pack["target"].has("assembly_reference") else "original-reference"
     if not assembly.is_empty():report["body_assembly"]=assembly
     report["module_artifacts"]={}
     for definition in pack["modules"]:

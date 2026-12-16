@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "style_set_id": "forge-v1",
+  "member": "left-leg",
+  "origin": "Builtin ImageGen source views and alpha edit to MeshVenn native visual hull and surface-nets; declared fitting on unchanged47BC native left-leg chain",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "90cf95731f4dd50864136e65cce08ec9b6bc68c6ac280c1b58f1792811c5c645"
+  },
+  "images": {
+    "concept-sheet-alpha-v1.png": "56588fa99784540b7191f5c235af1d6c19a2be7a4fe3370101368ace5eec6ff1",
+    "concept-sheet-v1.png": "83dc27e3c2b464c3aca0348e6c262c927caa83700d08f2ef67ef2f0b5aa40b2b",
+    "oblique-v1.png": "411d41355dd79dfa00e15c84887bcdcd8e989e7112b527e641fa3e6d971b808f"
+  },
+  "artifacts": {
+    "forge-boot-l-imagegen-v1": {
+      "skinned": "f99df6d6b94d00ec61aa76004f17d95503107be006843a89ed7038b0de878817"
+    }
+  },
+  "verification_status": "unknown",
+  "consumer_admission": false,
+  "physical_contact_qualified": false,
+  "gameplay_bonus": null,
+  "material_choice": {
+    "metallic": 0.65,
+    "roughness": 0.4,
+    "scope": "authored visual choice, no photometry or material physics qualification"
+  }
+}

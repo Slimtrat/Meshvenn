@@ -1,0 +1,19 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in-reference-generation",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "output": "inputs/head-concept-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic module design sheet for actual 3D reconstruction in MeshVenn. Image 1 is the style reference: handmade cream stitched canvas, sculpted teal wood, warm honey wood, leather and restrained brass. Image 2 is the mannequin proportion reference. Design ONE beautiful complete replacement HEAD for this whimsical artisan rag-doll character. Give the head an organic rounded pear/oval silhouette with a broad gently convex face, softly padded cream canvas cheeks, two substantial round honey-wood button eyes with four sewing holes, a small stitched smiling mouth and center seam. A snug teal carved-wood cap crowns the upper quarter of the head, made of three broad flowing carved panels, following the skull closely like rounded wooden hair; one narrow honey-wood edging and two tiny brass rivets only. No spikes, horns, ears, antennae, nose sticking out, goggles, thin strings, detached objects or busy ornaments. The result should be charming, expressive, authored and high-quality, with an appealing sculpted shape rather than a plain sphere. Include only a short broad cream neck connector, centered under the head, that fits the mannequin's neck; no shoulders, chest or body. Every visible component is solidly connected to the head. Keep cap silhouette comfortably rounded. Do not copy the full mannequin.\nDeliver FOUR LARGE EQUAL-SCALE technical views of EXACTLY THE SAME head in a two-by-two grid on a genuinely transparent square canvas: upper left FRONT, upper right LEFT SIDE (face points toward the LEFT of that panel), lower left BACK, lower right FRONT-LEFT 45 degrees. Head upright in every view, identical top and neck-bottom levels, identical cap construction, button eyes, mouth and colors, generous transparent separation between panels. All cameras orthographic, no dramatic perspective, no shadows on background, no ground, no text, panel borders, lettering or watermarks. Flat soft neutral illumination suitable for extracting silhouette and projecting the actual image colors. Images must retain transparent alpha behind the head.",
+      "reference": "Public47BC dummy native preview and ImageGen harvesting-arm style sheet",
+      "original_generation": "exec-a4fa1b98-0189-497a-886a-816f9aa08a7e.png"
+    },
+    {
+      "output": "inputs/head-opposite45-v1.png",
+      "prompt": "Use case: stylized-concept. The reference image shows four views of ONE specific handmade toy head. Generate ONE additional orthographic FRONT-RIGHT 45-degree view of EXACTLY THE SAME head. Preserve the cream canvas, two honey-wood buttons with crossed cream stitches, center seam, stitched smile, snug three-panel carved teal wooden cap with honey edging and two brass rivets, and the short broad centered canvas neck connector. Do not redesign any feature. This additional view is for 3D silhouette reconstruction in MeshVenn.\nCamera must be on the OPPOSITE side from the reference sheet's lower-right portrait: see the character's opposite cheek, with the face pointing gently toward the RIGHT of the image. Head remains upright with no camera elevation or tilt. Use orthographic projection and show the entire head/cap/neck, centered with generous genuinely transparent margins. Same broad rounded skull silhouette and proportions. No new parts, shoulders/body, ground, shadows on background, text, frame or watermark. Exactly two button eyes, same stitched smile. Soft uniform neutral illumination.",
+      "reference": "inputs/head-concept-v1.png",
+      "original_generation": "exec-4ccadc7f-1aac-48a6-93cf-bd3645d68b2c.png"
+    }
+  ]
+}

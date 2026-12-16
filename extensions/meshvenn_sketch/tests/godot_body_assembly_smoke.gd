@@ -5,7 +5,11 @@ const Assembly = preload("res://godot_body_assembly.gd")
 static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> Dictionary:
     var originals: Dictionary = {}
     var materials: Dictionary = {}
-    for region in Assembly.REGIONS:
+    var torso_name: String = pack["target"].get("region_nodes",{}).get("body-core","Doll_body_core")
+    var torsos: Array = Adapter._meshes(skeleton).filter(func(m):return str(m.name)==torso_name)
+    if torsos.size()!=1:return {"ok":false,"error":"Missing native torso"}
+    var torso_visible: bool = torsos[0].visible
+    for region in Assembly.region_ids(pack):
         var expected: String = pack["target"].get("region_nodes",{}).get(region,"Doll_"+region.replace("-","_"))
         var matches: Array = Adapter._meshes(skeleton).filter(func(m):return str(m.name)==expected)
         if matches.size()!=1:return {"ok":false,"error":"Missing original region "+expected}
@@ -35,11 +39,17 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
     # TEST ONLY: a wound update while hidden must survive removal.
     var wound := StandardMaterial3D.new();wound.albedo_color=Color(0.6,0.1,0.1)
     originals["left-arm"].set_surface_override_material(0,wound);materials["left-arm"]=wound
+    if "head" in Assembly.region_ids(pack):
+        var head_wound := StandardMaterial3D.new();head_wound.albedo_color=Color(0.7,0.2,0.1)
+        originals["head"].set_surface_override_material(0,head_wound);materials["head"]=head_wound
     var count: int = 0
-    for mask in 16:
+    var head_present: bool = "head" in Assembly.region_ids(pack)
+    for mask in (32 if head_present else 16):
         var presence: Dictionary = {"left-arm":bool(mask&1),"right-arm":bool(mask&2),"left-leg":bool(mask&4),"right-leg":bool(mask&8)}
+        if head_present:presence["head"]=bool(mask&16)
         result=controller.set_presence(presence)
         if not result["ok"]:return result
+        if torsos[0].visible!=torso_visible:return {"ok":false,"error":"Head replacement changed torso visibility"}
         for item in controller.installed.values():
             var region: String = item["definition"]["replaces_region"]
             if originals[region].visible or item["node"].visible!=presence[region]:return {"ok":false,"error":"Double limb or absent-region resurrection"}
@@ -49,6 +59,7 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
         return {"ok":false,"error":"Invalid assembly action was accepted"}
     if avatar.get_child_count()!=child_count:return {"ok":false,"error":"Rejected action changed the assembly"}
     var frame: Dictionary = {"left-arm":false,"right-arm":true,"left-leg":true,"right-leg":false}
+    if head_present:frame["head"]=false
     if not controller.set_presence(frame)["ok"]:return {"ok":false,"error":"Final absence frame rejected"}
     for definition in pack["modules"]:
         var region: String = definition["replaces_region"]
@@ -56,4 +67,4 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
         if originals[region].visible!=frame[region] or originals[region].get_active_material(0)!=materials[region]:return {"ok":false,"error":"Uninstall healed or regrew the original"}
     controller.release()
     if Adapter._skeletons(avatar).size()!=1 or skeleton.get_bone_count()!=18:return {"ok":false,"error":"Assembly changed native rig"}
-    return {"ok":true,"mask_checks":count,"install_remove_cycles":pack["modules"].size()+1,"negative_actions":8,"original_state_preserved":true}
+    return {"ok":true,"mask_checks":count,"install_remove_cycles":pack["modules"].size()+1,"negative_actions":8,"original_state_preserved":true,"torso_visibility_preserved":true}

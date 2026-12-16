@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "950fcc3d0d88be2c6bfb17e7893de41a5f6e2b07b4f6816077ca403685091e69",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "celestial-leg-l-v1",
+      "sha256": "4659c80638c982bef433a957eb3866f94ab7efd6f43a94f6acf79f0c529c5713",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

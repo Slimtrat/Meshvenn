@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_preserved": true,
+  "editable_source_sha256": "0096e755f5bd4784e07eb6000adfde3322b9dda78f2ac06cb6ac1f95920a197e",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "modules": [
+    {
+      "id": "celestial-head-imagegen-v1",
+      "triangles": 22296,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.93518837679585e-07,
+      "reimport_error_m": 1.4901452516369318e-07,
+      "closed_shell": true
+    }
+  ],
+  "total_triangles": 22296,
+  "collar_seam_fit": {
+    "uniform_scale": 0.7080278868852204,
+    "source_z_interval": [
+      0.18681437514910815,
+      0.9071249864212273
+    ],
+    "target_blender_z_interval_m": [
+      1.43,
+      1.94
+    ],
+    "transverse_scale_factor": 1.0,
+    "collar_seam_points": 27,
+    "collar_seam_min_inside_margin_m": 0.034877702593803406,
+    "collar_seam_signed_margins_m": [
+      0.042351193726062775,
+      0.04566861689090729,
+      0.055041227489709854,
+      0.050338998436927795,
+      0.0416233129799366,
+      0.043390095233917236,
+      0.041551969945430756,
+      0.04487115889787674,
+      0.04059050977230072,
+      0.04029766842722893,
+      0.03786596283316612,
+      0.03952423483133316,
+      0.041990749537944794,
+      0.05589649826288223,
+      0.044295087456703186,
+      0.042996976524591446,
+      0.04131625220179558,
+      0.05065590888261795,
+      0.04802633449435234,
+      0.06953524798154831,
+      0.04854133725166321,
+      0.048532046377658844,
+      0.034877702593803406,
+      0.03636777028441429,
+      0.040415242314338684,
+      0.03951883316040039,
+      0.03511159121990204
+    ],
+    "bone": "head",
+    "normalization": "inherit-once",
+    "neck_connector": "Generated connector excluded in source-image masks; exact native collar integration separate",
+    "porcelain_transverse_fit_ratio": 0.8650677109128347
+  },
+  "scope": "Producer source/raw/reimport fidelity and rigid head poses only; neck collar, consumer and physics qualification separate"
+}

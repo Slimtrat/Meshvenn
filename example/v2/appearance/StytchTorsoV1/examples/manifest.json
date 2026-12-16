@@ -1,0 +1,127 @@
+{
+  "contract": "meshvenn.sketch.torso-examples",
+  "version": 1,
+  "template": "StytchPatchworkLibraryV1",
+  "source_template_sha256": "4c95121b0c294b7241fcafe738f0b707c1056ebfcb2199900f973f114aa5068e",
+  "cosmetic_only": true,
+  "consumer_admission": false,
+  "verification_status": "unknown",
+  "examples": [
+    {
+      "id": "0042-clean",
+      "label": "Toile nuit — sans usure ajoutée",
+      "generation_number": 42,
+      "seed": "stytch",
+      "record_id": "canvas-night",
+      "damage_visual": 0.0,
+      "character": {
+        "file": "0042-clean/character.glb",
+        "sha256": "f05d7cbc7afe6451137c507c364e890e141167350a0b576286479906a31d70d6"
+      },
+      "report_file": "0042-clean/generation.json",
+      "preview": "0042-clean/previews/torso-close.png",
+      "uv2_proof": "0042-clean/godot-uv2.json"
+    },
+    {
+      "id": "0042-worn-half",
+      "label": "Toile nuit — patine 50%",
+      "generation_number": 42,
+      "seed": "stytch",
+      "record_id": "canvas-night",
+      "damage_visual": 0.5,
+      "character": {
+        "file": "0042-worn-half/character.glb",
+        "sha256": "b3c7512ad7bea0730b2390c8b13e575d2ff12ecf26631bbb134818899737338c"
+      },
+      "report_file": "0042-worn-half/generation.json",
+      "preview": "0042-worn-half/previews/torso-close.png",
+      "uv2_proof": "0042-worn-half/godot-uv2.json"
+    },
+    {
+      "id": "0042-worn-full",
+      "label": "Toile nuit — patine 100%",
+      "generation_number": 42,
+      "seed": "stytch",
+      "record_id": "canvas-night",
+      "damage_visual": 1.0,
+      "character": {
+        "file": "0042-worn-full/character.glb",
+        "sha256": "a381649f1b850ca12006160c22279c4a41dd61f1ab7122fddf5a574337470dcc"
+      },
+      "report_file": "0042-worn-full/generation.json",
+      "preview": "0042-worn-full/previews/torso-close.png",
+      "uv2_proof": "0042-worn-full/godot-uv2.json"
+    },
+    {
+      "id": "0043-wine",
+      "label": "Cuir lie-de-vin",
+      "generation_number": 43,
+      "seed": "stytch",
+      "record_id": "leather-wine",
+      "damage_visual": 0.0,
+      "character": {
+        "file": "0043-wine/character.glb",
+        "sha256": "85633455ad00ae351d1e33ca62b07dfc77e309c19419c12c9150121f185b11d8"
+      },
+      "report_file": "0043-wine/generation.json",
+      "preview": "0043-wine/previews/torso-close.png",
+      "uv2_proof": "0043-wine/godot-uv2.json"
+    },
+    {
+      "id": "0044-cream",
+      "label": "Toile crème",
+      "generation_number": 44,
+      "seed": "canopy",
+      "record_id": "canvas-cream",
+      "damage_visual": 0.0,
+      "character": {
+        "file": "0044-cream/character.glb",
+        "sha256": "2e2b9eef669ad95022d8e92258a4480a9ec67ef909f2bc232d4ea207c47fd46d"
+      },
+      "report_file": "0044-cream/generation.json",
+      "preview": "0044-cream/previews/torso-close.png",
+      "uv2_proof": "0044-cream/godot-uv2.json"
+    }
+  ],
+  "files": {
+    "0042-clean/character.glb": "f05d7cbc7afe6451137c507c364e890e141167350a0b576286479906a31d70d6",
+    "0042-clean/generation.json": "80b89cb7e076be9041bd6a4c7e331cd32922cdaeada35612db45c254e3980ac1",
+    "0042-clean/godot-uv2.json": "09951bc9817aa4a8631b61955d5ef96c692e126681a53313b43360b9b42f6de9",
+    "0042-clean/previews/character.png": "a1c9cc645a76b0f5c24967da90db3d8f7edfbc8507593f28e95c0f5d1b2ceffb",
+    "0042-clean/previews/front.png": "fd5047f4af01c3dc20493170a993570ae68b22099c82f3917f6d9397543c7cf1",
+    "0042-clean/previews/torso-close.png": "63b91dacf0c518abe8999905944a6f3626c927ecc3204749fc90e2cdf1ba0d75",
+    "0042-clean/serial-badge.png": "f169f89be4e58c6120f54c14b35c5972d57296573d424ce64dbc12a229077f57",
+    "0042-clean/source.blend": "fd13c39f3f99330e96dcd303a923bf30e2ee4357ad4abe03a2785582505ddfd9",
+    "0042-worn-full/character.glb": "a381649f1b850ca12006160c22279c4a41dd61f1ab7122fddf5a574337470dcc",
+    "0042-worn-full/generation.json": "f32979aa362c28425773b5b93e619cbec559c3d29b796c21b008a127ce50562a",
+    "0042-worn-full/godot-uv2.json": "d356d894b7f6e34651a7c8a4308f2df194860690eb7b66ad969a603d3aeda74d",
+    "0042-worn-full/previews/character.png": "c901816e63a3c5e154b1fe60fcb548a4287a49659ea7b2414eed93de1e76a6cb",
+    "0042-worn-full/previews/front.png": "a57b67c0a98d65fadb97f8acc32b6f466786ef4d459ec54bbae056830de83f4f",
+    "0042-worn-full/previews/torso-close.png": "520560074cd17e369b430b0e82515d9f8e69c5867ac7671f93a723d48c81ef91",
+    "0042-worn-full/serial-badge.png": "f169f89be4e58c6120f54c14b35c5972d57296573d424ce64dbc12a229077f57",
+    "0042-worn-half/character.glb": "b3c7512ad7bea0730b2390c8b13e575d2ff12ecf26631bbb134818899737338c",
+    "0042-worn-half/generation.json": "b804dbaf3deac84a90176d15befb164bf504dc2af570f21cfdfbfd3b90321b61",
+    "0042-worn-half/godot-uv2.json": "db329176b1e7680762b84c959aa7cf6816e3c8263b4f15cdf37b006c5415696d",
+    "0042-worn-half/previews/character.png": "81446c2fbfe77055cd664b7ae2af15296101172098462c64d62ac75663b149a2",
+    "0042-worn-half/previews/front.png": "a842c95267b5d18c3d08e7687dcebc04e4235a2f1e84877463a241529580a647",
+    "0042-worn-half/previews/torso-close.png": "4730e4d8fd075c343f163dd4b1f310edd33b2a11a4fd6f14149cca8df3ce4fb2",
+    "0042-worn-half/serial-badge.png": "f169f89be4e58c6120f54c14b35c5972d57296573d424ce64dbc12a229077f57",
+    "0043-wine/character.glb": "85633455ad00ae351d1e33ca62b07dfc77e309c19419c12c9150121f185b11d8",
+    "0043-wine/generation.json": "4a6095672b0d437f4700c9013488c3c1565c93a6a4b5f68ff2f369f789ec0898",
+    "0043-wine/godot-uv2.json": "551e5cd423b341dcf70bc0b026b1e5dc15fc72c8dfd7b4cd74a36d664bf3e773",
+    "0043-wine/previews/character.png": "7524470db1d8d6ec89944505881678b58303a0381f8756174e9e924bee984f17",
+    "0043-wine/previews/front.png": "825c05106ffa17f500ada5b4286e90aa53f30b1e966f3bef71d908fa7855889c",
+    "0043-wine/previews/torso-close.png": "283b3af0adf1840a13f9ca4301c54dba7834ae75a5167333693424ca0af2e057",
+    "0043-wine/serial-badge.png": "1f854edc1f56aa4e0b3cf6021d9cde538952a582155714d1e9afdd7b29bba8e5",
+    "0044-cream/character.glb": "2e2b9eef669ad95022d8e92258a4480a9ec67ef909f2bc232d4ea207c47fd46d",
+    "0044-cream/generation.json": "f44e79160979891703450911ea3fea623d2220a6744c16a2854326e2a212c5de",
+    "0044-cream/godot-uv2.json": "85b7cd2c2bcba38d230e626e90b375ee3c09daa5aa749da96a3820ce979ff479",
+    "0044-cream/previews/character.png": "360b65520a85a0b687344a0e186f2d8ffa88b92359767b25c0082ffa7e2e1c77",
+    "0044-cream/previews/front.png": "f63dec8c629e9ef28ceaf8c21526b5fee72c2cddb6bdeddc7fde7837bfd889d1",
+    "0044-cream/previews/torso-close.png": "bbb452bf1c4d79199ad3dbe4b3927b41f01af579a1941724592d0bc4ef9470a8",
+    "0044-cream/serial-badge.png": "64b9a3b4285b0d01aa58ea41308a6abb4012adf895345fe61f05f1c033284fcb",
+    "index.html": "5c72b47682199f38976bffc9de62c023f03c23fb4928ccc61e0340e7b51e3f49",
+    "README.md": "a8426efda1d09ba8d2f4fc53362a01dca919b4419e0e86f4c3bbe4f3c1005b8b",
+    "wear-comparison.json": "04a9bc418f30a0820b854bcf930ffd24f5ec954c64fe23419ca243eec9f53295"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "trail-boot-l-imagegen-v1",
+      "triangles": 18472,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 9.107401410801685e-07,
+      "reimport_error_m": 9.236616733687697e-07
+    },
+    {
+      "id": "anchor-sabot-r-imagegen-v1",
+      "triangles": 19596,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.3748542332668876e-07,
+      "reimport_error_m": 2.6873780711866857e-07
+    }
+  ],
+  "total_triangles": 38068,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "064191452c5e8c260613934489abe393f04feba1f584221f9ffec95ae7fff9fe"
+}

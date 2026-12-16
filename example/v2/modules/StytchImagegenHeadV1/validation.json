@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "source_preserved": true,
+  "editable_source_sha256": "862a8e0f194c216454f596909828b2a5aca4e5f1ff3c74f6295c6698d3ae98db",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "modules": [
+    {
+      "id": "artisan-head-imagegen-v1",
+      "triangles": 18680,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.93518837679585e-07,
+      "reimport_error_m": 1.4901233669206704e-07,
+      "closed_shell": true
+    }
+  ],
+  "total_triangles": 18680,
+  "collar_seam_fit": {
+    "uniform_scale": 0.700012440444826,
+    "source_z_interval": [
+      0.18686079376657697,
+      0.9154192743500338
+    ],
+    "target_blender_z_interval_m": [
+      1.43,
+      1.94
+    ],
+    "transverse_scale_factor": 1.0,
+    "collar_seam_points": 27,
+    "collar_seam_min_inside_margin_m": 0.013020199723541737,
+    "collar_seam_signed_margins_m": [
+      0.026704447343945503,
+      0.03276389092206955,
+      0.03799193352460861,
+      0.031410954892635345,
+      0.028581038117408752,
+      0.025415746495127678,
+      0.02868429757654667,
+      0.033696070313453674,
+      0.025632519274950027,
+      0.020127255469560623,
+      0.014309357851743698,
+      0.013597133569419384,
+      0.019310705363750458,
+      0.03911599889397621,
+      0.026197902858257294,
+      0.02496594376862049,
+      0.031369648873806,
+      0.032274503260850906,
+      0.035582855343818665,
+      0.05120385065674782,
+      0.03531684726476669,
+      0.02831883169710636,
+      0.024145618081092834,
+      0.02549704909324646,
+      0.022169632837176323,
+      0.020171107724308968,
+      0.013020199723541737
+    ],
+    "bone": "head",
+    "normalization": "inherit-once",
+    "neck_connector": "Generated connector excluded in source-image masks; exact native collar integration separate"
+  },
+  "scope": "Producer source/raw/reimport fidelity and rigid head poses only; neck collar, consumer and physics qualification separate"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d18be1d1817f820339dca53490d290aadcae82bb13e3e077f7d51523f24f2fb5",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "amethyst-leg-r-v1",
+      "sha256": "8e826f1832bfd2dbab5def3fbf85063915c810f5da3b6981b94f786e8bd1b19c",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

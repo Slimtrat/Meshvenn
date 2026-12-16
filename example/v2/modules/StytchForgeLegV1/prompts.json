@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "tool": "image_gen.imagegen",
+  "mode": "built-in reference generation and background extraction",
+  "transparent_background": true,
+  "style_set_id": "forge-v1",
+  "prompts": [
+    {
+      "output": "inputs/concept-sheet-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic module design sheet for actual 3D reconstruction.\nReference image 1 is the matching FORGE ARM. Retain its exact design language and palette: curved blackened gunmetal steel, bright warm copper-orange rims, broad flowing armor plates, exactly three broad orange ember ventilation slits. Build a matching complete LEFT LEG as the second module of this two-piece Forge set. It must feel authored as a premium stylized industrial game prop, not a generic cylinder robot. NO cloth, stitching, wood, teal, plants, leather, spikes, fine wires or floating pieces.\nThe full leg has a generous rounded armored thigh shell, a clearly visible compact copper knee bearing, a tapered curved steel shin housing with three bold diagonal ember-orange ventilation slits matching the arm, an articulate copper ankle and a compact heavy rounded steel work boot with a solid copper sole and broad toe cap. Strong useful silhouette, chunky but not huge, all three major regions visibly connected. Make this an actual whole replacement limb from hip connector to sole, not a shoe accessory. The leg is fully straight vertically in its neutral standing rest pose; hip, knee and ankle pivots aligned. Boot sole level and flat. Keep joint housings thick and overlapping.\nDeliver THREE tall vertical columns side by side on one transparent landscape canvas. LEFT column = perfectly orthographic FRONT view. MIDDLE column = perfectly orthographic LEFT SIDE view with the boot toe pointing LEFT. RIGHT column = perfectly orthographic BACK view. Show the SAME single leg with identical lengths, proportions, plates, vents, colors and joint heights in all three views. Hip pivot near 9% image height, knee near 46%, ankle near 78%, sole near 94%. Shared identical top and bottom extents, same scale, no perspective or foreshortening. Clear transparent gaps between columns and transparent margins, with the whole hip connector and sole visible. Neutral studio fill keeps all dark metal details readable. No mannequin, floor, cast shadows, smoke, background, labels, measurements, text, frame or watermark.",
+      "reference": "StytchForgeArmV1/inputs/concept-sheet-v1.png",
+      "original": "C:/Users/loicm/.codex/generated_images/01a2802e-e7cd-7770-9bb7-f9b3925b2aec/exec-0b3f80f7-641d-440d-81e7-c08fe8de76c5.png",
+      "reconstruction_input": false,
+      "reason": "Initial alpha was translucent across the white backdrop, retained unchanged as generation provenance."
+    },
+    {
+      "output": "inputs/concept-sheet-alpha-v1.png",
+      "prompt": "Use case: background-extraction. Edit ONLY the background transparency of the provided three-view Forge leg sheet. Preserve exactly the same three complete metal legs, every plate shape, color, copper edge, orange vent, joint, boot, position, size, spacing and column order. Do not redesign, rotate, crop, bend or add anything. Remove the entire white studio background, soft shadows and white gaps between the three columns. All pixels outside the three metal leg silhouettes must have genuinely transparent alpha, including all margins and the gap under and between legs. Keep the leg metal fully opaque and keep clean antialiased silhouette edges. No white rectangle or translucent haze left behind. Output the same full three-view arrangement on a real transparent background.",
+      "reference": "inputs/concept-sheet-v1.png",
+      "original": "C:/Users/loicm/.codex/generated_images/01a2802e-e7cd-7770-9bb7-f9b3925b2aec/exec-cc11415e-6864-4a27-9bd2-e780f9c6da15.png",
+      "reconstruction_input": true,
+      "alpha_edit": "Background extraction performed by the built-in ImageGen tool, not a local RGB key or hand-painted mask."
+    },
+    {
+      "output": "inputs/oblique-v1.png",
+      "prompt": "Use case: stylized-concept. The reference shows three views of ONE specific complete Forge leg. Generate ONE additional view of EXACTLY THIS SAME left leg: curved dark gunmetal steel thigh and shin shells, broad copper edging and circular knee/ankle pivots, exactly three orange ember ventilation slits on the shin, compact rounded steel work boot with copper toe rim and solid copper sole. Preserve every major proportion, joint height, material and shell shape. This is the matching leg of the Forge arm set, not a redesign.\nONE orthographic FRONT-SIDE 45-degree view: rotate the camera 45 degrees around the leg's vertical long axis, while keeping that axis fully vertical with no shortening or perspective. Toe points diagonally to the LEFT. Hip near top, straight thigh and shin, knee extended, ankle neutral, flat level sole near bottom. Whole single complete leg including hip connector and sole, centered with generous TRANSPARENT margins. Genuine transparent alpha background with zero alpha outside the metal; NO studio backdrop, floor, cast shadow, haze, smoke, extra legs, labels, frame or text. Keep the dark metal fully opaque and well lit by neutral fill.",
+      "reference": "inputs/concept-sheet-alpha-v1.png",
+      "original": "C:/Users/loicm/.codex/generated_images/01a2802e-e7cd-7770-9bb7-f9b3925b2aec/exec-a4794664-20f5-475c-8274-10883c80d645.png",
+      "reconstruction_input": true
+    }
+  ]
+}

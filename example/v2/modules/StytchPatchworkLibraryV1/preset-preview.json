@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "presets": [
+    {
+      "preset_id": "artisan-baseline",
+      "module_ids": [
+        "artisan-head-imagegen-v1",
+        "harvest-arm-imagegen-v1",
+        "trail-boot-l-imagegen-v1",
+        "anchor-sabot-r-imagegen-v1"
+      ],
+      "hidden_native_regions": [
+        "head",
+        "left-arm",
+        "left-leg",
+        "right-leg"
+      ],
+      "module_count": 4,
+      "one_replacement_per_region": true,
+      "actual_exported_glbs": true,
+      "native_skeletons": 1
+    },
+    {
+      "preset_id": "celestial-duo",
+      "module_ids": [
+        "celestial-head-imagegen-v1",
+        "celestial-leg-l-v1"
+      ],
+      "hidden_native_regions": [
+        "head",
+        "left-leg"
+      ],
+      "module_count": 2,
+      "one_replacement_per_region": true,
+      "actual_exported_glbs": true,
+      "native_skeletons": 1
+    },
+    {
+      "preset_id": "forge-duo",
+      "module_ids": [
+        "forge-arm-r-imagegen-v1",
+        "forge-boot-l-imagegen-v1"
+      ],
+      "hidden_native_regions": [
+        "left-leg",
+        "right-arm"
+      ],
+      "module_count": 2,
+      "one_replacement_per_region": true,
+      "actual_exported_glbs": true,
+      "native_skeletons": 1
+    },
+    {
+      "preset_id": "amethyst-duo",
+      "module_ids": [
+        "amethyst-arm-l-v1",
+        "amethyst-leg-r-v1"
+      ],
+      "hidden_native_regions": [
+        "left-arm",
+        "right-leg"
+      ],
+      "module_count": 2,
+      "one_replacement_per_region": true,
+      "actual_exported_glbs": true,
+      "native_skeletons": 1
+    },
+    {
+      "preset_id": "patchwork-five-regions",
+      "module_ids": [
+        "celestial-head-imagegen-v1",
+        "amethyst-arm-l-v1",
+        "forge-arm-r-imagegen-v1",
+        "forge-boot-l-imagegen-v1",
+        "amethyst-leg-r-v1"
+      ],
+      "hidden_native_regions": [
+        "head",
+        "left-arm",
+        "left-leg",
+        "right-arm",
+        "right-leg"
+      ],
+      "module_count": 5,
+      "one_replacement_per_region": true,
+      "actual_exported_glbs": true,
+      "native_skeletons": 1
+    }
+  ],
+  "scope": "Actual exported module GLBs; mutually exclusive region selections; render review only, no artistic/physics/consumer admission"
+}
