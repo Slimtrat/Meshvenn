@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "triangles": 25140,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 4.806057631867588e-07,
+      "reimport_error_m": 3.437778843817796e-07
+    }
+  ],
+  "total_triangles": 25140,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "3f4fab04925065e01199cb6c91f12371cc7bb747b397abc4eef403a8cdd20da1"
+}

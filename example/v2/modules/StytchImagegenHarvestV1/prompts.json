@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "tool": "image_gen.imagegen",
+  "mode": "built-in, reference generation",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "output": "inputs/concept-sheet-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic module design sheet for actual 3D reconstruction in MeshVenn, not a promotional illustration. The attached image is a STYLE AND PROPORTION REFERENCE ONLY: retain its handmade stitched rag-doll character, warm cream canvas and toy-like charm; do not depict the full character.\nDesign ONE expressive, beautifully crafted complete LEFT ARM replacement, from its shoulder connector through upper arm, elbow, forearm, palm and an open two-pronged harvesting claw. Give it a strong authored silhouette: a softly padded stitched canvas upper arm, a short visible leather elbow joint, a swollen asymmetrical carved teal-wood forearm with a few broad flowing ridges, and two chunky curved honey-colored wooden claw fingers emerging solidly from a generous palm. Brass is restrained to a few sturdy joint fittings. Every part is visibly connected. Make the cloth/wood/brass surfaces rich and appealing, without tiny wires or delicate spikes. Avoid generic robot cylinders, voxel blocks, strings of beads and skinny detached parts. The module should look like a high-quality whimsical game prop designed for this new dummy.\nDeliver THREE large horizontal strips stacked vertically on a transparent landscape canvas, no text or labels: top strip = perfectly orthographic FRONT view; middle strip = perfectly orthographic TOP view; bottom strip = perfectly orthographic BACK view. Show the SAME single arm with identical shapes, colors, joint locations and scale in all three views. In each strip the shoulder connector is on the LEFT and claw tips on the RIGHT. The arm is fully extended horizontally in its rest T-pose, never bent. Same left/right extents in every strip, with ample clear transparent spacing between strips. Shoulder around 10% canvas width, elbow around 38%, wrist around 65%, claw tips around 90%. Keep the full silhouette and both claw fingers readable. No perspective, isometric camera, ground, cast shadow, background, character, extra objects, lettering, panel borders, watermark or reference mannequin. Soft uniform neutral illumination suitable for extracting silhouettes and surface colors.",
+      "reference": "native dummy 47BC visual; style/proportion only",
+      "generation_file": "exec-01375dbd-b502-4f15-b23a-efbb8e72ca7c.png"
+    },
+    {
+      "output": "inputs/oblique-v1.png",
+      "prompt": "Use case: stylized-concept. The reference shows three views of ONE specific handmade toy arm. Generate ONE additional view of EXACTLY THIS SAME arm, retaining its exact cream stitched upper-arm pad, brown leather elbow, teal carved wooden wavy forearm, cream cloth palm, brass joints and exactly two honey-wood claw fingers. No redesign, no added or removed parts, same proportions, same joint positions and open claw. This is a technical source image for 3D reconstruction.\nSingle orthographic FRONT-TOP 45-degree view: rotate the camera 45 degrees upward around the arm's long horizontal axis, without yawing or foreshortening that axis. Shoulder connector remains LEFT, claw tips RIGHT, fully extended horizontal rest pose. The two claw fingers are separated diagonally in depth/height as implied by the reference front and top views; show exactly two fingers with readable negative space, never four. Frame the whole arm large, centered, with transparent margin. The shoulder, elbow, wrist, palm and claw must all be present. Neutral even illumination. Genuine transparent alpha background, no cast shadows, floor, mannequin, text, dimensions, labels, frame, extra views or extra objects.",
+      "reference": "inputs/concept-sheet-v1.png",
+      "generation_file": "exec-bc7b54f2-48e2-4cde-acfe-5d333cd34341.png"
+    }
+  ]
+}

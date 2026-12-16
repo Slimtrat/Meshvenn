@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "3f4fab04925065e01199cb6c91f12371cc7bb747b397abc4eef403a8cdd20da1",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "sha256": "f2c1d7d12ffccd3b24c0b8e0582fe27fb0bcc80df86f1dba71174aa59ff9de5c",
+      "components": 5,
+      "attached_components": 5,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

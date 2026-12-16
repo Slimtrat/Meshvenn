@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "min_best_visible_fraction": 0.6,
+  "source_sha256": "3f4fab04925065e01199cb6c91f12371cc7bb747b397abc4eef403a8cdd20da1",
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "sha256": "f2c1d7d12ffccd3b24c0b8e0582fe27fb0bcc80df86f1dba71174aa59ff9de5c",
+      "best_visible_fraction": 1.0,
+      "views": [
+        {
+          "view": 0,
+          "alone_pixels": 857,
+          "visible_pixels": 795,
+          "fraction": 0.9276546091015169
+        },
+        {
+          "view": 1,
+          "alone_pixels": 883,
+          "visible_pixels": 818,
+          "fraction": 0.9263873159682899
+        },
+        {
+          "view": 2,
+          "alone_pixels": 773,
+          "visible_pixels": 767,
+          "fraction": 0.9922380336351876
+        },
+        {
+          "view": 3,
+          "alone_pixels": 773,
+          "visible_pixels": 521,
+          "fraction": 0.6739974126778784
+        },
+        {
+          "view": 4,
+          "alone_pixels": 810,
+          "visible_pixels": 810,
+          "fraction": 1.0
+        },
+        {
+          "view": 5,
+          "alone_pixels": 813,
+          "visible_pixels": 540,
+          "fraction": 0.6642066420664207
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "synthetic_hidden_control": false,
+  "replaced_regions_hidden": true,
+  "scope": "Six matched source/occluder masks; a visibility guard, not a beauty, clearance or all-pose penetration certificate"
+}
