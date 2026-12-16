@@ -16,11 +16,14 @@ def build(destination=None,pack=PACK):
     destination=Path(destination or ROOT/'dist/stytch-workshop-modules-v1.zip')
     if destination.exists():raise FileExistsError('Choose a new ZIP output')
     doc=json.loads((pack/'pack.json').read_text())
+    gameplay=doc['pack_id']=='stytch-gameplay-v1'
+    if doc['pack_id'] not in ('stytch-workshop-v1','stytch-gameplay-v1'):raise ValueError('Unknown module catalog')
     files={}
     for module in doc['modules']:
         if 'runtime_scene' not in module:raise ValueError('Compile verified Godot runtime scenes before packaging')
         if module['runtime_scene']['source_sha256']!=module['skinned']['sha256']:raise ValueError('Runtime scene is stale')
-        for kind in ('skinned','attachment','runtime_scene'):
+        if gameplay and ('runtime_attachment_scene' not in module or module['runtime_attachment_scene']['source_sha256']!=module['attachment']['sha256']):raise ValueError('Rigid runtime attachment is missing or stale')
+        for kind in ('skinned','attachment','runtime_scene','runtime_attachment_scene'):
             if kind not in module:continue
             record=module[kind];name=record['file'];path=(pack/name).resolve()
             if not path.is_relative_to(pack.resolve()):raise ValueError('Asset path escapes the pack')
@@ -30,15 +33,25 @@ def build(destination=None,pack=PACK):
     for name in ('source.blend','pack.json','validation.json','godot-validation.json'):
         files[name]=(pack/name).read_bytes()
     previews=list((pack/'previews').glob('*.png'))
-    if {p.stem for p in previews}!={'equipment','replacements','accessories','accessories-back','complete','articulated'}:
+    expected={'equipment','replacements','accessories','accessories-back','complete','articulated'}
+    if gameplay:
+        expected.update(m['id'] for m in doc['modules'])
+        expected.update(m['id']+'-detail' for m in doc['modules'])
+    if {p.stem for p in previews}!=expected:
         raise ValueError('All six module previews are required')
     for path in previews:files['previews/'+path.name]=path.read_bytes()
-    files['README.md']=(PACK/'README.md').read_text(encoding='utf-8').encode()
+    if gameplay:
+        files['previews/index.html']=(pack/'previews/index.html').read_bytes()
+    readme=ROOT/'example/v2/modules/StytchGameplayV1/README.md' if gameplay else PACK/'README.md'
+    files['README.md']=readme.read_text(encoding='utf-8').encode()
+    if gameplay:
+        for name in ('provenance.json','consumer-intake.json','visibility.json'):
+            files[name]=(pack/name).read_bytes()
     files['LICENSE']=(ROOT/'LICENSE').read_text(encoding='utf-8').encode()
     files['godot_module_adapter.gd']=(TOOLS/'godot_module_adapter.gd').read_text(encoding='utf-8').encode()
     files['compile_runtime.gd']=(TOOLS/'compile_runtime.gd').read_text(encoding='utf-8').encode()
     for path in TOOLS.glob('*.py'):files['Source/'+path.name]=path.read_text(encoding='utf-8').encode()
-    if len(files)<29 or len(doc['modules'])!=10:raise ValueError('Module delivery is incomplete')
+    if len(files)<29 or len(doc['modules'])!=(8 if gameplay else 10):raise ValueError('Module delivery is incomplete')
     destination.parent.mkdir(parents=True,exist_ok=True)
     staged=None
     try:

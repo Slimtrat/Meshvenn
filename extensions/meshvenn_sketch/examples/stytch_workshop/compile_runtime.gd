@@ -61,7 +61,17 @@ func build():
             "meshvenn_module_id":definition["id"],"meshvenn_target_character_sha256":pack["target"]["character_sha256"]}):return
         definition["runtime_scene"]={"file":output,"sha256":FileAccess.get_sha256(base.path_join(output)),
             "source_sha256":definition["skinned"]["sha256"],"godot_version":Engine.get_version_info()["string"]}
+        if pack["pack_id"]=="stytch-gameplay-v1":
+            var rigid_source: String = base.path_join(definition["attachment"]["file"])
+            if not require(FileAccess.get_sha256(rigid_source)==definition["attachment"]["sha256"] and import_is_current(rigid_source),"Rigid attachment source/import is stale"):return
+            var rigid_output: String = "runtime-rigid/"+definition["id"]+".scn"
+            DirAccess.make_dir_recursive_absolute(base.path_join("runtime-rigid"))
+            if not save_scene(ResourceLoader.load(rigid_source,"PackedScene",ResourceLoader.CACHE_MODE_IGNORE_DEEP),base.path_join(rigid_output),{
+                "meshvenn_module_source_sha256":definition["attachment"]["sha256"],"meshvenn_module_id":definition["id"],
+                "meshvenn_target_character_sha256":pack["target"]["character_sha256"]}):return
+            definition["runtime_attachment_scene"]={"file":rigid_output,"sha256":FileAccess.get_sha256(base.path_join(rigid_output)),
+                "source_sha256":definition["attachment"]["sha256"],"godot_version":Engine.get_version_info()["string"]}
     var file := FileAccess.open(path,FileAccess.WRITE)
     file.store_string(JSON.stringify(pack,"  ",false,true)+"\n");file.close()
-    print("WORKSHOP COMPILE PASS: ten verified native module scenes bundled for source-free runtime.")
+    print("WORKSHOP COMPILE PASS: ",pack["modules"].size()," verified module scenes bundled for source-free runtime.")
     quit(0)

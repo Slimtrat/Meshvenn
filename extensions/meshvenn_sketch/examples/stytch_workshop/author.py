@@ -72,9 +72,12 @@ def export_module(obj,rig,destination):
     if result!={'FINISHED'}:raise RuntimeError('Module export cancelled')
 
 
-def run(output,from_blend=None):
+def run(output,from_blend=None,catalog='workshop'):
     if output.exists():raise FileExistsError('Choose a fresh pack output directory')
     previous=json.loads((from_blend.parent/'pack.json').read_text()) if from_blend else None
+    pack_id=previous['pack_id'] if previous else ('stytch-gameplay-v1' if catalog=='gameplay' else 'stytch-workshop-v1')
+    if pack_id not in ('stytch-workshop-v1','stytch-gameplay-v1'):raise ValueError('Unsupported authored module catalog')
+    gameplay=pack_id=='stytch-gameplay-v1'
     if previous:
         target=previous['target'];profile=target['joint_profile'];spec=target
     else:
@@ -96,13 +99,23 @@ def run(output,from_blend=None):
         from meshvenn_sketch.geometry import ViewFrame
         frame=ViewFrame(*native_frame(source))
         joints={b.name:tuple(source.matrix_world.inverted() @ rig.matrix_world @ b.head_local) for b in rig.data.bones}
-        modules=designs(joints,frame);palette=materials()
+        if gameplay:
+            from gameplay_designs import designs as selected_designs
+        else:selected_designs=designs
+        modules=selected_designs(joints,frame);palette=materials()
         collection=bpy.data.collections.new('Stytch Workshop Modules');bpy.context.scene.collection.children.link(collection)
         objects=[create(module,source,rig,palette,collection) for module in modules]
-    if len(objects)!=10 or len({m['id'] for m in modules})!=10:raise ValueError('Workshop pack requires ten unique modules')
+    count=8 if gameplay else 10
+    if len(objects)!=count or len({m['id'] for m in modules})!=count:raise ValueError('Module catalog is incomplete or ambiguous')
+    if gameplay:
+        from gameplay_catalog import definitions
+        expected={d['id']:d for d in definitions()}
+        if {m['id'] for m in modules}!=set(expected):raise ValueError('Gameplay catalog IDs changed')
+        for module in modules:
+            if any(module[k]!=v for k,v in expected[module['id']].items()):raise ValueError('Gameplay socket/owner/intent declaration changed')
     sockets={s['id']:s for s in spec['sockets']}
     output.mkdir(parents=True);(output/'skinned').mkdir();(output/'attachments').mkdir()
-    manifest={'contract':'meshvenn.sketch.module-pack','version':1,'pack_id':'stytch-workshop-v1',
+    manifest={'contract':'meshvenn.sketch.module-pack','version':1,'pack_id':pack_id,
               'target':target,'modules':[]}
     for obj,module in zip(objects,modules):
         path=output/'skinned'/f"{module['id']}.glb";export_module(obj,rig,path)
@@ -117,6 +130,24 @@ def run(output,from_blend=None):
             mount=glb.attachment(path,static,module,sockets.get(module['socket_id']))
             glb.module_metadata(static,{**metadata,'binding':mount})
             record['attachment']={'file':static.relative_to(output).as_posix(),'sha256':glb.digest(static),'binding':mount}
+        if gameplay:
+            from mathutils import Matrix
+            worlds=glb.worlds(doc);skin=doc['skins'][0]
+            inverse=[Matrix([v[i:i+4] for i in range(0,16,4)]).transposed() for v in glb.values(doc,data,skin['inverseBindMatrices'])]
+            points=[];triangles=0
+            for primitive in doc['meshes'][0]['primitives']:
+                attr=primitive['attributes'];positions=glb.values(doc,data,attr['POSITION'])
+                joints=glb.values(doc,data,attr['JOINTS_0']);weights=glb.values(doc,data,attr['WEIGHTS_0'])
+                for position,js,ws in zip(positions,joints,weights):
+                    point=Vector((0,0,0))
+                    for j,w in zip(js,ws):
+                        if w:point+=((worlds[skin['joints'][j]]@inverse[j])@Vector(position))*w
+                    points.append(point)
+                triangles+=len(glb.values(doc,data,primitive['indices']))//3
+            minimum=[min(p[i] for p in points) for i in range(3)];maximum=[max(p[i] for p in points) for i in range(3)]
+            record['geometry']={'frame':'normalized-gltf-world-rest','bounds_min_m':minimum,'bounds_max_m':maximum,
+                'dimensions_m':[b-a for a,b in zip(minimum,maximum)],'triangles':triangles,
+                'primitives':len(doc['meshes'][0]['primitives']),'mass_kg':None,'collision_shape':None}
         manifest['modules'].append(record)
         obj.hide_set(True);obj.hide_render=True
     after=source_snapshot(source,rig)
@@ -131,10 +162,14 @@ def run(output,from_blend=None):
     for item in bpy.context.selected_objects:item.select_set(False)
     bpy.context.view_layer.objects.active=None
     bpy.ops.wm.save_as_mainfile(filepath=str(output/'source.blend'))
+    if gameplay:
+        manifest['editable_source']={'file':'source.blend','sha256':glb.digest(output/'source.blend')}
+        (output/'pack.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print('WORKSHOP AUTHOR PASS:',len(modules),'modules; original 18-joint rest/bind profile retained.')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--from-blend',type=Path)
-    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);run(args.output.resolve(),args.from_blend)
+    parser.add_argument('--catalog',choices=('workshop','gameplay'),default='workshop')
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);run(args.output.resolve(),args.from_blend,args.catalog)

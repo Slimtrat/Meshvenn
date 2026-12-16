@@ -38,6 +38,9 @@ def run(godot,pack,output):
     compiled=json.loads((project/'pack.json').read_text(encoding='utf-8'))
     records={m['id']:m['runtime_scene'] for m in compiled['modules']}
     for module in original['modules']:module['runtime_scene']=records[module['id']]
+    if original['pack_id']=='stytch-gameplay-v1':
+        rigid_records={m['id']:m['runtime_attachment_scene'] for m in compiled['modules']}
+        for module in original['modules']:module['runtime_attachment_scene']=rigid_records[module['id']]
     (project/'pack.json').write_text(json.dumps(original,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     stage('native',['--path',project,'--script','check.gd'],'WORKSHOP GODOT PASS')
     stage('cache',['--path',project,'--script','cache_check.gd'],'WORKSHOP CACHE PASS: 9 ')
@@ -78,11 +81,18 @@ def run(godot,pack,output):
     if 'WORKSHOP SOURCE-FREE PCK PASS' in failed or report_path.read_bytes()!=previous_report:
         raise RuntimeError('Failed runtime emitted success or replaced its proof report')
     report=json.loads(report_path.read_text(encoding='utf-8'))
+    if original['pack_id']=='stytch-gameplay-v1':
+        rigid_failed=stage('runtime_negative_rigid',['--main-pack',pck,'--script','res://runtime_check.gd','--',report_path,'--negative-rigid-cache'],
+            'WORKSHOP RUNTIME FAIL: Rigid runtime scene is stale',cwd=isolated,expected_exit=1)
+        if 'WORKSHOP SOURCE-FREE PCK PASS' in rigid_failed or report_path.read_bytes()!=previous_report:
+            raise RuntimeError('Failed rigid runtime replaced its proof report')
+        report['runtime_rigid_failure_exit_verified']=True
     report.update(runtime_cache_rejections=9,stale_import_rejected=True,tampered_import_rejected=True,runtime_failure_exit_verified=True)
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     shutil.copy2(project/'pack.json',pack/'pack.json')
     shutil.copy2(project/'godot-validation.json',pack/'godot-validation.json')
     shutil.copytree(project/'runtime',pack/'runtime',dirs_exist_ok=True)
+    if (project/'runtime-rigid').is_dir():shutil.copytree(project/'runtime-rigid',pack/'runtime-rigid',dirs_exist_ok=True)
     return output
 
 

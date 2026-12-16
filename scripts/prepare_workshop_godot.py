@@ -15,6 +15,7 @@ def prepare(pack,output):
     shutil.copy2(pack/'pack.json',output/'pack.json')
     shutil.copytree(pack/'skinned',output/'skinned');shutil.copytree(pack/'attachments',output/'attachments')
     if (pack/'runtime').is_dir():shutil.copytree(pack/'runtime',output/'runtime')
+    if (pack/'runtime-rigid').is_dir():shutil.copytree(pack/'runtime-rigid',output/'runtime-rigid')
     shutil.copy2(ROOT/'example/v2/modular/StytchDollDistalChains/character.glb',output/'reference.glb')
     shutil.copy2(EXAMPLES/'godot_module_adapter.gd',output/'godot_module_adapter.gd')
     shutil.copy2(EXAMPLES/'compile_runtime.gd',output/'compile_runtime.gd')
