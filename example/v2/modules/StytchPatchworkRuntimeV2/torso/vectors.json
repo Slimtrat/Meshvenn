@@ -1,0 +1,147 @@
+{
+  "contract": "meshvenn.patchwork.torso-vectors",
+  "version": 1,
+  "selection_vectors": [
+    {
+      "body_seed_type": "int",
+      "body_seed_value": "42",
+      "generation_number": 42,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"int\",\"value\":\"42\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "ca2ef285011aef5d4e9d4f490100129c4ab50ad834a0911c66d3719116404e34",
+      "record_id": "canvas-night",
+      "uv_tiling": [
+        3.5,
+        3.5
+      ],
+      "serial_text": "#0042"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "42",
+      "generation_number": 42,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"42\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "5df7fb899ab570f2712254739c6a3b23411c4bd8f245b9f9b03daf34b26c1df8",
+      "record_id": "canvas-night",
+      "uv_tiling": [
+        3.25,
+        3.25
+      ],
+      "serial_text": "#0042"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "stytch",
+      "generation_number": 42,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"stytch\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "8862a4ad78d1cc678c46e4a85bba1462a941439052caafb8ac44497fc3ca703a",
+      "record_id": "canvas-night",
+      "uv_tiling": [
+        3.25,
+        3.25
+      ],
+      "serial_text": "#0042"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "stytch",
+      "generation_number": 43,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"stytch\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "8862a4ad78d1cc678c46e4a85bba1462a941439052caafb8ac44497fc3ca703a",
+      "record_id": "canvas-night",
+      "uv_tiling": [
+        3.25,
+        3.25
+      ],
+      "serial_text": "#0043"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "new-body",
+      "generation_number": 1,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"new-body\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "30d092c42a1163cac2a45f0d19d708d6c63db48d072d7539000178086a8cae00",
+      "record_id": "canvas-night",
+      "uv_tiling": [
+        3.25,
+        3.25
+      ],
+      "serial_text": "#0001"
+    },
+    {
+      "body_seed_type": "int",
+      "body_seed_value": "-7",
+      "generation_number": 10042,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"int\",\"value\":\"-7\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "a1d2772b1e691f17687fddc82bd7a5a456cd25983b8b36cff3fcfb304a32be69",
+      "record_id": "leather-wine",
+      "uv_tiling": [
+        3.25,
+        3.25
+      ],
+      "serial_text": "#10042"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "étoile",
+      "generation_number": 1,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"étoile\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "119f680cbcaaa23f4b23974a2bbca5129eab65e84e039e24eb8b7ad40d2ad053",
+      "record_id": "leather-wine",
+      "uv_tiling": [
+        2.75,
+        2.75
+      ],
+      "serial_text": "#0001"
+    },
+    {
+      "body_seed_type": "string",
+      "body_seed_value": "body-8",
+      "generation_number": 1,
+      "canonical_selection_json": "{\"body_seed\":{\"type\":\"string\",\"value\":\"body-8\"},\"catalog_id\":\"stytch-body-torso-runtime-v1\"}",
+      "selection_sha256": "a2b9895379a1c267d9232d662c08bac6d0054ea970ff6ca4a0ba36265e18baa4",
+      "record_id": "canvas-cream",
+      "uv_tiling": [
+        2.25,
+        2.25
+      ],
+      "serial_text": "#0001"
+    }
+  ],
+  "badge_vectors": [
+    {
+      "generation_number": 1,
+      "serial_text": "#0001",
+      "width": 320,
+      "height": 96,
+      "pixel_sha256_rgba8": "29cd43ec9ccca1a81afb593d564d3931ee7cd4f0ce96b1645b8ec4c70e0ca200"
+    },
+    {
+      "generation_number": 42,
+      "serial_text": "#0042",
+      "width": 320,
+      "height": 96,
+      "pixel_sha256_rgba8": "bee260eb17d97659927fd9752cef8fbc22c673d5188d7840ac7dfbbeb666e06d"
+    },
+    {
+      "generation_number": 43,
+      "serial_text": "#0043",
+      "width": 320,
+      "height": 96,
+      "pixel_sha256_rgba8": "e62213eecab1311c8fbeff256f0bde3ad85d98dd2f19a56d7c2aac014e2550f0"
+    },
+    {
+      "generation_number": 10042,
+      "serial_text": "#10042",
+      "width": 344,
+      "height": 96,
+      "pixel_sha256_rgba8": "343136df2f757be01bfb38e91444924f337c17aa3a54390014d7a602d62b1291"
+    },
+    {
+      "generation_number": 999999999,
+      "serial_text": "#999999999",
+      "width": 536,
+      "height": 96,
+      "pixel_sha256_rgba8": "8965050099694bf934777ad62eb077fd931779f04c78f0b2e8bdd42cf1d5f306"
+    }
+  ]
+}

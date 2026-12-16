@@ -1,0 +1,93 @@
+name: Patchwork native torso runtime
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/patchwork-runtime.yml'
+      - '.gitattributes'
+      - 'example/v2/modules/StytchPatchworkRuntimeV1/**'
+      - 'example/v2/modules/StytchPatchworkRuntimeV2/**'
+      - 'example/v2/modules/StytchPatchworkLibraryV1/reference-preview.glb'
+      - 'example/v2/modules/StytchPatchworkLibraryV1/reference-partition.json'
+      - 'example/v2/appearance/StytchTorsoV1/catalog.json'
+      - 'example/v2/appearance/StytchTorsoV1/inputs/**'
+      - 'extensions/meshvenn_sketch/examples/stytch_workshop/patchwork_*'
+      - 'extensions/meshvenn_sketch/tests/*patchwork*'
+      - 'scripts/*patchwork_runtime*'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/patchwork-runtime.yml'
+      - '.gitattributes'
+      - 'example/v2/modules/StytchPatchworkRuntimeV1/**'
+      - 'example/v2/modules/StytchPatchworkRuntimeV2/**'
+      - 'extensions/meshvenn_sketch/examples/stytch_workshop/patchwork_*'
+      - 'extensions/meshvenn_sketch/tests/*patchwork*'
+      - 'scripts/*patchwork_runtime*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patchwork-runtime-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runtime:
+    name: Native base and numbered torso (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+            archive: Godot_v4.7.1-stable_linux.x86_64.zip
+            executable: .godot-bin/Godot_v4.7.1-stable_linux.x86_64
+          - os: windows-latest
+            platform: windows
+            archive: Godot_v4.7.1-stable_win64.exe.zip
+            executable: .godot-bin/Godot_v4.7.1-stable_win64.exe
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image data verification dependency
+        run: python -m pip install 'Pillow>=11,<14'
+      - name: Check exact source, regions and negative receipts
+        run: python -m unittest discover -s extensions/meshvenn_sketch/tests -p 'test_patchwork*.py' -v
+      - uses: actions/cache@v4
+        id: godot
+        with:
+          path: .godot-bin
+          key: patchwork-runtime-godot-${{ matrix.platform }}-4.7.1
+      - name: Download standard Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 300 \
+            --output "${RUNNER_TEMP}/patchwork-godot.zip" \
+            'https://github.com/godotengine/godot/releases/download/4.7.1-stable/${{ matrix.archive }}'
+          python -m zipfile -e "${RUNNER_TEMP}/patchwork-godot.zip" .godot-bin
+          python -c "from pathlib import Path; p=Path('${{ matrix.executable }}'); p.chmod(p.stat().st_mode | 0o111)"
+      - name: Qualify native import and dynamic torso without Blender
+        run: |
+          python scripts/qualify_patchwork_runtime.py --godot '${{ matrix.executable }}' \
+            --output "${RUNNER_TEMP}/patchwork-runtime"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stytch-patchwork-runtime-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/patchwork-runtime/*.zip
+            ${{ runner.temp }}/patchwork-runtime/*.pck
+            ${{ runner.temp }}/patchwork-runtime/**/*.log
+            ${{ runner.temp }}/patchwork-runtime/**/*.json
+          if-no-files-found: warn

@@ -1,0 +1,57 @@
+{
+  "contract": "meshvenn.patchwork.torso-catalog",
+  "version": 1,
+  "catalog_id": "stytch-body-torso-runtime-v1",
+  "selection_policy": "typed-body-seed-only-sha256-v1",
+  "generation_semantic": "Caller-owned lineage serial only; same body_seed preserves material/tiling on 42->43; caller assigns new seed and #0001 for a new body",
+  "textures": [
+    {
+      "id": "canvas-cream",
+      "file": "inputs/canvas-cream.png",
+      "sha256": "e84d77985dca69a64583cc1072d39145e538fa6280a6137908e7ff19bb760706",
+      "roughness": 0.8,
+      "width": 1254,
+      "height": 1254,
+      "pixel_sha256_rgba8": "bc2cd555b1831ed5c5f232ac4fe9a8333cb8f6361eb3d702dc43d63b3fdf57ad"
+    },
+    {
+      "id": "canvas-night",
+      "file": "inputs/canvas-night.png",
+      "sha256": "d15a96143a75fa7740b4b3d91f2ce71eb734ae50b95dd96a86c0699f293624ac",
+      "roughness": 0.8,
+      "width": 1254,
+      "height": 1254,
+      "pixel_sha256_rgba8": "cd5840982248fe0157de13fb67b367015edb58462fa6ae7454fea03c9dca2c58"
+    },
+    {
+      "id": "leather-wine",
+      "file": "inputs/leather-wine.png",
+      "sha256": "a84d9f6bd7b87f2e57b233487e932a9a0cd92e266a73bd23c5244754061f6317",
+      "roughness": 0.6,
+      "width": 1254,
+      "height": 1254,
+      "pixel_sha256_rgba8": "94776b0f78cef656343dcfb3e04ebd7713828d7834585c338b5cfd2e0397300e"
+    }
+  ],
+  "wear_mask": {
+    "file": "inputs/wear-mask.png",
+    "sha256": "5534387d624cf4dddb74b3cc7cf29dc2d92028eee54deb168c92f61bfd640f1b",
+    "width": 1254,
+    "height": 1254,
+    "pixel_sha256_rgba8": "e8f5d94494fdfe1ad13ad3c4f159ddb7c9db2f86cb7ee58fd8c954bcbbd2d8ca"
+  },
+  "damage_transfer": "base-patina-plus-scaled-mask-v1",
+  "damage_transfer_coefficients": {
+    "base_patina": 0.25,
+    "mask_scale": 4.0,
+    "mask_weight": 0.75,
+    "color_scale": 0.45,
+    "tint_rgb": [
+      0.17,
+      0.14,
+      0.12
+    ]
+  },
+  "photometry": "generated RGB contains illumination; tileability and physical material appearance unqualified",
+  "consumer_admission": false
+}

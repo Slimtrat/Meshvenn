@@ -57,3 +57,12 @@ example/v2/modules/StytchCrystalArmV1/** -text
 example/v2/modules/StytchCrystalLegV1/** -text
 example/v2/modules/StytchPatchworkLibraryV1/** -text
 example/v2/appearance/StytchTorsoV1/** -text
+
+# Runtime base, catalogue and packaged helpers are byte-pinned across host OSes.
+example/v2/modules/StytchPatchworkRuntimeV1/** -text
+extensions/meshvenn_sketch/examples/stytch_workshop/patchwork_* -text
+scripts/*patchwork_runtime* -text
+extensions/meshvenn_sketch/tests/godot_patchwork*.gd -text
+
+# Preserve the complete V2 native-region identity delivery.
+example/v2/modules/StytchPatchworkRuntimeV2/** -text
