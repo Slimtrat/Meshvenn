@@ -36,7 +36,7 @@ func check():
             if not require(Adapter._skeletons(rigid).is_empty() and Adapter._meshes(rigid).size()==1,"Rigid runtime scene contains a body or skeleton"):return
             if not require(rigid.get_meta("meshvenn_module_source_sha256","")==record["source_sha256"] and rigid.get_meta("meshvenn_module_id","")==definition["id"] and rigid.get_meta("meshvenn_target_character_sha256","")==pack["target"]["character_sha256"],"Rigid runtime identity differs"):return
             rigid.free();rigid_count+=1
-    var expected: int = {"stytch-workshop-v1":10,"stytch-gameplay-v1":8,"stytch-body-v1":4}.get(pack.get("pack_id"),0)
+    var expected: int = {"stytch-workshop-v1":10,"stytch-gameplay-v1":8,"stytch-body-v1":4,"stytch-body-v3":4}.get(pack.get("pack_id"),0)
     if not require(expected>0 and count==expected and Adapter._skeletons(avatar).size()==1,"Runtime module/rig count changed"):return
     var presence_count: int = 32 if pack["pack_id"]=="stytch-gameplay-v1" else 16
     for mask in presence_count:
@@ -48,7 +48,7 @@ func check():
         if not require(skeleton.get_bone_rest(i)==rests[i],"Runtime native rest changed"):return
     for module in installed:module["node"].free()
     var assembly: Dictionary = {}
-    if pack["pack_id"]=="stytch-body-v1":
+    if pack["pack_id"] in ["stytch-body-v1","stytch-body-v3"]:
         assembly=load("res://body_assembly_check.gd").exercise(avatar,skeleton,pack)
         if not require(assembly.get("ok",false),str(assembly.get("error"))):return
     print("WORKSHOP SOURCE-FREE PCK PASS: ",count," modules on one existing skeleton, zero source GLBs available.")

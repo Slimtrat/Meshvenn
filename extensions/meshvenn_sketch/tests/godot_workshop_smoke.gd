@@ -42,7 +42,7 @@ func skinned_world_bounds(node: MeshInstance3D, skeleton: Skeleton3D) -> AABB:
 
 func check():
     var pack: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://pack.json"))
-    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0]}.get(pack.get("pack_id"),[])
+    var expected: Array = {"stytch-workshop-v1":[10,6],"stytch-gameplay-v1":[8,8],"stytch-body-v1":[4,0],"stytch-body-v3":[4,0]}.get(pack.get("pack_id"),[])
     require(expected.size()==2,"Unknown module catalog")
     require(pack["modules"].size()==expected[0],"Incomplete module catalog")
     var avatar: Node3D = load("res://reference.glb").instantiate()
@@ -108,7 +108,7 @@ func check():
     for module in installed:module["node"].free()
     require(Adapter._skeletons(avatar).size()==1 and skeleton.get_bone_count()==18,"Uninstall changed the native rig")
     var assembly: Dictionary = {}
-    if pack["pack_id"]=="stytch-body-v1":
+    if pack["pack_id"] in ["stytch-body-v1","stytch-body-v3"]:
         assembly=load("res://body_assembly_check.gd").exercise(avatar,skeleton,pack)
         require(assembly.get("ok",false),str(assembly.get("error")))
     print("WORKSHOP GODOT PASS: ",installed.size()," real GLBs on one native skeleton; ",installed.size()*presence_count," owner-presence checks.")

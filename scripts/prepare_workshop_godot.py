@@ -20,7 +20,9 @@ def prepare(pack,output):
     else:(output/'attachments').mkdir()
     if (pack/'runtime').is_dir():shutil.copytree(pack/'runtime',output/'runtime')
     if (pack/'runtime-rigid').is_dir():shutil.copytree(pack/'runtime-rigid',output/'runtime-rigid')
-    shutil.copy2(ROOT/'example/v2/modular/StytchDollDistalChains/character.glb',output/'reference.glb')
+    manifest=json.loads((pack/'pack.json').read_text(encoding='utf-8'))
+    reference='StytchDummyClothJoints' if manifest['pack_id']=='stytch-body-v3' else 'StytchDollDistalChains'
+    shutil.copy2(ROOT/'example/v2/modular'/reference/'character.glb',output/'reference.glb')
     shutil.copy2(EXAMPLES/'godot_module_adapter.gd',output/'godot_module_adapter.gd')
     shutil.copy2(EXAMPLES/'compile_runtime.gd',output/'compile_runtime.gd')
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_smoke.gd',output/'check.gd')

@@ -16,6 +16,7 @@ def finalize(folder, revision):
             newline="\n",
         )
 
+    body3 = pack["pack_id"] == "stytch-body-v3"
     procedural = pack.get("authoring_mode") == "procedural-generation"
     save(
         "provenance.json",
@@ -25,7 +26,11 @@ def finalize(folder, revision):
             authoring_revision=revision,
             module_geometry_and_materials=dict(
                 origin=(
-                    "Original deterministic MeshVenn whole-limb designs"
+                    (
+                        "Original MeshVenn native surface extraction from drawn V3 profiles"
+                        if body3
+                        else "Original deterministic MeshVenn whole-limb designs"
+                    )
                     if procedural
                     else "Saved edited meshes; input provenance requires review"
                 ),
@@ -42,6 +47,7 @@ def finalize(folder, revision):
             consumer_distribution_review="pending",
             visual_acceptance=False,
             physical_contact_qualified=False,
+            engine_generation=pack.get("engine_generation"),
             assets={
                 m["id"]: {k: m[k]["sha256"] for k in ("skinned", "runtime_scene")}
                 for m in pack["modules"]
@@ -73,6 +79,62 @@ def finalize(folder, revision):
         + cards
         + '</div><h2>Articulations</h2><img src="articulated.png" alt="Flexion native des quatre remplacements"><small>Reference 58BB inchangee. Montage/retrait, absence et conservation des materiaux verifies dans le harnais producteur, y compris sans GLB source. Integration, regles de jeu, blessures reelles, contacts/physique, droits consumer et acceptation artistique restent a qualifier dans Stytch.</small></html>'
     )
+    if body3:
+        generation = json.loads((folder / "engine-generation.json").read_bytes())
+        drawings = folder / "drawings"
+        drawings.mkdir(exist_ok=True)
+        for call in generation["calls"]:
+            # Illustrations of the exact profile samples supplied to the engine.
+            sections = call["sections"]
+            parts = []
+            for field, center, offset in ((1, 3, 100), (2, 4, 300)):
+                outline = [
+                    (offset + (s[center] + s[field]) * 150, 220 - s[0] * 190)
+                    for s in sections
+                ] + [
+                    (offset + (s[center] - s[field]) * 150, 220 - s[0] * 190)
+                    for s in reversed(sections)
+                ]
+                coords = " ".join(f"{x:.3f},{y:.3f}" for x, y in outline)
+                parts.append(
+                    f'<polygon points="{coords}" fill="#358d86" stroke="#d5b66c" stroke-width="2"/>'
+                )
+            name = call["label"].replace("/", "--") + ".svg"
+            (drawings / name).write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#172329"/>'
+                + "".join(parts)
+                + '<text x="45" y="245" fill="white">profil frontal</text><text x="250" y="245" fill="white">profondeur</text></svg>',
+                encoding="utf-8",
+                newline="\n",
+            )
+        page = page.replace(
+            "De vrais membres interchangeables",
+            "V3 — Atelier Bourgeon sur le nouveau dummy",
+        )
+        page = page.replace(
+            "Reference 58BB inchangee.",
+            "Nouveau dummy 47BC, source et rig inchanges. Volumes principaux produits par 17 appels natifs MeshVenn geometry.mesh / surface-nets. Les profils sont des choix de dessin, pas une reconstruction certifiee de parties cachees.",
+        )
+        page = page.replace(
+            "Avant : membres natifs", "Nouveau dummy 47BC : membres natifs"
+        ).replace(
+            "Apres : quatre remplacements, aucun ancien membre dessous",
+            "V3 : quatre membres dessines et remplaces",
+        )
+        page = page.replace("</body>", "</body>")
+        page = (
+            page.removesuffix("</html>")
+            + '<h2>Profils envoyes au moteur</h2><p>Illustrations des donnees exactes de engine-generation.json ; les recettes editables sont dans Source/body_v3_designs.py.</p><div class="cards">'
+            + "".join(
+                '<article><img src="../drawings/'
+                + p.name
+                + '" alt="Profil dessine"/><p>'
+                + p.stem
+                + "</p></article>"
+                for p in sorted(drawings.glob("*.svg"))[:6]
+            )
+            + "</div></html>"
+        )
     (folder / "previews/index.html").write_text(page, encoding="utf-8", newline="\n")
     save(
         "preview-files.json",
@@ -82,8 +144,13 @@ def finalize(folder, revision):
                 p.relative_to(folder)
                 .as_posix(): hashlib.sha256(p.read_bytes())
                 .hexdigest()
-                for p in sorted((folder / "previews").iterdir())
-                if p.suffix in (".png", ".html")
+                for p in sorted(
+                    [
+                        *(folder / "previews").iterdir(),
+                        *((folder / "drawings").glob("*.svg") if body3 else []),
+                    ]
+                )
+                if p.suffix in (".png", ".html", ".svg")
             },
         ),
     )

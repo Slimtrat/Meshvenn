@@ -59,6 +59,7 @@ def build(pack, output, *, with_starter=False, revision=None):
         current = finalize(pack, revision)
     else:
         current = verify(pack)
+    body3 = current["pack_id"] == "stytch-body-v3"
     provenance = json.loads((pack / "provenance.json").read_bytes())
     expected = {
         m["id"]: {k: m[k]["sha256"] for k in ("skinned", "runtime_scene")}
@@ -84,6 +85,9 @@ def build(pack, output, *, with_starter=False, revision=None):
         "preview-files.json",
     ):
         files[name] = (pack / name).read_bytes()
+    if body3:
+        for name in ("engine-generation.json", "style-validation.json"):
+            files[name] = (pack / name).read_bytes()
     media = json.loads(files["preview-files.json"])["files"]
     expected_media = {
         "previews/" + name + ".png"
@@ -103,12 +107,23 @@ def build(pack, output, *, with_starter=False, revision=None):
         for suffix in ("", "-detail")
     )
     expected_media.add("previews/index.html")
+    if body3:
+        generation = json.loads(files["engine-generation.json"])
+        expected_media.update(
+            "drawings/" + c["label"].replace("/", "--") + ".svg"
+            for c in generation["calls"]
+        )
     if set(media) != expected_media:
         raise ValueError("Incomplete whole-limb review")
     for name, sha in media.items():
         files[name] = checked_file(pack, dict(file=name, sha256=sha))
     files["README.md"] = (
-        ROOT / "example/v2/modules/StytchBodyV1/README.md"
+        ROOT
+        / (
+            "example/v2/modules/StytchBodyV3/README.md"
+            if body3
+            else "example/v2/modules/StytchBodyV1/README.md"
+        )
     ).read_bytes()
     files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
     for name in (
@@ -121,6 +136,29 @@ def build(pack, output, *, with_starter=False, revision=None):
         files["Source/" + p.name] = p.read_bytes()
     if not with_starter:
         return archive(output, files)
+    if body3:
+        combined = {
+            "README.md": b"Stytch modular starter V3\n\nDummy/: exact latest 47BC public character, original source and provenance unchanged.\nBodyModules/: four stylized whole-limb replacements generated through MeshVenn native geometry.mesh.\nChamber/: existing door and loot chest.\nThe old 58BB equipment pack is a separate legacy reference and is not included as compatible with this dummy. Consumer gameplay, physical contacts, artistic acceptance and rights admission remain separate.\n"
+        }
+        for name, data in files.items():
+            combined["BodyModules/" + name] = data
+        target = ROOT / "example/v2/modular/StytchDummyClothJoints"
+        for name in (
+            "character.glb",
+            "source.blend",
+            "authoring.json",
+            "manifest.json",
+            "provenance.json",
+        ):
+            combined["Dummy/" + name] = (target / name).read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            path = build_chamber(
+                ROOT / "example/v2/props/StytchChamberV1", Path(temp) / "chamber.zip"
+            )
+            with zipfile.ZipFile(path) as z:
+                for name in z.namelist():
+                    combined["Chamber/" + name] = z.read(name)
+        return archive(output, combined)
     combined = {
         "README.md": b"Stytch modular starter V2\n\nBodyModules/: four whole native-chain replacements, hide original region on install.\nEquipment/: eight separate utility accessories, never replacements.\nChamber/: existing door and loot chest.\nUse each independent manifest; do not activate conflicting geometry by inference. Consumer gameplay, physical contacts and rights admission remain separate.\n"
     }

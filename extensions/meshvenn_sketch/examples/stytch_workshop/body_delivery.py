@@ -9,18 +9,27 @@ from gameplay_delivery import checked_file, document, require, TARGET_SHA
 def verify(root):
     root = Path(root)
     pack = json.loads((root / "pack.json").read_bytes())
+    body3 = pack.get("pack_id") == "stytch-body-v3"
+    target_sha = TARGET_SHA
+    selected_definitions = definitions
+    if body3:
+        from body_v3_catalog import (
+            definitions as selected_definitions,
+            TARGET_SHA as target_sha,
+        )
+
     require(
         pack["contract"] == "meshvenn.sketch.module-pack"
         and pack["version"] == 1
-        and pack["pack_id"] == PACK_ID,
+        and pack["pack_id"] in (PACK_ID, "stytch-body-v3"),
         "Unsupported replacement pack",
     )
-    require(pack["target"]["character_sha256"] == TARGET_SHA, "Foreign body reference")
+    require(pack["target"]["character_sha256"] == target_sha, "Foreign body reference")
     require(
         pack["editable_source"]["file"] == "source.blend", "Invalid editable source"
     )
     checked_file(root, pack["editable_source"])
-    expected = {d["id"]: d for d in definitions()}
+    expected = {d["id"]: d for d in selected_definitions()}
     modules = {m["id"]: m for m in pack["modules"]}
     require(
         len(pack["modules"]) == 4 and set(modules) == set(expected),
@@ -44,7 +53,7 @@ def verify(root):
         and blender["editable_source_sha256"] == pack["editable_source"]["sha256"]
         and blender["target_character_sha256"]
         == native["target_character_sha256"]
-        == TARGET_SHA,
+        == target_sha,
         "Stale source/native proof",
     )
     require(
@@ -138,7 +147,9 @@ def verify(root):
         p = proofs[id]
         require(
             p["pose_probes"] == 12
-            and p["triangles"] == module["geometry"]["triangles"] <= 6000
+            and p["triangles"]
+            == module["geometry"]["triangles"]
+            <= (12000 if body3 else 6000)
             and max(p["max_source_raw_error_m"], p["reimport_error_m"]) < 1e-5,
             "Failed articulated source fidelity",
         )
@@ -156,7 +167,62 @@ def verify(root):
             "Unqualified physics claim",
         )
     require(
-        sum(m["geometry"]["triangles"] for m in modules.values()) < 25000,
+        sum(m["geometry"]["triangles"] for m in modules.values())
+        < (40000 if body3 else 25000),
         "Limb triangle budget exceeded",
     )
+    if body3:
+        generation = json.loads(checked_file(root, pack["engine_generation"]))
+        require(
+            generation["source_sha256"] == pack["editable_source"]["sha256"]
+            and generation["target_character_sha256"] == target_sha,
+            "Stale engine source binding",
+        )
+        calls = generation["calls"]
+        labels = set()
+        for id in expected:
+            parts = ["upper", "lower"]
+            parts += (
+                ["palm", "finger-1", "finger1"]
+                if "salvage-arm" in id
+                else ["palm", "drum"] if "impact-arm" in id else ["boot", "sole"]
+            )
+            labels.update(id + "/" + part for part in parts)
+        require(
+            {c["label"] for c in calls} == labels, "Foreign or missing drawn profile"
+        )
+        require(
+            len(calls) == 17 and len({c["label"] for c in calls}) == 17,
+            "Incomplete native engine extraction",
+        )
+        require(
+            all(
+                c["action"] == "geometry.mesh"
+                and c["provenance"]["native_abi"] == 1
+                and c["provenance"]["mesh_mode"] == "surface-nets"
+                and c["provenance"]["isolation"] == "subprocess"
+                and c["polish_max_movement_normalized"] <= 1.5 / c["resolution"]
+                for c in calls
+            ),
+            "Invalid native engine provenance or host polish",
+        )
+        style = json.loads((root / "style-validation.json").read_bytes())
+        require(
+            style["passed"]
+            and not style["synthetic_control"]
+            and style["source_sha256"] == pack["editable_source"]["sha256"]
+            and style["attachment_tolerance_m"] == 0.003,
+            "Failed or stale visible attachment proof",
+        )
+        styles = {m["id"]: m for m in style["modules"]}
+        require(
+            set(styles) == set(expected)
+            and all(
+                v["passed"]
+                and v["attached_components"] == v["components"]
+                and v["sha256"] == modules[id]["skinned"]["sha256"]
+                for id, v in styles.items()
+            ),
+            "Detached V3 part or stale component proof",
+        )
     return pack

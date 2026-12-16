@@ -261,3 +261,5 @@ uses only trusted main-branch code after integration; the initial PR exposes
 summary and attempt-suffixed benchmark/preview artifacts.
 
 - [Whole-limb Stytch replacements](modules/StytchBodyV1/README.md): four articulated arms/legs with actual install/remove visibility; distinct from utility accessories.
+
+- [Atelier Bourgeon V3](modules/StytchBodyV3/README.md): stylized whole limbs produced by the native MeshVenn surface API on the latest 47BC dummy; includes explicit input profiles and visible-attachment gates.

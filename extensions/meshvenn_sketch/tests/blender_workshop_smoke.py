@@ -22,8 +22,9 @@ args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=args.pack.resol
 pack=json.loads((folder/'pack.json').read_text())
 assert pack['contract']=='meshvenn.sketch.module-pack' and pack['version']==1
 gameplay=pack['pack_id']=='stytch-gameplay-v1'
-body=pack['pack_id']=='stytch-body-v1'
-assert pack['pack_id'] in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1')
+body3=pack['pack_id']=='stytch-body-v3'
+body=pack['pack_id'] in ('stytch-body-v1','stytch-body-v3')
+assert pack['pack_id'] in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1','stytch-body-v3')
 assert Counter(m['category'] for m in pack['modules'])==({'replacement':4} if body else {'equipment':6,'accessory':2} if gameplay else {'equipment':3,'replacement':4,'accessory':3})
 assert len({m['id'] for m in pack['modules']})==(4 if body else 8 if gameplay else 10)
 bpy.ops.wm.open_mainfile(filepath=str(folder/'source.blend'),use_scripts=False)
@@ -83,7 +84,7 @@ for definition in pack['modules']:
         assert 1<=len(weights)<=4 and abs(sum(g.weight for g in weights)-1)<1e-5
         assert all(obj.vertex_groups[g.group].name in allowed for g in weights)
     triangles=sum(len(glb.values(doc,binary,p['indices']))//3 for p in doc['meshes'][0]['primitives'])
-    assert triangles<=6000
+    assert triangles<=(12000 if body3 else 6000)
     expected=evaluated(obj);actual=raw_points(doc,binary)
     error=max(distance(actual,expected),distance(expected,actual));assert error<1e-5,(definition['id'],error)
     if args.compare_pack:
@@ -122,7 +123,7 @@ for definition in pack['modules']:
     for item in added:bpy.data.objects.remove(item,do_unlink=True)
     reports.append({'id':definition['id'],'triangles':triangles,'primitives':len(doc['meshes'][0]['primitives']),
                     'pose_probes':probes,'max_source_raw_error_m':error,'reimport_error_m':import_error})
-assert sum(r['triangles'] for r in reports)<25000
+assert sum(r['triangles'] for r in reports)<(40000 if body3 else 25000)
 assert author.source_snapshot(source,rig)==pack['target']['source_snapshot_sha256']
 (folder/'validation.json').write_text(json.dumps({'schema_version':1,'modules':reports,'total_triangles':sum(r['triangles'] for r in reports),
     'target_character_sha256':pack['target']['character_sha256'],'source_preserved':True,'editable_source_sha256':glb.digest(folder/'source.blend')},indent=2)+'\n',encoding='utf-8')

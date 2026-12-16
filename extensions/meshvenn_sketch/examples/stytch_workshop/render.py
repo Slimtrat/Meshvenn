@@ -23,7 +23,7 @@ for definition in manifest['modules']:
     meshes=[o for o in set(scene.objects)-before if o.type=='MESH']
     assert len(meshes)==1
     modules[meshes[0]]=definition;rigs.append(meshes[0].find_armature())
-regions={'body-core':'Doll_body_core','left-arm':'Doll_left_arm','right-arm':'Doll_right_arm','left-leg':'Doll_left_leg','right-leg':'Doll_right_leg'}
+regions=manifest['target'].get('region_nodes') or {'body-core':'Doll_body_core','left-arm':'Doll_left_arm','right-arm':'Doll_right_arm','left-leg':'Doll_left_leg','right-leg':'Doll_right_leg'}
 for obj in list(scene.objects):
     if obj.type in {'LIGHT','CAMERA'}:bpy.data.objects.remove(obj,do_unlink=True)
 source.hide_render=True
@@ -36,7 +36,8 @@ for name,location,power,size in (('Key',(-3,-4,5),320,4),('Fill',(4,-1,3),160,3)
     data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=size
     obj=bpy.data.objects.new(name,data);scene.collection.objects.link(obj);obj.location=location
     obj.rotation_euler=(Vector((0,0,1.1))-obj.location).to_track_quat('-Z','Y').to_euler()
-bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,.1))
+ground=min((source.matrix_world @ v.co).z for v in source.data.vertices)-.005 if manifest['pack_id']=='stytch-body-v3' else .1
+bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,ground))
 floor=bpy.context.object;floor.name='Preview floor'
 material=bpy.data.materials.new('Studio floor');material.diffuse_color=(.065,.085,.10,1);floor.data.materials.append(material)
 if not 128<=args.resolution<=2048 or not 1<=args.samples<=128:raise ValueError('Invalid bounded render policy')
@@ -63,7 +64,7 @@ def render(name,category,back=False):
     scene.render.filepath=str(output/(name+'.png'));bpy.ops.render.render(write_still=True)
 
 
-if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1'):
+if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3'):
     for definition in manifest['modules']:render(definition['id'],definition['id'])
     for obj,definition in modules.items():
         loadout(definition['id'])
@@ -77,12 +78,12 @@ if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1'):
         camera.rotation_euler=(center-camera.location).to_track_quat('-Z','Y').to_euler()
         floor.location.z=minimum.z-.01
         scene.render.filepath=str(output/(definition['id']+'-detail.png'));bpy.ops.render.render(write_still=True)
-    camera_data.ortho_scale=2.75;floor.location.z=.1
-if manifest['pack_id']=='stytch-body-v1':render('native','native')
+    camera_data.ortho_scale=2.75;floor.location.z=ground
+if manifest['pack_id'] in ('stytch-body-v1','stytch-body-v3'):render('native','native')
 render('equipment','equipment');render('replacements','replacement');render('accessories','accessory')
 render('accessories-back','accessory',back=True);render('complete','complete')
 for current in rigs:
     for name,angle in (('forearm.L',.95),('forearm.R',-.7),('thigh.R',-.45),('shin.R',1.15)):
         bone=current.pose.bones[name];bone.rotation_mode='XYZ';bone.rotation_euler.x=angle
 bpy.context.view_layer.update();render('articulated','complete')
-print('WORKSHOP RENDER PASS:',len(manifest['modules'])*2+6+int(manifest['pack_id']=='stytch-body-v1') if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1') else 6,'reimported module/loadout views, including articulation.')
+print('WORKSHOP RENDER PASS:',len(manifest['modules'])*2+6+int(manifest['pack_id'] in ('stytch-body-v1','stytch-body-v3')) if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3') else 6,'reimported module/loadout views, including articulation.')

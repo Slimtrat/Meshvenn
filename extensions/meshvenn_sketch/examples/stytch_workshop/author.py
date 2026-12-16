@@ -72,47 +72,64 @@ def export_module(obj,rig,destination):
     if result!={'FINISHED'}:raise RuntimeError('Module export cancelled')
 
 
-def run(output,from_blend=None,catalog='workshop'):
+def run(output,from_blend=None,catalog='workshop',native_library=None,python_executable=None):
     if output.exists():raise FileExistsError('Choose a fresh pack output directory')
     previous=json.loads((from_blend.parent/'pack.json').read_text()) if from_blend else None
-    pack_id=previous['pack_id'] if previous else {'gameplay':'stytch-gameplay-v1','body':'stytch-body-v1','workshop':'stytch-workshop-v1'}[catalog]
-    if pack_id not in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1'):raise ValueError('Unsupported authored module catalog')
+    pack_id=previous['pack_id'] if previous else {'gameplay':'stytch-gameplay-v1','body':'stytch-body-v1','body-v3':'stytch-body-v3','workshop':'stytch-workshop-v1'}[catalog]
+    if pack_id not in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1','stytch-body-v3'):raise ValueError('Unsupported authored module catalog')
     gameplay=pack_id=='stytch-gameplay-v1'
-    body=pack_id=='stytch-body-v1'
+    body3=pack_id=='stytch-body-v3'
+    body=pack_id in ('stytch-body-v1','stytch-body-v3')
+    engine_shapes=None
+    target_folder=ROOT/'example/v2/modular/StytchDummyClothJoints' if body3 and ROOT else TARGET
     measured=gameplay or body
     if previous:
         target=previous['target'];profile=target['joint_profile'];spec=target
     else:
         if TARGET is None:raise ValueError('Fresh generation needs the source checkout; portable re-export uses --from-blend')
-        reference,binary=glb.read(TARGET/'character.glb');profile=glb.joint_profile(reference,binary)
-        spec=json.loads((TARGET/'authoring.json').read_text())
-        target={'character_sha256':glb.digest(TARGET/'character.glb'),'source_sha256':glb.digest(TARGET/'source.blend'),
+        reference,binary=glb.read(target_folder/'character.glb');profile=glb.joint_profile(reference,binary)
+        spec=json.loads((target_folder/'authoring.json').read_text())
+        target={'character_sha256':glb.digest(target_folder/'character.glb'),'source_sha256':glb.digest(target_folder/'source.blend'),
                 'coordinates':spec['coordinates'],'sockets':spec['sockets'],'joint_profile':profile}
-    bpy.ops.wm.open_mainfile(filepath=str(from_blend or TARGET/'source.blend'),use_scripts=False)
+    bpy.ops.wm.open_mainfile(filepath=str(from_blend or target_folder/'source.blend'),use_scripts=False)
     source=bpy.data.objects['MeshvennScan'];rig=source.find_armature()
     source_before=source_snapshot(source,rig)
     if previous and source_before!=previous['target']['source_snapshot_sha256']:raise ValueError('Native body, weights, transforms or rest joints changed')
     target['source_snapshot_sha256']=source_before
+    if body3 and not from_blend:
+        from reference_regions import prepare
+        target['region_nodes']=prepare(source,rig,spec)
+        from body_v3_catalog import TARGET_SHA,SOURCE_SHA
+        if target['character_sha256']!=TARGET_SHA or target['source_sha256']!=SOURCE_SHA:raise ValueError('V3 requires the exact latest dummy')
     if from_blend:
         objects=[o for o in bpy.context.scene.objects if 'meshvenn_workshop_module' in o]
         modules=[json.loads(o['meshvenn_workshop_module']) for o in objects]
     else:
         from meshvenn_sketch.bridge import native_frame
         from meshvenn_sketch.geometry import ViewFrame
-        frame=ViewFrame(*native_frame(source))
+        if body3:
+            from meshvenn_sketch.bridge import bounds_frame
+            frame=ViewFrame(*bounds_frame(source))
+        else:frame=ViewFrame(*native_frame(source))
         joints={b.name:tuple(source.matrix_world.inverted() @ rig.matrix_world @ b.head_local) for b in rig.data.bones}
-        if body:
+        if body3:
+            if native_library is None or python_executable is None:raise ValueError('V3 needs trusted native library and CPython host paths')
+            from engine_shapes import EngineShapes
+            engine_shapes=EngineShapes(native_library,python_executable,ROOT,resolution=24)
+            from body_v3_designs import designs as selected_designs
+        elif body:
             from body_designs import designs as selected_designs
         elif gameplay:
             from gameplay_designs import designs as selected_designs
         else:selected_designs=designs
-        modules=selected_designs(joints,frame);palette=materials()
+        modules=selected_designs(joints,frame,engine_shapes) if body3 else selected_designs(joints,frame);palette=materials()
         collection=bpy.data.collections.new('Stytch Workshop Modules');bpy.context.scene.collection.children.link(collection)
         objects=[create(module,source,rig,palette,collection) for module in modules]
     count=4 if body else (8 if gameplay else 10)
     if len(objects)!=count or len({m['id'] for m in modules})!=count:raise ValueError('Module catalog is incomplete or ambiguous')
     if measured:
-        if body:from body_catalog import definitions
+        if body3:from body_v3_catalog import definitions
+        elif body:from body_catalog import definitions
         else:from gameplay_catalog import definitions
         expected={d['id']:d for d in definitions()}
         if {m['id'] for m in modules}!=set(expected):raise ValueError('Gameplay catalog IDs changed')
@@ -161,7 +178,8 @@ def run(output,from_blend=None,catalog='workshop'):
     # Open the editable file on the complete loadout, with only replaced body regions hidden.
     for obj in objects:obj.hide_set(False);obj.hide_render=False
     replaced={m['replaces_region'] for m in modules if m['replaces_region']}
-    for region,name in (('left-arm','Doll_left_arm'),('right-arm','Doll_right_arm'),('left-leg','Doll_left_leg'),('right-leg','Doll_right_leg')):
+    region_nodes=target.get('region_nodes',dict((region,'Doll_'+region.replace('-','_')) for region in ('left-arm','right-arm','left-leg','right-leg')))
+    for region,name in region_nodes.items():
         bpy.data.objects[name].hide_set(region in replaced);bpy.data.objects[name].hide_render=region in replaced
     bpy.context.scene['meshvenn_workshop_pack']='pack.json'
     for item in bpy.context.selected_objects:item.select_set(False)
@@ -171,11 +189,17 @@ def run(output,from_blend=None,catalog='workshop'):
         manifest['authoring_mode']='saved-mesh-reexport' if from_blend else 'procedural-generation'
         manifest['editable_source']={'file':'source.blend','sha256':glb.digest(output/'source.blend')}
         (output/'pack.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    if body3:
+        generation=({'schema_version':1,'target_character_sha256':target['character_sha256'],'source_sha256':manifest['editable_source']['sha256'],'calls':engine_shapes.calls,'current_source_mode':'engine-generated'} if engine_shapes else dict(json.loads((from_blend.parent/'engine-generation.json').read_text('utf-8')),current_source_mode='historical-input-only',source_sha256=manifest['editable_source']['sha256']))
+        (output/'engine-generation.json').write_text(json.dumps(generation,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+        manifest['engine_generation']={'file':'engine-generation.json','sha256':glb.digest(output/'engine-generation.json')}
+        (output/'pack.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     print('WORKSHOP AUTHOR PASS:',len(modules),'modules; original 18-joint rest/bind profile retained.')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--from-blend',type=Path)
-    parser.add_argument('--catalog',choices=('workshop','gameplay','body'),default='workshop')
-    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);run(args.output.resolve(),args.from_blend,args.catalog)
+    parser.add_argument('--catalog',choices=('workshop','gameplay','body','body-v3'),default='workshop')
+    parser.add_argument('--native-library',type=Path);parser.add_argument('--python-executable',type=Path)
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);run(args.output.resolve(),args.from_blend,args.catalog,args.native_library,args.python_executable)

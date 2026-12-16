@@ -6,7 +6,7 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
     var originals: Dictionary = {}
     var materials: Dictionary = {}
     for region in Assembly.REGIONS:
-        var expected: String = "Doll_"+region.replace("-","_")
+        var expected: String = pack["target"].get("region_nodes",{}).get(region,"Doll_"+region.replace("-","_"))
         var matches: Array = Adapter._meshes(skeleton).filter(func(m):return str(m.name)==expected)
         if matches.size()!=1:return {"ok":false,"error":"Missing original region "+expected}
         originals[region]=matches[0];materials[region]=matches[0].get_active_material(0)
