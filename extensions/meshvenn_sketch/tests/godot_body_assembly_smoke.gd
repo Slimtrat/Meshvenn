@@ -17,6 +17,9 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
     var ambiguous: Dictionary = originals.duplicate()
     ambiguous["left-leg"]=originals["left-arm"]
     if bad.bind(avatar,skeleton,"res://",pack,ambiguous,pack["target"]["character_sha256"])["ok"]:return {"ok":false,"error":"Ambiguous source regions accepted"}
+    var swapped: Dictionary = originals.duplicate()
+    swapped["left-arm"]=originals["right-arm"];swapped["right-arm"]=originals["left-arm"]
+    if bad.bind(avatar,skeleton,"res://",pack,swapped,pack["target"]["character_sha256"])["ok"]:return {"ok":false,"error":"Swapped original regions accepted"}
     var controller = Assembly.new()
     var result: Dictionary = controller.bind(avatar,skeleton,"res://",pack,originals,pack["target"]["character_sha256"])
     if not result["ok"]:return result
@@ -52,4 +55,4 @@ static func exercise(avatar: Node3D, skeleton: Skeleton3D, pack: Dictionary) -> 
         if originals[region].visible!=frame[region] or originals[region].get_active_material(0)!=materials[region]:return {"ok":false,"error":"Uninstall healed or regrew the original"}
     controller.release()
     if Adapter._skeletons(avatar).size()!=1 or skeleton.get_bone_count()!=18:return {"ok":false,"error":"Assembly changed native rig"}
-    return {"ok":true,"mask_checks":count,"install_remove_cycles":5,"negative_actions":7,"original_state_preserved":true}
+    return {"ok":true,"mask_checks":count,"install_remove_cycles":5,"negative_actions":8,"original_state_preserved":true}
