@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "method": "ImageGen-alpha-to-native-hull-to-surface-nets-v1",
+  "verification_status": "unknown",
+  "camera_calibration": "unverified nominal views; ImageGen is not a calibrated multi-view renderer",
+  "photometry": "unknown; generated RGB contains shading",
+  "inputs": {
+    "concept-sheet-v1.png": "12e354e905c8bb081c71b4af4428c7eeebdceeb10747dd5253d56091c4d72d8d",
+    "oblique-v1.png": "abb01663c415630e92ca63136823d3a7f878b37de21bbd033aa05b65eff645a1"
+  },
+  "views": [
+    {
+      "id": "front",
+      "nominal_azimuth": 0.0,
+      "nominal_elevation": 0.0,
+      "flip_x": false,
+      "axis_y": 203.0,
+      "uniform_scale": 1.0,
+      "center_x": 768.0,
+      "camera_verified": false
+    },
+    {
+      "id": "top",
+      "nominal_azimuth": 0.0,
+      "nominal_elevation": -90.0,
+      "flip_x": false,
+      "axis_y": 134.5,
+      "uniform_scale": 1.0,
+      "center_x": 768.0,
+      "camera_verified": false
+    },
+    {
+      "id": "back",
+      "nominal_azimuth": 180.0,
+      "nominal_elevation": 0.0,
+      "flip_x": true,
+      "axis_y": 179.0,
+      "uniform_scale": 1.0,
+      "center_x": 768.0,
+      "camera_verified": false
+    },
+    {
+      "id": "front-top-45",
+      "nominal_azimuth": 0.0,
+      "nominal_elevation": -45.0,
+      "flip_x": false,
+      "axis_y": 342.0,
+      "uniform_scale": 0.6886374815543532,
+      "center_x": 1074.335,
+      "camera_verified": false
+    }
+  ],
+  "parts": [
+    {
+      "bone": "upper_arm.L",
+      "source_region": "whole",
+      "resolution": 48,
+      "mask_sha256": {
+        "front": "b1c25d1fa8b01c8fafae95632ed05215fe5e3e89704940eceafdbe52e5a7694e",
+        "top": "cd02feb614cf7df46334172c7b0ef2572ecf9afdae3e98718250069af042c2ae",
+        "back": "b3925bdc4cc44ed155778fb6c9c9d45df5438c8b5f76b9002cc30fea092e863e",
+        "front-top-45": "671bfa09adafb7cc77f592cea3e95b97b369be4b16240eb37f0001d2cee8264d"
+      },
+      "volume_sha256": "c50f78614001b3e7396cb6153630b58bcab0e2aa943184377631483535c9f287",
+      "occupied_voxels": 6951,
+      "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+      "backend_state": "complete",
+      "experiments": [
+        {
+          "id": "full",
+          "views": [
+            "back",
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "c50f78614001b3e7396cb6153630b58bcab0e2aa943184377631483535c9f287",
+          "occupied": 6951
+        },
+        {
+          "id": "without-back",
+          "views": [
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "4d1db930f408602c3808d58f690c08a9447433c3fef610ae67e1e2e963412c08",
+          "occupied": 7002
+        },
+        {
+          "id": "without-front",
+          "views": [
+            "back",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "fd822fe188ee3dd8d2071a79916da3658e6d65798e462a9a7594165b47567308",
+          "occupied": 7117
+        },
+        {
+          "id": "without-front-top-45",
+          "views": [
+            "back",
+            "front",
+            "top"
+          ],
+          "volume_sha256": "fc3ccc7bcc13ab7050cf1c3724ca1c128f93fac95e02db5fcdc83c9f4378592b",
+          "occupied": 7279
+        },
+        {
+          "id": "without-top",
+          "views": [
+            "back",
+            "front",
+            "front-top-45"
+          ],
+          "volume_sha256": "d9d0c782fe270fd0244fafd07aa26abf436eaf19f400a0797e72452f3f1afa82",
+          "occupied": 12073
+        },
+        {
+          "id": "source-order",
+          "views": [
+            "front",
+            "top",
+            "back",
+            "front-top-45"
+          ],
+          "volume_sha256": "c50f78614001b3e7396cb6153630b58bcab0e2aa943184377631483535c9f287",
+          "occupied": 6951
+        }
+      ],
+      "action": "geometry.mesh",
+      "mesh_sha256": "e25951c5af1e82c8d13cf98fd14b528a8188b8c5a298fd5834b8e989f47a9d6f",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "c50f78614001b3e7396cb6153630b58bcab0e2aa943184377631483535c9f287",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 30508,
+        "elapsed_seconds": 0.027050599997892277
+      },
+      "verification_status": "unknown",
+      "smoothing_max_movement": 0.0018207623623619053,
+      "texture_camera_faces": {
+        "front": 1136,
+        "top": 701,
+        "back": 1076,
+        "front-top-45": 31
+      }
+    },
+    {
+      "bone": "forearm.L",
+      "source_region": "whole",
+      "resolution": 48,
+      "mask_sha256": {
+        "front": "d04f345408184a353b25259e7994f0d4f341595562a5b96c3a200a5e96ee14f4",
+        "top": "052a5311fc330688d77f9593a2db4bb442f705b2c68c71e13cf6aab4289cdf25",
+        "back": "99deacd4c4ddc0587c0143b06ebac70597db6812a68dde6aec15bab1647fe6cf",
+        "front-top-45": "12d24bdfa496a1574fe3ba5c9f0f133fdd9d67be9bcafe40f9208e81a3fac878"
+      },
+      "volume_sha256": "1da3b254105a33ec16577ca0c0557f85f89e75a862b3162f09594140d675cc8c",
+      "occupied_voxels": 5780,
+      "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+      "backend_state": "complete",
+      "experiments": [
+        {
+          "id": "full",
+          "views": [
+            "back",
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "1da3b254105a33ec16577ca0c0557f85f89e75a862b3162f09594140d675cc8c",
+          "occupied": 5780
+        },
+        {
+          "id": "without-back",
+          "views": [
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "8d4935f7b6e1cef9646c50a76f745adad0ae9ae6566e49b5963ef7372fe476be",
+          "occupied": 5873
+        },
+        {
+          "id": "without-front",
+          "views": [
+            "back",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "697f7f93a202425f13bc9350386738bf9fb9ca4d5909ae6a1993af5f3561b53b",
+          "occupied": 6029
+        },
+        {
+          "id": "without-front-top-45",
+          "views": [
+            "back",
+            "front",
+            "top"
+          ],
+          "volume_sha256": "b57773d92c9b4ed6e27095a42ebb68cfdc5105d0e6434f14d6e4d2e80f0c5f84",
+          "occupied": 5963
+        },
+        {
+          "id": "without-top",
+          "views": [
+            "back",
+            "front",
+            "front-top-45"
+          ],
+          "volume_sha256": "e7ca88d3296a83fe38ded1fb6c8f2a70caefd70668f6f716330653ad988a3a18",
+          "occupied": 10186
+        },
+        {
+          "id": "source-order",
+          "views": [
+            "front",
+            "top",
+            "back",
+            "front-top-45"
+          ],
+          "volume_sha256": "1da3b254105a33ec16577ca0c0557f85f89e75a862b3162f09594140d675cc8c",
+          "occupied": 5780
+        }
+      ],
+      "action": "geometry.mesh",
+      "mesh_sha256": "592a46f0b84037b2d1755c2f5bcc7e47576d5fe95037a7e05d40bf8080f7d1ef",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "1da3b254105a33ec16577ca0c0557f85f89e75a862b3162f09594140d675cc8c",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 3564,
+        "elapsed_seconds": 0.02562670000042999
+      },
+      "verification_status": "unknown",
+      "smoothing_max_movement": 0.0017956343133999056,
+      "texture_camera_faces": {
+        "front": 961,
+        "top": 644,
+        "back": 960,
+        "front-top-45": 41
+      }
+    },
+    {
+      "bone": "hand.L",
+      "source_region": "whole",
+      "resolution": 48,
+      "mask_sha256": {
+        "front": "e3e8a6608e9943163599a4198a21776710d3649db86b7e05cfcc417658592711",
+        "top": "bcbda74946ee951851716a23d671e97b419b8aa3b94470bdb4032ea9fcc9b55c",
+        "back": "f959e10a1e7433e7e31ff9169c1e1ea141bd6e0037b556d82a1ec9debf895add",
+        "front-top-45": "e7264cbb67ce93fe2f6cd9ecd3706f12adb78c6d0f55536775dd8e5ef3359459"
+      },
+      "volume_sha256": "3147372cffd403c3cb60ebdb30d8d994e97323972af0ee821a7fc58a0d27ba40",
+      "occupied_voxels": 13158,
+      "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+      "backend_state": "complete",
+      "experiments": [
+        {
+          "id": "full",
+          "views": [
+            "back",
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "3147372cffd403c3cb60ebdb30d8d994e97323972af0ee821a7fc58a0d27ba40",
+          "occupied": 13158
+        },
+        {
+          "id": "without-back",
+          "views": [
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "ebe1ab4b1332d15ef1d75375274408cd382e3ecc251235098f2985acde9ccd55",
+          "occupied": 13306
+        },
+        {
+          "id": "without-front",
+          "views": [
+            "back",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "15f878b42b8bee4672f27226888138c52443945b91bf91b6eb18aa1fbc39bda0",
+          "occupied": 13727
+        },
+        {
+          "id": "without-front-top-45",
+          "views": [
+            "back",
+            "front",
+            "top"
+          ],
+          "volume_sha256": "b4fa92b762bf0b87c4c645961a8910b6ebda1147164c1650f3fe774e01b8f451",
+          "occupied": 13559
+        },
+        {
+          "id": "without-top",
+          "views": [
+            "back",
+            "front",
+            "front-top-45"
+          ],
+          "volume_sha256": "f62159e074465f324eb07cba8aa55bd7b180dd7b589c0ceb0e19940693434334",
+          "occupied": 23503
+        },
+        {
+          "id": "source-order",
+          "views": [
+            "front",
+            "top",
+            "back",
+            "front-top-45"
+          ],
+          "volume_sha256": "3147372cffd403c3cb60ebdb30d8d994e97323972af0ee821a7fc58a0d27ba40",
+          "occupied": 13158
+        }
+      ],
+      "action": "geometry.mesh",
+      "mesh_sha256": "f2e17acbdd24d204b751010b00a7f5d44dda226ebfdddde1c38318186e17e5d3",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "3147372cffd403c3cb60ebdb30d8d994e97323972af0ee821a7fc58a0d27ba40",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 24416,
+        "elapsed_seconds": 0.03206760000102804
+      },
+      "verification_status": "unknown",
+      "smoothing_max_movement": 0.0015693784335485698,
+      "texture_camera_faces": {
+        "front": 1476,
+        "top": 866,
+        "back": 1453,
+        "front-top-45": 41
+      }
+    },
+    {
+      "bone": "hand.L",
+      "source_region": "upper-finger",
+      "resolution": 48,
+      "mask_sha256": {
+        "front": "2eea9a0f7311041ad8a1885b0d9d9a9c9b41366c8b5123d822c3524af0ea22b9",
+        "top": "468cb0222a0d76782d2523412869ef2bac4abfc70c8016bab9c64f05479cbca0",
+        "back": "6b8f0212a90c5b568a23aa4007107947522a1d9ae469fc7b10c6990a891cad91",
+        "front-top-45": "3ec1311d61b9980b064138f7c1278519b7fc4f528f1781e95e8a3e36acbc01f1"
+      },
+      "volume_sha256": "6bd56e46335a0c6e212fdbecba6ac32e150418e0658d3a40259432dc956674c0",
+      "occupied_voxels": 2427,
+      "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+      "backend_state": "complete",
+      "experiments": [
+        {
+          "id": "full",
+          "views": [
+            "back",
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "6bd56e46335a0c6e212fdbecba6ac32e150418e0658d3a40259432dc956674c0",
+          "occupied": 2427
+        },
+        {
+          "id": "without-back",
+          "views": [
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "02bc3dbad8fd98b40c66778e2430402298dde6a71932e1a383af3d081fbab1b8",
+          "occupied": 2518
+        },
+        {
+          "id": "without-front",
+          "views": [
+            "back",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "8725d18c732e607bd9ec16932fa66d4ad0bbed073f981bab3be30f42bb1c1f81",
+          "occupied": 2435
+        },
+        {
+          "id": "without-front-top-45",
+          "views": [
+            "back",
+            "front",
+            "top"
+          ],
+          "volume_sha256": "7645d5a625edc385de436121c64ee7a59cbeb2c6212ee6788dc60c8f61c1b7d2",
+          "occupied": 2833
+        },
+        {
+          "id": "without-top",
+          "views": [
+            "back",
+            "front",
+            "front-top-45"
+          ],
+          "volume_sha256": "dab06ab253814dc1721e862b24371c8b41591b36bd5740ca7989a7a0b5526b3e",
+          "occupied": 5429
+        },
+        {
+          "id": "source-order",
+          "views": [
+            "front",
+            "top",
+            "back",
+            "front-top-45"
+          ],
+          "volume_sha256": "6bd56e46335a0c6e212fdbecba6ac32e150418e0658d3a40259432dc956674c0",
+          "occupied": 2427
+        }
+      ],
+      "action": "geometry.mesh",
+      "mesh_sha256": "5ae34f3e98117ae823a4f3b51f36e0fb41a6cc370edaea7c8e56f64762e3522b",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "6bd56e46335a0c6e212fdbecba6ac32e150418e0658d3a40259432dc956674c0",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 35700,
+        "elapsed_seconds": 0.023426199997629737
+      },
+      "verification_status": "unknown",
+      "smoothing_max_movement": 0.0015907234081471867,
+      "texture_camera_faces": {
+        "front": 606,
+        "top": 345,
+        "back": 659,
+        "front-top-45": 26
+      }
+    },
+    {
+      "bone": "hand.L",
+      "source_region": "lower-finger",
+      "resolution": 48,
+      "mask_sha256": {
+        "front": "21cdc83a7eeeb902868669c748179c7e5cec671cb21cf3c3cb9ed54b4f44813d",
+        "top": "34d56bdb89d8b15c304d3b5eef6143f2ddef2bf6429b5c2c6c269599ad610e90",
+        "back": "a13647f379087e73cdbfdc46a92e89e682a4e0786c40aee2a08bbb42087ef47a",
+        "front-top-45": "f40107545672d1e2602ae2c79d69c0af19a17bcae7572064196e99176f909d98"
+      },
+      "volume_sha256": "1b1b03191b3411c1cefcbafc0519c34247b4376e127c2187f33a77834b259bad",
+      "occupied_voxels": 2563,
+      "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+      "backend_state": "complete",
+      "experiments": [
+        {
+          "id": "full",
+          "views": [
+            "back",
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "1b1b03191b3411c1cefcbafc0519c34247b4376e127c2187f33a77834b259bad",
+          "occupied": 2563
+        },
+        {
+          "id": "without-back",
+          "views": [
+            "front",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "048d724a4f5a1a349cc94d275635b3ed962f62948cfd6adc371a7990a81a7aa6",
+          "occupied": 2710
+        },
+        {
+          "id": "without-front",
+          "views": [
+            "back",
+            "front-top-45",
+            "top"
+          ],
+          "volume_sha256": "1d407af8f486d8051e3ca65c1878d90a77edb5a149fd0bdb0426f3801e73e7dc",
+          "occupied": 2794
+        },
+        {
+          "id": "without-front-top-45",
+          "views": [
+            "back",
+            "front",
+            "top"
+          ],
+          "volume_sha256": "f3048827d61f7efdbe3571dea01f766349ea8a1c05b4250a43d113fd1212f774",
+          "occupied": 2619
+        },
+        {
+          "id": "without-top",
+          "views": [
+            "back",
+            "front",
+            "front-top-45"
+          ],
+          "volume_sha256": "b64cf13a0d344b4a456d35e2f32982ade102228bf72e2ebfdb8100e7aed412fd",
+          "occupied": 5448
+        },
+        {
+          "id": "source-order",
+          "views": [
+            "front",
+            "top",
+            "back",
+            "front-top-45"
+          ],
+          "volume_sha256": "1b1b03191b3411c1cefcbafc0519c34247b4376e127c2187f33a77834b259bad",
+          "occupied": 2563
+        }
+      ],
+      "action": "geometry.mesh",
+      "mesh_sha256": "b7e75df6a1fa0b908a2a69b7d52db34bc7e5a63ea840d535b72e4b6919a1cb1f",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "1b1b03191b3411c1cefcbafc0519c34247b4376e127c2187f33a77834b259bad",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 35156,
+        "elapsed_seconds": 0.02565839999806485
+      },
+      "verification_status": "unknown",
+      "smoothing_max_movement": 0.0014127955453581344,
+      "texture_camera_faces": {
+        "front": 608,
+        "top": 353,
+        "back": 559,
+        "front-top-45": 28
+      }
+    }
+  ],
+  "atlas": {
+    "file": "projection-atlas.png",
+    "sha256": "43e8929068f6b152e81eb4e05c9bff3efc5c38e96bd24e44d23238ca7eb1d29a",
+    "width": 3072,
+    "height": 1024,
+    "pixel_sha256_rgba8": "c3ebde33548a0b8dc900f055fa0e09cd20c444a0e84e06cc3644b1d34b6bbd2d"
+  }
+}

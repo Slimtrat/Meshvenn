@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "triangles": 25140,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 4.806057631867588e-07,
+      "reimport_error_m": 3.437778843817796e-07
+    },
+    {
+      "id": "artisan-head-imagegen-v1",
+      "triangles": 19161,
+      "primitives": 2,
+      "pose_probes": 16,
+      "max_source_raw_error_m": 3.800937236064783e-07,
+      "reimport_error_m": 2.4766876549620065e-07
+    },
+    {
+      "id": "trail-boot-l-imagegen-v1",
+      "triangles": 18472,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 9.107401410801685e-07,
+      "reimport_error_m": 9.236616733687697e-07
+    },
+    {
+      "id": "anchor-sabot-r-imagegen-v1",
+      "triangles": 19596,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.3853496600168e-07,
+      "reimport_error_m": 2.883913623463741e-07
+    }
+  ],
+  "total_triangles": 82369,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "df43282360198d70a3978725b6d28ce6e09119f2819c6d1802c081be24592a4d"
+}

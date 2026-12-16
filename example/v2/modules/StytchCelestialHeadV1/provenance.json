@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "set_id": "celestial-v1",
+  "set_label": "Celeste",
+  "set_role": "head",
+  "set_bonus": null,
+  "gameplay_stats": null,
+  "geometry_origin": "Frozen built-in ImageGen views -> native MeshVenn visual hull/surface -> declared native fitting; no primitive substitute",
+  "cameras": "Nominal and unverified",
+  "verification_status": "unknown",
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "reference_source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "0096e755f5bd4784e07eb6000adfde3322b9dda78f2ac06cb6ac1f95920a197e"
+  },
+  "assets": {
+    "celestial-head-imagegen-v1": {
+      "skinned": "670aa94ed3f78a7d0fd9af63c011709348f04b6dbefbaa179f46b64865f74702"
+    }
+  },
+  "consumer_admission": false,
+  "physical_contact_qualified": false,
+  "visual_acceptance": false,
+  "consumer_distribution_review": "pending",
+  "material_authoring": {
+    "roughness": 0.25,
+    "metallic": 0,
+    "physical_calibration": false
+  },
+  "authored_normals": {
+    "method": "neighbor-averaged-authored-vertex-normals",
+    "passes": 12,
+    "max_angle_degrees": 16.413986179389067,
+    "geometry_changed": false
+  }
+}

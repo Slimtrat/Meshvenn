@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in-reference-generation",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "output": "inputs/leg-concept-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic module design sheet for actual 3D reconstruction in MeshVenn. Image reference is the CELESTIAL PORCELAIN HEAD for this set; design its MATCHING COMPLETE LEFT LEG. Match precisely the warm ivory glazed porcelain, deep midnight-blue ceramic, delicate gold kintsugi lines and sparse constellation marks, with a restrained cyan luminous accent. The leg runs from a broad rounded hip connector through softly swollen porcelain thigh, a clearly readable connected rounded knee joint, an elegant midnight-blue porcelain shin and a substantial rounded ivory slipper foot with a dark-blue FLAT sole. It must look like an elegant celestial toy limb rather than armor, a robot cylinder or human skin. Clear organic sculpted silhouette with broad soft curves, solid construction, graceful premium stylized-game-art personality. Every segment is visibly connected; no floating kneecap or detached accessories. A thin cyan ring at the knee, and a tiny cyan star in the ankle area; restrained gold constellation path on the shin. No fabric, stitching, wood, leather, brass, teal, crystals, blades, spikes, ears, wheels, shoes with laces or armor plates. The sole must be visibly flat and stable, and the complete hip/knee/ankle/foot chain must be visible. Straight extended rest leg, no bent pose.\nDeliver FOUR LARGE EQUAL-SCALE technical views side-by-side in FOUR VERTICAL COLUMNS on a transparent 1536 by 1024 landscape canvas: FRONT, TRUE RIGHT PROFILE (toe points LEFT), BACK, FRONT-RIGHT 45 degrees. This is the SAME SINGLE LEG, same design/joint positions/colors in every view. Top hip connector and sole have identical heights in all columns. Sole around 95% image height, hip connector around 5%, knee center around 43%, ankle center around 77%. Roomy transparent spacing between columns. True profile has no perspective. Uniform neutral illumination suitable for silhouette extraction and color projection. No text, labels, frame, background, floor or cast shadow. Entire module must fit within each column.",
+      "reference": "Celestial head original style sheet",
+      "original_generation": "exec-ba501dc2-464b-47b2-a82a-acd3a321bd0e.png"
+    }
+  ]
+}

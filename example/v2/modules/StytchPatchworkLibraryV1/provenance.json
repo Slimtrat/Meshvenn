@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-patchwork-library-v1",
+  "origin": "Builtin ImageGen images, native MeshVenn reconstruction, independent module authoring and explicit native-collar fitting",
+  "target": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "reference_source": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "4c95121b0c294b7241fcafe738f0b707c1056ebfcb2199900f973f114aa5068e"
+  },
+  "assembled_character": {
+    "file": "hero-character.glb",
+    "sha256": "ee9fbaafe9df2cf94b0f259a76c751dbe3df3b0379d02287da39ef051ae58a28",
+    "preset_id": "patchwork-five-regions",
+    "consumer_admission": false
+  },
+  "assembly_reference": {
+    "file": "reference-preview.glb",
+    "sha256": "b289301e810e1cd0ea120be8515cf53ead6d27f1a80ca15601453ad5ad1e7dbf",
+    "source_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+    "route": "producer-preview-exact-face-partition",
+    "consumer_admission": false,
+    "partition_sha256": "0e7ad0bbe3eb53591e992c1e446db2ec5f4c80bf27e8bcfffdd2a5408b3c6a2e"
+  },
+  "assets": {
+    "harvest-arm-imagegen-v1": {
+      "skinned": "22ef0846d4bc78c0c496e521329434b26fba03c5b8f0060c6a4a1225ffdb91a4",
+      "runtime_scene": "b62d790e5fa611f75b26da5ef30f2f277498b3fd1801c09dce51cd1335b98823"
+    },
+    "artisan-head-imagegen-v1": {
+      "skinned": "4441880a126192abe4ac1d7040a0806dff9be1d20f45a53ca27458c1cca7f871",
+      "runtime_scene": "5e47cf81f2adbd88eb55eb377c5ca0e0eb5b283339beade58603297edf087883"
+    },
+    "trail-boot-l-imagegen-v1": {
+      "skinned": "a1b997f1303fac38e50d19c863573bdf526ad4f0e14a9620b565ecb9c508a037",
+      "runtime_scene": "0d0ae8b096314843c3fef0ca73d9f00003209bc3a71937d7aca1f8401bcec0b7"
+    },
+    "anchor-sabot-r-imagegen-v1": {
+      "skinned": "bed9f5afe5fe8363bdc1535fae831faf8b3127f1a759155281eb6c901c13fcff",
+      "runtime_scene": "23ae02ca032530e1d48504528f5b6df158ea564a8793cd104fc2e65803d7c99a"
+    },
+    "celestial-head-imagegen-v1": {
+      "skinned": "de5d0d5413b2921b68a7a83c5ec0e1a77325acbbf7f9dd052564b6c079cda89d",
+      "runtime_scene": "7b41d1bc10d64b8fa0e1f9866ccfdd696d4aee309af77d8b17b4379a49a96720"
+    },
+    "celestial-leg-l-v1": {
+      "skinned": "91dbc08576c4e7890743a9c5e733cea69f6bc88b652146564e0494197c64fa1d",
+      "runtime_scene": "fe8766ab3ea0ae57d5b7b576543da57f79871f18db86dcdbfd60000e0e8faf59"
+    },
+    "forge-arm-r-imagegen-v1": {
+      "skinned": "95a83337d4a5888baff0b7cbde4607db9e13ca6d7ef7c12a08f6d8b6fa45406c",
+      "runtime_scene": "d6ce67cc57349823fa1e4de451954012d793fd9a50408cf0d5ee5e47a6e7e640"
+    },
+    "forge-boot-l-imagegen-v1": {
+      "skinned": "b787411d805486ef4c6f42961696a96ed952650a8d9b68e67a334d43f2d86115",
+      "runtime_scene": "591990121d7ad5a61054dc05435a11bccd9d2899e144a6950ba997f2689a8ef5"
+    },
+    "amethyst-arm-l-v1": {
+      "skinned": "978384f626507b490cb22d523a03670728b2d85bd931d52f175b49edc14fbd76",
+      "runtime_scene": "4629c8e881dcffde7e87190055120d88997c40598f00180f98ae614defb7b7e1"
+    },
+    "amethyst-leg-r-v1": {
+      "skinned": "907da0689e3f311f2cf9deadc3e4ee97b19a5c2e864ff65f2638a0efe1f01cee",
+      "runtime_scene": "0a1603cfaaf7e6467fe03b7ea7d1a5c044f2cba69f2f8b778ce8c9bdc6bb9eab"
+    }
+  },
+  "style_sets": [
+    {
+      "set_id": "artisan-v1",
+      "members": [
+        "artisan-head-imagegen-v1",
+        "harvest-arm-imagegen-v1"
+      ],
+      "gameplay_bonus": null
+    },
+    {
+      "set_id": "nomad-v1",
+      "members": [
+        "trail-boot-l-imagegen-v1",
+        "anchor-sabot-r-imagegen-v1"
+      ],
+      "gameplay_bonus": null
+    },
+    {
+      "set_id": "celestial-v1",
+      "members": [
+        "celestial-head-imagegen-v1",
+        "celestial-leg-l-v1"
+      ],
+      "gameplay_bonus": null
+    },
+    {
+      "set_id": "forge-v1",
+      "members": [
+        "forge-arm-r-imagegen-v1",
+        "forge-boot-l-imagegen-v1"
+      ],
+      "gameplay_bonus": null
+    },
+    {
+      "set_id": "amethyst-v1",
+      "members": [
+        "amethyst-arm-l-v1",
+        "amethyst-leg-r-v1"
+      ],
+      "gameplay_bonus": null
+    }
+  ],
+  "generated_images_license": null,
+  "consumer_admission": false,
+  "consumer_default": false,
+  "visual_acceptance": false,
+  "physical_contact_qualified": false,
+  "consumer_distribution_review": "pending",
+  "scope": "Producer source/export/native/PCK and explicit-pose qualification only. No prior receipts, default, gameplay stats, collision, contact, inertia, LOD or consumer rights are inferred.",
+  "known_visual_limits": [
+    "Projection seams remain",
+    "Forge hip connection has a small visible gap",
+    "Generated color photometry and hidden-shape fidelity remain unknown"
+  ]
+}

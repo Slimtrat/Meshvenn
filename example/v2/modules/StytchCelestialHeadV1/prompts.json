@@ -1,0 +1,19 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in-reference-generation",
+  "transparent_background": true,
+  "prompts": [
+    {
+      "output": "inputs/head-concept-v1.png",
+      "prompt": "Use case: stylized-concept. Asset type: orthographic module design sheet for 3D reconstruction in MeshVenn. Design ONE complete interchangeable toy-character head in an entirely NEW CELESTIAL PORCELAIN art direction. No reference rag-doll imagery. A graceful, curious little astronomer spirit: a smooth rounded, slightly pear-shaped porcelain skull with subtly asymmetrical soft cheeks and a broad face, not a cube, not a robot helmet. The face is a continuous warm ivory glazed porcelain surface with exactly two small cyan luminous almond eyes, one tiny understated indigo smile, no mouth opening, no nose projection. The rear and upper sides of the skull are deep midnight-blue glazed porcelain following the same smooth organic form, with sparse extremely fine gold kintsugi cracks and a few tiny gold constellation points. Ivory and midnight glaze meet along a graceful flowing edge around the broad ivory face. No separate hat, cap, hair, cloth, stitching, wood, leather, teal, brass fittings, ears, horns, spikes or floating objects. Elegant polished ceramic with a few tiny controlled glaze highlights, substantial clean silhouette, charming premium stylized-game-art personality. Only the head and a very short centered broad porcelain neck connector; no chest or shoulders. Every component connected.\nDeliver FOUR LARGE EQUAL-SCALE technical views of EXACTLY THE SAME head in a two-by-two grid on a genuinely transparent square canvas: upper left FRONT, upper right TRUE LEFT PROFILE (face points LEFT with the eye at the silhouette edge), lower left BACK, lower right FRONT-LEFT 45 degrees. Head upright at identical height and neck bottom in every view. Same porcelain divisions, constellation placement and exactly two eyes. All orthographic, no dramatic perspective, no camera elevation, floor, shadow on background, text, frame, lettering or watermarks. Flat soft neutral light suitable for actual silhouette extraction and color projection.",
+      "reference": null,
+      "original_generation": "exec-9bfd2116-1ad7-49de-9f48-081db80f66db.png"
+    },
+    {
+      "output": "inputs/head-opposite45-v1.png",
+      "prompt": "Use case: stylized-concept. The reference shows four views of ONE specific graceful celestial porcelain toy head. Generate ONE additional orthographic FRONT-RIGHT 45-degree view of EXACTLY THE SAME head. Preserve the broad smooth pear-shaped skull, ivory glazed face, deep midnight-blue ceramic rear and upper sides, flowing glaze boundary, exactly two small cyan luminous almond eyes, tiny indigo smile, fine gold kintsugi cracks and constellation marks, and the short broad centered ivory porcelain neck connector. No redesign or added features.\nThe camera must be on the OPPOSITE side from the reference sheet's lower-right portrait: see the opposite cheek, with the face pointing gently toward the RIGHT of the image. Head stays upright, no tilt or elevation. This is a technical source view for MeshVenn 3D silhouette reconstruction. Show the entire head and connector centered with ample genuine transparent margin. Same head proportions and materials. No cap, cloth, stitching, wood, leather, brass, ears, horns, floating ornaments, shoulders, body, text, frame, floor or background shadows. Soft uniform neutral illumination.",
+      "reference": "inputs/head-concept-v1.png",
+      "original_generation": "exec-ea21baec-65a2-4a41-96f1-d997191d581b.png"
+    }
+  ]
+}

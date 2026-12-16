@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_sha256": "fe2d798c4c3ba976312d57adcccacd4ae9393f06fece22b47f1236dd2017abec",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "amethyst-arm-l-v1",
+      "sha256": "1ae782098e919b10bcabab5a437c38178fd12807d6cd3d2cf7467ac1209febd8",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

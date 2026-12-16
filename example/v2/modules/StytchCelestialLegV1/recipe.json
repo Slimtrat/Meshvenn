@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "set_id": "celestial-v1",
+  "set_bonus": null,
+  "gameplay_stats": null,
+  "camera_verified": false,
+  "inputs": {
+    "leg-concept-v1.png": "3138a0cc15ce4c952f3692cac104315738460f9e0ec091c449c124ae78300d6a"
+  },
+  "source_anchors_z_px": [
+    910,
+    520,
+    185,
+    0
+  ],
+  "parts": [
+    [
+      500,
+      970,
+      "thigh"
+    ],
+    [
+      160,
+      545,
+      "shin"
+    ],
+    [
+      -15,
+      210,
+      "foot"
+    ]
+  ],
+  "source_nominal_azimuths": [
+    0,
+    90,
+    180,
+    45
+  ],
+  "source_nominal_elevations": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "physical_contact_qualified": false
+}

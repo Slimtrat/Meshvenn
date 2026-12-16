@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "style_set_id": "forge-v1",
+  "member": "right-arm",
+  "origin": "Builtin ImageGen source views to MeshVenn native visual hull and surface-nets; declared fitting on unchanged47BC native right-arm chain",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "dc78cb911ef26dfdbb46f292ba102c101f2fbd8f7c78fb96615aaee066589972"
+  },
+  "images": {
+    "concept-sheet-v1.png": "48fcd64ce7accfd2fa35428fbc278b2a0250d6d5566feb7192cf6227512c5c3c",
+    "oblique-v1.png": "731356cb6734c4352f3419da3a8a91d664334398a0370d6a29b22632b5039570"
+  },
+  "artifacts": {
+    "forge-arm-r-imagegen-v1": {
+      "skinned": "5c694f51eff8bd212482d9eee6c82ca75da528c655eb319cdbdf4136edc0019f"
+    }
+  },
+  "verification_status": "unknown",
+  "consumer_admission": false,
+  "physical_contact_qualified": false,
+  "gameplay_bonus": null,
+  "material_choice": {
+    "metallic": 0.65,
+    "roughness": 0.4,
+    "scope": "authored visual choice, no photometry or material physics qualification"
+  }
+}

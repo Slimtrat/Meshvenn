@@ -1,0 +1,10 @@
+{
+  "pack_id": "stytch-imagegen-harvest-v1",
+  "manifest_sha256": "c0e86e2dd7059fddbc1c29b8845b788d99fd643224200697e0702b9433837bf9",
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "sha256": "f2c1d7d12ffccd3b24c0b8e0582fe27fb0bcc80df86f1dba71174aa59ff9de5c"
+    }
+  ]
+}

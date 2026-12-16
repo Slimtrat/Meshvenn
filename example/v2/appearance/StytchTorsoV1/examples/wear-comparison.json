@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "generation_number": 42,
+  "seed": "stytch",
+  "damage_transfer": "base-patina-plus-scaled-mask-v1",
+  "protected_serial_pixels": 2560,
+  "appearance_and_geometry_preserved": true,
+  "badge_sha256": "f169f89be4e58c6120f54c14b35c5972d57296573d424ce64dbc12a229077f57",
+  "frames": [
+    {
+      "damage_visual": 0.5,
+      "mean_changed_rgb8": 14.247522728857534,
+      "changed_fraction_over_2_rgb8": 0.9846206006044999,
+      "protected_serial_max_rgb8_error": 0
+    },
+    {
+      "damage_visual": 1,
+      "mean_changed_rgb8": 24.31786256164624,
+      "changed_fraction_over_2_rgb8": 0.9916105809113664,
+      "protected_serial_max_rgb8_error": 0
+    }
+  ],
+  "character_sha256": [
+    "f05d7cbc7afe6451137c507c364e890e141167350a0b576286479906a31d70d6",
+    "b3c7512ad7bea0730b2390c8b13e575d2ff12ecf26631bbb134818899737338c",
+    "a381649f1b850ca12006160c22279c4a41dd61f1ab7122fddf5a574337470dcc"
+  ],
+  "scope": "Decoded actual GLB baked torso maps; serial interior protected via clipped UV2-to-UV0 mapping. Cosmetic image change only, no gameplay or GPU/consumer admission.",
+  "clean_zero_matches_former_unworn_bake": true,
+  "former_unworn_map_pixel_sha256_rgba8": "3cb9c904b5199257c8605a8398fb2b3fe0076a798666ec7dfb32a388658be0f4",
+  "final_clean_map_pixel_sha256_rgba8": "3cb9c904b5199257c8605a8398fb2b3fe0076a798666ec7dfb32a388658be0f4"
+}

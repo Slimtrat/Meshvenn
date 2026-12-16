@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "verification_status": "unknown",
+  "consumer_admission": false,
+  "cut_z": 1.45,
+  "top_z": 1.53,
+  "seam_tolerance_m": 1e-06,
+  "upper_containment_margin_m": 0.0001,
+  "synthetic_negative_weights": false,
+  "synthetic_negative_offset": false,
+  "scope": "Exact source-owned preview partition and copied-collar correspondence under 21 explicit head/neck probes; rest containment plus equal rigid-head transform only, not universal pose, GPU, physics or consumer evidence",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_blend_sha256": "df43282360198d70a3978725b6d28ce6e09119f2819c6d1802c081be24592a4d",
+  "module_glb_sha256": "4441880a126192abe4ac1d7040a0806dff9be1d20f45a53ca27458c1cca7f871",
+  "module_id": "artisan-head-imagegen-v1",
+  "source_face_count": 17512,
+  "original_body_core_faces": 6864,
+  "head_faces": 1134,
+  "torso_faces": 5730,
+  "copied_collar_faces": 481,
+  "lower_boundary_vertices": 40,
+  "upper_boundary_vertices": 27,
+  "partition_exact": true,
+  "source_face_union_exact": true,
+  "other_four_regions_preserved": true,
+  "other_region_corner_normal_direction_tolerance": 0.002,
+  "other_region_corner_normal_max_error": 0.001835080693756386,
+  "original_corner_normal_max_error": 0.0,
+  "corner_normal_direction_tolerance": 0.0002,
+  "copied_corner_normal_max_error": 0.00015786509872857147,
+  "partition_corner_normal_max_error": 6.454071193973929e-05,
+  "upper_collar_contained_vertices": 27,
+  "upper_collar_min_margin_m": 0.013020215556025505,
+  "upper_collar_rigid_head_identity": true,
+  "head_face_indices_sha256": "9314a725ffee1ab530f9bb71a4ed114cd99d2518726e20b663e4b3af6fc747f5",
+  "pose_probes": [
+    {
+      "id": "rest",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-X--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-X-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-Y--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-Y-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-Z--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "head-Z-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-X--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-X-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-Y--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-Y-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-Z--45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "neck-Z-+45",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-X-head-1-neck-1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-Z-head-1-neck-1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-X-head-1-neck+1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-Z-head-1-neck+1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-X-head+1-neck-1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-Z-head+1-neck-1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-X-head+1-neck+1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    },
+    {
+      "id": "combined-Z-head+1-neck+1",
+      "lower_seam_max_gap_m": 0.0,
+      "upper_copied_seam_max_gap_m": 0.0
+    }
+  ],
+  "max_lower_seam_gap_m": 0.0,
+  "max_upper_copied_seam_gap_m": 0.0,
+  "source_preserved": true
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "camera_verified": false,
+  "design_family": "celestial-porcelain-v1",
+  "inputs": {
+    "head-concept-v1.png": "e25062fc83553dc11bd2ff77a1158e5d7231c3aead3eba4b1b0492f182318e40",
+    "head-opposite45-v1.png": "9882121af6f775e7b8ddce82157752854cbf0bd365240a68c48a91968a96d151"
+  },
+  "source_view_order": [
+    "front",
+    "side",
+    "back",
+    "front-45",
+    "front-opposite-45"
+  ],
+  "source_nominal_azimuths": [
+    0,
+    90,
+    180,
+    45,
+    -45
+  ],
+  "source_nominal_elevations": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "texture_policy": "Position-based frontal/back/side sectors: frontal carrier owns both cyan eyes; side uses neutral rear portion of nominal profile RGB to avoid duplicated facial features. Derived color rows padded at alpha boundary.",
+  "image_region": "Head shell only; generated connector below lower12percent of view bounding box excluded; original native collar supplied separately.",
+  "fitting": "Image-derived shell scaled to contain exact27native collar seam points with minimum1mm inside margin, head100%",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0"
+}

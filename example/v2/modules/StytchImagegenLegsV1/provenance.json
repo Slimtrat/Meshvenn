@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "origin": "Two built-in ImageGen reference sheets, alpha-derived native MeshVenn visual-hull reconstruction and surface-nets; source-color projection and explicit independent native-rig fitting",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "064191452c5e8c260613934489abe393f04feba1f584221f9ffec95ae7fff9fe"
+  },
+  "generated_images_license": null,
+  "assets": {
+    "trail-boot-l-imagegen-v1": "c55353eee402720b22b7f617b5720d9c79f1015a4279941be4e4af086f1527e7",
+    "anchor-sabot-r-imagegen-v1": "6ae615adf623f426945f9149420d166bd48f824588172bd028485770773b0782"
+  },
+  "consumer_admission": false,
+  "consumer_default": false,
+  "visual_acceptance": false,
+  "physical_contact_qualified": false,
+  "camera_verification": "unknown",
+  "photometry": "unknown; generated RGB contains shading and multi-view projection seams remain",
+  "consumer_distribution_review": "pending"
+}

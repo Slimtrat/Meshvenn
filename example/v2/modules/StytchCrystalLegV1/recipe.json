@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "set_id": "amethyst-v1",
+  "set_size": 2,
+  "set_members": [
+    "amethyst-arm-l-v1",
+    "amethyst-leg-r-v1"
+  ],
+  "set_role": "right-leg",
+  "gameplay_stats": null,
+  "inputs": {
+    "crystal-sheet-v1.png": "e1a7f370adbe48210e8885d0f943a8dc8ea4a864ea09f962c9599917b0d86ae6"
+  },
+  "camera_verified": false,
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "native_chain": [
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "material_authoring": {
+    "roughness": 0.25,
+    "metallic": 0.18,
+    "emission_strength": 0.08,
+    "opacity": "opaque",
+    "photometry": "unknown; generated RGB contains shading and painted inner glow",
+    "choice": "artistic, not measured gemstone properties"
+  },
+  "host_polish": "12 Laplacian low-pass iterations lambda0.35; movement bounded to1.5voxels",
+  "physical_contact_qualified": false
+}

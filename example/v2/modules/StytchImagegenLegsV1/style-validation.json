@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_sha256": "064191452c5e8c260613934489abe393f04feba1f584221f9ffec95ae7fff9fe",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "trail-boot-l-imagegen-v1",
+      "sha256": "c55353eee402720b22b7f617b5720d9c79f1015a4279941be4e4af086f1527e7",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    },
+    {
+      "id": "anchor-sabot-r-imagegen-v1",
+      "sha256": "6ae615adf623f426945f9149420d166bd48f824588172bd028485770773b0782",
+      "components": 3,
+      "attached_components": 3,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

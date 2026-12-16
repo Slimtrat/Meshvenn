@@ -1,0 +1,43 @@
+{
+  "contract": "meshvenn.sketch.torso-appearance",
+  "version": 1,
+  "catalog_id": "stytch-torso-v1",
+  "textures": [
+    {
+      "id": "canvas-cream",
+      "file": "inputs/canvas-cream.png",
+      "sha256": "e84d77985dca69a64583cc1072d39145e538fa6280a6137908e7ff19bb760706",
+      "roughness": 0.8
+    },
+    {
+      "id": "canvas-night",
+      "file": "inputs/canvas-night.png",
+      "sha256": "d15a96143a75fa7740b4b3d91f2ce71eb734ae50b95dd96a86c0699f293624ac",
+      "roughness": 0.8
+    },
+    {
+      "id": "leather-wine",
+      "file": "inputs/leather-wine.png",
+      "sha256": "a84d9f6bd7b87f2e57b233487e932a9a0cd92e266a73bd23c5244754061f6317",
+      "roughness": 0.6
+    }
+  ],
+  "wear_mask": {
+    "file": "inputs/wear-mask.png",
+    "sha256": "5534387d624cf4dddb74b3cc7cf29dc2d92028eee54deb168c92f61bfd640f1b"
+  },
+  "generation_number_contract": {
+    "required": true,
+    "min": 1,
+    "format": "decimal, minimum four digits, prefixed with #; never truncate",
+    "allocation": "caller-owned displayed generation number; no implicit global counter"
+  },
+  "damage_contract": {
+    "parameter": "damage_visual",
+    "min": 0,
+    "max": 1,
+    "semantic": "cosmetic only; caller decides any relation to gameplay",
+    "preserve_generation_number": true
+  },
+  "photometry": "generated RGB contains illumination; tileability and physical material appearance unqualified"
+}

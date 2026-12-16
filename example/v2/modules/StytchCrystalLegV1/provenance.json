@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "set_id": "amethyst-v1",
+  "set_members": [
+    "amethyst-arm-l-v1",
+    "amethyst-leg-r-v1"
+  ],
+  "origin": "Built-in ImageGen sheet to native MeshVenn visual-hull reconstruction and surface-nets; independent rig fitting and bounded source-mesh polish",
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "d18be1d1817f820339dca53490d290aadcae82bb13e3e077f7d51523f24f2fb5"
+  },
+  "generated_images_license": null,
+  "assets": {
+    "amethyst-leg-r-v1": "8e826f1832bfd2dbab5def3fbf85063915c810f5da3b6981b94f786e8bd1b19c"
+  },
+  "consumer_admission": false,
+  "consumer_default": false,
+  "visual_acceptance": false,
+  "physical_contact_qualified": false,
+  "consumer_distribution_review": "pending",
+  "photometry": "unknown",
+  "camera_verified": false,
+  "gameplay_stats": null
+}

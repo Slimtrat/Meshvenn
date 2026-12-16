@@ -1,5 +1,13 @@
 # Meshvenn Sketch
 
+[Patchwork library: five two-piece families](../../example/v2/modules/StytchPatchworkLibraryV1/README.md)
+contains ten interchangeable modules and actual mixed-loadout previews. Family
+membership is data only; Stytch owns its combination bonuses. The separate
+[torso appearance factory](../../example/v2/appearance/StytchTorsoV1/README.md)
+chooses reproducible materials for each caller-numbered generation, stamps its
+`#0042` badge and keeps cosmetic wear independent. All authoring and adapters
+remain outside the pure geometry engine.
+
 [ImageGen → MeshVenn whole arm](../../example/v2/modules/StytchImagegenHarvestV1/README.md)
 uses generated alpha silhouettes and colors, then the native MeshVenn hull/mesh APIs,
 with a separate native-rig fitting adapter. The engine is unchanged.

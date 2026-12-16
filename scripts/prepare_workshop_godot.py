@@ -32,6 +32,17 @@ def prepare(pack,output):
     if identity not in targets:raise ValueError('Unknown immutable reference character')
     reference=ROOT/'example/v2/modular'/targets[identity]/'character.glb'
     if hashlib.sha256(reference.read_bytes()).hexdigest()!=identity:raise ValueError('Reference bytes changed')
+    preview=manifest['target'].get('assembly_reference')
+    if preview is not None:
+        if manifest.get('pack_id') not in ('stytch-imagegen-character-set-v1','stytch-patchwork-library-v1') or preview.get('file')!='reference-preview.glb' or preview.get('source_character_sha256')!=identity or preview.get('consumer_admission') is not False:
+            raise ValueError('Unsupported derived preview reference')
+        derived=pack/preview['file']
+        if hashlib.sha256(derived.read_bytes()).hexdigest()!=preview['sha256']:
+            raise ValueError('Derived reference bytes changed')
+        partition=pack/'reference-partition.json'
+        if hashlib.sha256(partition.read_bytes()).hexdigest()!=preview['partition_sha256']:
+            raise ValueError('Derived head partition bytes changed')
+        reference=derived
     shutil.copy2(reference,output/'reference.glb')
     shutil.copy2(EXAMPLES/'godot_module_adapter.gd',output/'godot_module_adapter.gd')
     shutil.copy2(EXAMPLES/'compile_runtime.gd',output/'compile_runtime.gd')

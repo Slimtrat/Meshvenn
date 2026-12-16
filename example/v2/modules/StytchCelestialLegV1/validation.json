@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "celestial-leg-l-v1",
+      "triangles": 15612,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 8.954655754678242e-07,
+      "reimport_error_m": 9.10862070213625e-07
+    }
+  ],
+  "total_triangles": 15612,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "950fcc3d0d88be2c6bfb17e7893de41a5f6e2b07b4f6816077ca403685091e69"
+}

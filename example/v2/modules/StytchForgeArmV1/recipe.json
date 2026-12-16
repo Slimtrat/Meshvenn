@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "camera_verified": false,
+  "theme": "forge-v1",
+  "view_roles": [
+    "front",
+    "top",
+    "back",
+    "front-top-45"
+  ],
+  "source_anchors_native_pixels": [
+    190,
+    690,
+    1280,
+    1630
+  ],
+  "source_registration": "uniform scale; explicit nominal views, centerline measured from source silhouettes; not calibration",
+  "inputs": {
+    "concept-sheet-v1.png": "48fcd64ce7accfd2fa35428fbc278b2a0250d6d5566feb7192cf6227512c5c3c",
+    "oblique-v1.png": "731356cb6734c4352f3419da3a8a91d664334398a0370d6a29b22632b5039570"
+  }
+}

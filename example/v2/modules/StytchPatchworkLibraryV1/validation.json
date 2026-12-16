@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "harvest-arm-imagegen-v1",
+      "triangles": 25140,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 4.806057631867588e-07,
+      "reimport_error_m": 3.437778843817796e-07
+    },
+    {
+      "id": "artisan-head-imagegen-v1",
+      "triangles": 19161,
+      "primitives": 2,
+      "pose_probes": 16,
+      "max_source_raw_error_m": 3.800937236064783e-07,
+      "reimport_error_m": 2.4766876549620065e-07
+    },
+    {
+      "id": "trail-boot-l-imagegen-v1",
+      "triangles": 18472,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 9.107401410801685e-07,
+      "reimport_error_m": 9.236616733687697e-07
+    },
+    {
+      "id": "anchor-sabot-r-imagegen-v1",
+      "triangles": 19596,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.3853496600168e-07,
+      "reimport_error_m": 2.883913623463741e-07
+    },
+    {
+      "id": "celestial-head-imagegen-v1",
+      "triangles": 22777,
+      "primitives": 2,
+      "pose_probes": 16,
+      "max_source_raw_error_m": 3.800937236064783e-07,
+      "reimport_error_m": 2.4766876549620065e-07
+    },
+    {
+      "id": "celestial-leg-l-v1",
+      "triangles": 15612,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 8.954655754678242e-07,
+      "reimport_error_m": 9.10862070213625e-07
+    },
+    {
+      "id": "forge-arm-r-imagegen-v1",
+      "triangles": 19640,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 3.210672900877398e-07,
+      "reimport_error_m": 2.1811248984704434e-07
+    },
+    {
+      "id": "forge-boot-l-imagegen-v1",
+      "triangles": 20616,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 9.068308486348542e-07,
+      "reimport_error_m": 9.179345283882867e-07
+    },
+    {
+      "id": "amethyst-arm-l-v1",
+      "triangles": 13992,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 4.805624485015869e-07,
+      "reimport_error_m": 3.4193618603239884e-07
+    },
+    {
+      "id": "amethyst-leg-r-v1",
+      "triangles": 16340,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.3291258344215748e-07,
+      "reimport_error_m": 2.6533379582360794e-07
+    }
+  ],
+  "total_triangles": 191346,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "4c95121b0c294b7241fcafe738f0b707c1056ebfcb2199900f973f114aa5068e"
+}

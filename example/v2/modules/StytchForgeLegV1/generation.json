@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "verification_status": "unknown",
+  "modules": {
+    "forge-boot-l-imagegen-v1": {
+      "schema_version": 1,
+      "method": "ImageGen-forge-alpha-native-leg-hull-surface-nets-v1",
+      "verification_status": "unknown",
+      "camera_calibration": "unverified nominal ImageGen views",
+      "photometry": "unknown; generated RGB contains shading",
+      "texture_camera_policy": "principal views; oblique silhouette only; front/back artwork preferred",
+      "inputs": {
+        "concept-sheet-alpha-v1.png": "56588fa99784540b7191f5c235af1d6c19a2be7a4fe3370101368ace5eec6ff1",
+        "oblique-v1.png": "411d41355dd79dfa00e15c84887bcdcd8e989e7112b527e641fa3e6d971b808f"
+      },
+      "views": [
+        {
+          "id": "front",
+          "nominal_azimuth": 0.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 306.5,
+          "sole_y": 994,
+          "uniform_scale": 0.9634888438133874
+        },
+        {
+          "id": "right",
+          "nominal_azimuth": 90.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 325.0,
+          "sole_y": 994,
+          "uniform_scale": 0.9634888438133874
+        },
+        {
+          "id": "back",
+          "nominal_azimuth": 180.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 226.0,
+          "sole_y": 994,
+          "uniform_scale": 0.9634888438133874
+        },
+        {
+          "id": "front-right-45",
+          "nominal_azimuth": 45.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 577.0,
+          "sole_y": 1492,
+          "uniform_scale": 0.653819683413627
+        }
+      ],
+      "parts": [
+        {
+          "bone": "thigh",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "f9229bc6e4dd2869cd3722d84307330ba9607e21db97b962f15cc2813cf799c6",
+            "right": "3a9577eccf4f2eb7ffb15431243d40e37832f9dede19f9640f1ae97512671995",
+            "back": "ccb12f29c1d8561b6b7fb88ba7b3586fb2a529df724b639cb5be36f0e68cf237",
+            "front-right-45": "f29e296d686830e7c8520c41cb481654d5d9296259f64f9e9f76b82d081fbc18"
+          },
+          "volume_sha256": "62423235f5a28d92a5d0dcd2a6206473a03dbd0b023456456c2af96ee57059e7",
+          "occupied_voxels": 10277,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "62423235f5a28d92a5d0dcd2a6206473a03dbd0b023456456c2af96ee57059e7",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 30228,
+            "elapsed_seconds": 0.029427699999359902
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "a78d4fe0e8f634fb517a0f1cd084f26850daa69ffef901278cab3e3b1b095cae",
+          "smoothing_max_movement": 0.0014130690202683541,
+          "texture_camera_faces": {
+            "front": 1539,
+            "right": 631,
+            "back": 1576,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "shin",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "d137be40cbee42ee9259c6d763c17edc9b90d881432921554fdbd26b7ffb0e65",
+            "right": "085cba0acf18040b6d1699ccd0ff14ff7346eaf965111d359b8238e263034d67",
+            "back": "6d42b1ae93e14db0317794e54b5e7e21495be98c45a23d704c98838c5d45e0f5",
+            "front-right-45": "7960faa405b4b0fca36755ca407979f0566ac2c73f49ffdd7e9217138803d211"
+          },
+          "volume_sha256": "0267b855f123e90fe8e342d19e37a7a042c146a4cb330184a0647b43b40a274a",
+          "occupied_voxels": 6437,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "0267b855f123e90fe8e342d19e37a7a042c146a4cb330184a0647b43b40a274a",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 31456,
+            "elapsed_seconds": 0.02676959999735118
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "28129b693d86398b160062c8679d43dde2f89d3e21d1e7758604464685016820",
+          "smoothing_max_movement": 0.0018017446308888482,
+          "texture_camera_faces": {
+            "front": 1248,
+            "right": 622,
+            "back": 1280,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "foot",
+          "resolution": 64,
+          "mask_sha256": {
+            "front": "275fb350bb8502f6da231d3f727db0fb7d177f48137ca319f86c1b0ae871f2bb",
+            "right": "d46aec8bdc7eef498e192ceef1734d57d816fd4e5fc119f91558731476481c2a",
+            "back": "12b1b87d0e92044cc5ee99e8a00da146003fdc64c4d6a7ec61804df9faac41e6",
+            "front-right-45": "f7b876426f234debd9c130df928bedd07ad2cba15f95187e2ddd6e78678cfc66"
+          },
+          "volume_sha256": "f97255290a552e4c2a5a48637d04965590b3cc64052c89eeeade063a3d9c4ed5",
+          "occupied_voxels": 9892,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "f97255290a552e4c2a5a48637d04965590b3cc64052c89eeeade063a3d9c4ed5",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 34284,
+            "elapsed_seconds": 0.038180200001079356
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "69a677bbd0b9cd4974abf142f8b1b82fd5f28504eae9e006ebd37e2bc86e846d",
+          "smoothing_max_movement": 0.0010920027524712506,
+          "texture_camera_faces": {
+            "front": 1544,
+            "right": 671,
+            "back": 1197,
+            "front-right-45": 0
+          }
+        }
+      ],
+      "atlas": {
+        "file": "atlases/forge-boot-l-imagegen-v1.png",
+        "sha256": "747be3fff3057b1e49b2299373ed9347b45c36435f6a7e41b07854515ff7703f",
+        "width": 2560,
+        "height": 1024,
+        "pixel_sha256_rgba8": "f0c547f4f46730795ff0f7f22c8c279898b684ab0d732441561feeff48761f5a"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "verification_status": "unknown",
+  "modules": {
+    "celestial-leg-l-v1": {
+      "schema_version": 1,
+      "method": "ImageGen-alpha-native-leg-hull-surface-nets-v1",
+      "verification_status": "unknown",
+      "camera_calibration": "unverified nominal ImageGen views",
+      "photometry": "unknown; generated RGB contains shading",
+      "texture_camera_policy": "principal views; oblique silhouette only; front/back artwork preferred",
+      "inputs": {
+        "leg-concept-v1.png": "3138a0cc15ce4c952f3692cac104315738460f9e0ec091c449c124ae78300d6a"
+      },
+      "views": [
+        {
+          "id": "front",
+          "nominal_azimuth": 0.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 191.0,
+          "sole_y": 961,
+          "uniform_scale": 1.0042283298097252
+        },
+        {
+          "id": "right",
+          "nominal_azimuth": 90.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 220.0,
+          "sole_y": 960,
+          "uniform_scale": 1.0052910052910053
+        },
+        {
+          "id": "back",
+          "nominal_azimuth": 180.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 188.5,
+          "sole_y": 961,
+          "uniform_scale": 1.0042283298097252
+        },
+        {
+          "id": "front-right-45",
+          "nominal_azimuth": 45.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 209.0,
+          "sole_y": 964,
+          "uniform_scale": 1.0
+        }
+      ],
+      "parts": [
+        {
+          "bone": "thigh",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "58ba3cec4769e7516b6e5086adaafdafc2a6ca33a69e8a77c5408a5cf92e4def",
+            "right": "19a5f37edb3800d53acf4576ce2c7d65375dfdc3e1db978817c48ba48712d399",
+            "back": "4d579b7f592c6db7971237b96352ebfa1f61b2e586e289630ab46243d3cb0dd8",
+            "front-right-45": "da194a87c710c64721367fe848404d2db3fb7388d778a0ee3d56301676873804"
+          },
+          "volume_sha256": "7109c1e1dcff4d39ade1f8d383beb3cac82e1a3c6cfe28066ae29a7da1292ec3",
+          "occupied_voxels": 7424,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "7109c1e1dcff4d39ade1f8d383beb3cac82e1a3c6cfe28066ae29a7da1292ec3",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 32244,
+            "elapsed_seconds": 0.026076499998453073
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "9cd35bcf2c2a7ece300163fe9408141544bf606d95e5fa01e22e18e80f0bd815",
+          "smoothing_max_movement": 0.0014128115668220517,
+          "texture_camera_faces": {
+            "front": 1202,
+            "right": 527,
+            "back": 1267,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "shin",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "ed47a7b753293fb790a0af5dfea8e5d3e9ece6049965f08f5bf88aa527dc4a91",
+            "right": "6e856ecff4b8c48336e987ce26d4fb4a0055b70cf60158d4f9112a4035d206a0",
+            "back": "758e0c7b952a9f7814e650b271425d5d54ec5c8e8d08017f4b60f68a91644829",
+            "front-right-45": "89b00806e9117874a13e574d2f87e869b9686be6f9f902b4abed3c8b72617c98"
+          },
+          "volume_sha256": "58353df70b5e93432d84f85cb2b41b48fee8978b5faa32dfe4cc8f3f6d1f4515",
+          "occupied_voxels": 5123,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "58353df70b5e93432d84f85cb2b41b48fee8978b5faa32dfe4cc8f3f6d1f4515",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 13124,
+            "elapsed_seconds": 0.024919200001022546
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "21deeae288d56de222d3c1675426f8d1ad9cffd971999c68642523098fd3d2c1",
+          "smoothing_max_movement": 0.001440161744358966,
+          "texture_camera_faces": {
+            "front": 931,
+            "right": 454,
+            "back": 957,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "foot",
+          "resolution": 64,
+          "mask_sha256": {
+            "front": "7c43fceb85073f2f9cbeabfee700b7285747e6659df34d6693182a25c72f1929",
+            "right": "69c0809a3a9f80f51a1cfd589e0f106564e40e01a8758b7aac90e27992167de2",
+            "back": "8d506374a121acd0e37f324c61f687853e1418fba0a69874e34634f1c5dbb4a2",
+            "front-right-45": "7292041ae02789868161922c0b0936207921dc6524fc492178dc4a55a5c0d03c"
+          },
+          "volume_sha256": "f77de2091d833378d8ab9953dfd80bb42089c204f2ecdecc3bfc15288c5dac68",
+          "occupied_voxels": 5882,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "f77de2091d833378d8ab9953dfd80bb42089c204f2ecdecc3bfc15288c5dac68",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 8952,
+            "elapsed_seconds": 0.03312559999903897
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "097920731af86d3952e82600acf9199d6df279e44793be2d9871bff4f47dd0dd",
+          "smoothing_max_movement": 0.0010770040078411575,
+          "texture_camera_faces": {
+            "front": 1093,
+            "right": 413,
+            "back": 962,
+            "front-right-45": 0
+          }
+        }
+      ],
+      "atlas": {
+        "file": "atlases/celestial-leg-l-v1.png",
+        "sha256": "daea1108ee129288b77ca716d142e0ab5cca23c60adae4abe4dc9391413b8c68",
+        "width": 2048,
+        "height": 1024,
+        "pixel_sha256_rgba8": "4cc01e940a15d111731627b6a83f7fe7e37cf151943fc54b80eb470e6f85fa82"
+      },
+      "set_id": "celestial-v1",
+      "set_bonus": null,
+      "gameplay_stats": null,
+      "design_family": "celestial-porcelain-v1",
+      "station_definition": "Image-derived hip/knee/ankle/sole 910/520/185/0"
+    }
+  }
+}

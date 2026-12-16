@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "amethyst-leg-r-v1",
+      "triangles": 16340,
+      "primitives": 1,
+      "pose_probes": 12,
+      "max_source_raw_error_m": 2.3291258344215748e-07,
+      "reimport_error_m": 2.594899228824943e-07
+    }
+  ],
+  "total_triangles": 16340,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_preserved": true,
+  "editable_source_sha256": "d18be1d1817f820339dca53490d290aadcae82bb13e3e077f7d51523f24f2fb5"
+}

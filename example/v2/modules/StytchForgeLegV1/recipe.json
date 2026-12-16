@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "style_set_id": "forge-v1",
+  "camera_verified": false,
+  "selected_sheet": "inputs/concept-sheet-alpha-v1.png",
+  "source_anchors_z_px": [
+    887,
+    566,
+    172,
+    0
+  ],
+  "nominal_views": [
+    "front",
+    "side-toe-left",
+    "back",
+    "front-side-45"
+  ],
+  "inputs": {
+    "concept-sheet-alpha-v1.png": "56588fa99784540b7191f5c235af1d6c19a2be7a4fe3370101368ace5eec6ff1",
+    "concept-sheet-v1.png": "83dc27e3c2b464c3aca0348e6c262c927caa83700d08f2ef67ef2f0b5aa40b2b",
+    "oblique-v1.png": "411d41355dd79dfa00e15c84887bcdcd8e989e7112b527e641fa3e6d971b808f"
+  }
+}

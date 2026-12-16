@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "boot-sheet-v1.png": "b7e529fa2c381d374683700cdb770f79eb99b63d22dacbe651ae8d39bbde1df9",
+    "hoof-sheet-v1.png": "8e4aa0e2853775731c649335a678606c9923c945ded9695843ea8385c091a98f"
+  },
+  "layout": "Four columns384x1024: front, right side, back, front-right45; common vertical rest axis",
+  "camera_verified": false,
+  "alpha_threshold": 128,
+  "nominal_azimuths": [
+    0,
+    90,
+    180,
+    45
+  ],
+  "nominal_elevations": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "source_sole_z_px": 0,
+  "source_hip_knee_ankle_z_px": [
+    880,
+    570,
+    250
+  ],
+  "native_resolution": [
+    48,
+    48,
+    64
+  ],
+  "native_cube_side_px": "max(axial_span/.88,450); foot600px",
+  "color_projection": "Principal front/right/back; oblique view constrains geometry only to avoid duplicated generated graphics",
+  "reference_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "reference_source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+  "fit": {
+    "trail-boot-l-imagegen-v1": {
+      "source_stations_z_px": [
+        880.0,
+        570.0,
+        250.0,
+        0.0
+      ],
+      "native_joint_heads_m": [
+        [
+          0.10816866904497147,
+          0.002231494290754199,
+          0.8546305298805237
+        ],
+        [
+          0.14851999282836914,
+          0.010824342258274555,
+          0.5651847720146179
+        ],
+        [
+          0.16623066365718842,
+          0.01722155697643757,
+          0.2605050802230835
+        ]
+      ],
+      "source_native_sole_m": 0.0896793082356453,
+      "actual_module_sole_m": 0.0896793082356453,
+      "foot_floor_offset_m": 0.0010613501071929932,
+      "transverse_scale_m_per_px": 0.00105,
+      "depth_scale_m_per_px": 0.001
+    },
+    "anchor-sabot-r-imagegen-v1": {
+      "source_stations_z_px": [
+        880.0,
+        570.0,
+        250.0,
+        0.0
+      ],
+      "native_joint_heads_m": [
+        [
+          -0.09953802078962326,
+          0.0023532018531113863,
+          0.8546305298805237
+        ],
+        [
+          -0.15078037977218628,
+          0.010817828588187695,
+          0.5651847720146179
+        ],
+        [
+          -0.16622960567474365,
+          0.017591433599591255,
+          0.2605050802230835
+        ]
+      ],
+      "source_native_sole_m": 0.0896793082356453,
+      "actual_module_sole_m": 0.0896793082356453,
+      "foot_floor_offset_m": 0.001038767397403717,
+      "transverse_scale_m_per_px": 0.0011,
+      "depth_scale_m_per_px": 0.00103
+    }
+  }
+}

@@ -23,10 +23,12 @@ pack=json.loads((folder/'pack.json').read_text())
 assert pack['contract']=='meshvenn.sketch.module-pack' and pack['version']==1
 gameplay=pack['pack_id']=='stytch-gameplay-v1'
 imagegen=pack['pack_id']=='stytch-imagegen-harvest-v1'
+library=pack['pack_id']=='stytch-patchwork-library-v1'
+character_set=pack['pack_id'] in ('stytch-imagegen-character-set-v1','stytch-patchwork-library-v1')
 body=pack['pack_id']=='stytch-body-v1'
-assert pack['pack_id'] in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1','stytch-imagegen-harvest-v1')
-assert Counter(m['category'] for m in pack['modules'])==({'replacement':1} if imagegen else {'replacement':4} if body else {'equipment':6,'accessory':2} if gameplay else {'equipment':3,'replacement':4,'accessory':3})
-assert len({m['id'] for m in pack['modules']})==(1 if imagegen else 4 if body else 8 if gameplay else 10)
+assert pack['pack_id'] in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1','stytch-imagegen-harvest-v1','stytch-imagegen-character-set-v1','stytch-patchwork-library-v1')
+assert Counter(m['category'] for m in pack['modules'])==({'replacement':10} if library else {'replacement':4} if character_set else {'replacement':1} if imagegen else {'replacement':4} if body else {'equipment':6,'accessory':2} if gameplay else {'equipment':3,'replacement':4,'accessory':3})
+assert len({m['id'] for m in pack['modules']})==(10 if library else 4 if character_set else 1 if imagegen else 4 if body else 8 if gameplay else 10)
 bpy.ops.wm.open_mainfile(filepath=str(folder/'source.blend'),use_scripts=False)
 source=bpy.data.objects['MeshvennScan'];rig=source.find_armature()
 assert author.source_snapshot(source,rig)==pack['target']['source_snapshot_sha256']
@@ -76,7 +78,13 @@ for definition in pack['modules']:
     assert len(doc['meshes'])==len(doc['skins'])==1 and not doc.get('animations')
     assert doc['asset']['extras']['meshvenn_module_asset']['id']==definition['id']
     edges=Counter(tuple(sorted((a,b))) for f in obj.data.polygons for a,b in zip(tuple(f.vertices),tuple(f.vertices)[1:]+tuple(f.vertices)[:1]))
-    assert set(edges.values())=={2},definition['id']+' is not closed'
+    if character_set and definition['replaces_region']=='head':
+        seam=definition['reference_seam'];inverse={v:int(k) for k,v in seam['source_to_module_vertices'].items()}
+        allowed=set(seam['lower_source_vertices'])|set(seam['upper_source_vertices'])
+        assert set(edges.values())=={1,2},'Head collar must have exactly the declared open native rims'
+        boundaries=[e for e,count in edges.items() if count==1]
+        assert len(boundaries)==len(allowed) and all(a in inverse and b in inverse and inverse[a] in allowed and inverse[b] in allowed for a,b in boundaries),'Unexpected open head edge'
+    else:assert set(edges.values())=={2},definition['id']+' is not closed'
     assert len(obj.data.uv_layers)==1 and all(math.isfinite(v) for loop in obj.data.uv_layers[0].data for v in loop.uv)
     allowed=set(record['deform_bones']);assert allowed<=set(rig.data.bones.keys())
     for vertex in obj.data.vertices:
@@ -84,7 +92,7 @@ for definition in pack['modules']:
         assert 1<=len(weights)<=4 and abs(sum(g.weight for g in weights)-1)<1e-5
         assert all(obj.vertex_groups[g.group].name in allowed for g in weights)
     triangles=sum(len(glb.values(doc,binary,p['indices']))//3 for p in doc['meshes'][0]['primitives'])
-    assert triangles<=(30000 if imagegen else 6000)
+    assert triangles<=(40000 if character_set else 30000 if imagegen else 6000)
     expected=evaluated(obj);actual=raw_points(doc,binary)
     error=max(distance(actual,expected),distance(expected,actual));assert error<1e-5,(definition['id'],error)
     if args.compare_pack:
@@ -123,7 +131,7 @@ for definition in pack['modules']:
     for item in added:bpy.data.objects.remove(item,do_unlink=True)
     reports.append({'id':definition['id'],'triangles':triangles,'primitives':len(doc['meshes'][0]['primitives']),
                     'pose_probes':probes,'max_source_raw_error_m':error,'reimport_error_m':import_error})
-assert sum(r['triangles'] for r in reports)<(30000 if imagegen else 25000)
+assert sum(r['triangles'] for r in reports)<(260000 if library else 120000 if character_set else 30000 if imagegen else 25000)
 assert author.source_snapshot(source,rig)==pack['target']['source_snapshot_sha256']
 (folder/'validation.json').write_text(json.dumps({'schema_version':1,'modules':reports,'total_triangles':sum(r['triangles'] for r in reports),
     'target_character_sha256':pack['target']['character_sha256'],'source_preserved':True,'editable_source_sha256':glb.digest(folder/'source.blend')},indent=2)+'\n',encoding='utf-8')

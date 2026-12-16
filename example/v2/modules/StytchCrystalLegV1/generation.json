@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "verification_status": "unknown",
+  "modules": {
+    "amethyst-leg-r-v1": {
+      "schema_version": 1,
+      "method": "ImageGen-alpha-native-leg-hull-surface-nets-v1",
+      "verification_status": "unknown",
+      "camera_calibration": "unverified nominal ImageGen views",
+      "photometry": "unknown; generated RGB contains shading",
+      "texture_camera_policy": "principal views; oblique silhouette only; front/back artwork preferred",
+      "inputs": {
+        "crystal-sheet-v1.png": "e1a7f370adbe48210e8885d0f943a8dc8ea4a864ea09f962c9599917b0d86ae6"
+      },
+      "views": [
+        {
+          "id": "front",
+          "nominal_azimuth": 0.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 213.5,
+          "sole_y": 950,
+          "uniform_scale": 1.0674157303370786
+        },
+        {
+          "id": "right",
+          "nominal_azimuth": 90.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 258.5,
+          "sole_y": 948,
+          "uniform_scale": 1.0698198198198199
+        },
+        {
+          "id": "back",
+          "nominal_azimuth": 180.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 191.0,
+          "sole_y": 949,
+          "uniform_scale": 1.0686164229471316
+        },
+        {
+          "id": "front-right-45",
+          "nominal_azimuth": 45.0,
+          "nominal_elevation": 0.0,
+          "camera_verified": false,
+          "axis_x": 189.0,
+          "sole_y": 949,
+          "uniform_scale": 1.0686164229471316
+        }
+      ],
+      "parts": [
+        {
+          "bone": "thigh",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "312aabcfcb1bb20cb1d5615647ca1860eb60e2f48b6852c43aae28b52da78e3a",
+            "right": "494cf50d5538d170391fc135a0d14b24677ec4539610d42073e4082f23edf481",
+            "back": "14ed4483d850d1f596f1cf7f8e83388297e0ccd9c76f680d267dd59ae20d4694",
+            "front-right-45": "85e9b5376abe4a53544998fb437d421226865d768075ca3e846151a95f72ba8b"
+          },
+          "volume_sha256": "213d93dd46625e574c34e2728c72a806b5f1bfcd7224f03ec4931cd0908ac264",
+          "occupied_voxels": 7775,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "213d93dd46625e574c34e2728c72a806b5f1bfcd7224f03ec4931cd0908ac264",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 13988,
+            "elapsed_seconds": 0.02681010000014794
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "bdbdd42e2885d668dc5714f4afb079cda6e18b8311a7bbf64317707899297db6",
+          "smoothing_max_movement": 0.01773554880570162,
+          "texture_camera_faces": {
+            "front": 1297,
+            "right": 630,
+            "back": 1167,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "shin",
+          "resolution": 48,
+          "mask_sha256": {
+            "front": "9c02e2f1a1a98112207750ce0f361f057748f982a020d2319102cb27ee568e9e",
+            "right": "8d5353c465fa5904caa160f36d47d52ee1f87391ab7284f34d49b736985984de",
+            "back": "01b1a8fb9b803e659b8a897adb788153acf0bbc1498ef1388dd4d3799b65a9a6",
+            "front-right-45": "3d4ca68c6bc464c385fd16b77ed39779daa21eeadc7731ad86999961163b5667"
+          },
+          "volume_sha256": "73456362226ec31cc6ca630bb0d0dfe6de1a750a54ff14dcc5ef7e12b7d3b647",
+          "occupied_voxels": 5181,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "73456362226ec31cc6ca630bb0d0dfe6de1a750a54ff14dcc5ef7e12b7d3b647",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 34988,
+            "elapsed_seconds": 0.025248699999792734
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "e4b9b8c8410d03f182b1ea9cb6bb841809910244d28a7f605bf66aae2eeba62e",
+          "smoothing_max_movement": 0.018202342600099647,
+          "texture_camera_faces": {
+            "front": 1072,
+            "right": 645,
+            "back": 929,
+            "front-right-45": 0
+          }
+        },
+        {
+          "bone": "foot",
+          "resolution": 64,
+          "mask_sha256": {
+            "front": "cc661422b5c5dc37431696ece0438cb610ce6d4cfeba2d178c6640d19f9ffc7c",
+            "right": "837b558de19f166557f2e60fc08a05046fcfaac290853266bf86ef31c84fd1ab",
+            "back": "2467119fbdb83a4cc8897f26d405ce7fa6daf93b42d6c212ab196fd69290f177",
+            "front-right-45": "ee272c7911a450acee0bd9907b6d747fb9885c2f6251fad09a16b5e5a3c58f1a"
+          },
+          "volume_sha256": "e2a59f3dfdf9e8ccb0c076572b129425f8c53dc8c9b35f69bac84c0b7ea7474f",
+          "occupied_voxels": 5656,
+          "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+          "backend_state": "complete",
+          "action": "geometry.mesh",
+          "provenance": {
+            "native_abi": 1,
+            "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+            "source_volume_sha256": "e2a59f3dfdf9e8ccb0c076572b129425f8c53dc8c9b35f69bac84c0b7ea7474f",
+            "mesh_mode": "surface-nets",
+            "isolation": "subprocess",
+            "worker_pid": 35792,
+            "elapsed_seconds": 0.03647380000256817
+          },
+          "verification_status": "unknown",
+          "mesh_sha256": "f3fc83e4df34e827293c159271fa79f6c12d1d73d120ccb0aa7f955f09cd88d0",
+          "smoothing_max_movement": 0.012641719030414682,
+          "texture_camera_faces": {
+            "front": 992,
+            "right": 596,
+            "back": 842,
+            "front-right-45": 0
+          }
+        }
+      ],
+      "atlas": {
+        "file": "atlases/amethyst-leg-r-v1.png",
+        "sha256": "9c5dda971b5c516178909f111a984b43797f88749f338e5efaf1ac993c1e1e96",
+        "width": 2048,
+        "height": 1024,
+        "pixel_sha256_rgba8": "5a9151282ebd4b92e064f7c95bbdc472f38f54ef4cb48f160d5ab97a1b04f5e4"
+      },
+      "design_family": "opaque-amethyst-mineral",
+      "host_polish": "12 bounded Laplacian low-pass iterations, lambda0.35; maximum1.5voxels",
+      "station_definition": "Crystal image hip/knee/ankle/sole: 880/550/167/0 source pixels"
+    }
+  }
+}

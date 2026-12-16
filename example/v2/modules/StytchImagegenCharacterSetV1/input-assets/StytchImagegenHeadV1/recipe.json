@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "camera_verified": false,
+  "inputs": {
+    "head-concept-v1.png": "5db2d7ad772fbfcdcf307b85877b8c41663e7e2d10afa45dfb9c6a701da534c8",
+    "head-opposite45-v1.png": "0816768fe7cf0984de15d4be8e8bed65119ebe822bb6a80f6c69d8495e72985a"
+  },
+  "source_view_order": [
+    "front",
+    "side",
+    "back",
+    "front-45",
+    "front-opposite-45"
+  ],
+  "source_nominal_azimuths": [
+    0,
+    90,
+    180,
+    45,
+    -45
+  ],
+  "source_nominal_elevations": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "texture_policy": "Position-based frontal/back/side sectors: frontal carrier owns both eyes; side uses neutral rear portion of nominal profile RGB to avoid duplicated facial features. Derived color rows padded at alpha boundary.",
+  "fitting": "Image-derived closed shell globally scaled to contain exact27native collar seam points with minimum1mm inside margin; all head100%",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "image_region": "Head shell only; generated neck connector below lower12percent of each view bounding box excluded; original native collar supplied separately."
+}

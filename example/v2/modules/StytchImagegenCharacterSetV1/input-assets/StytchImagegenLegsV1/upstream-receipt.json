@@ -1,0 +1,14 @@
+{
+  "pack_id": "stytch-imagegen-legs-v1",
+  "manifest_sha256": "53eafae291d560a86b0eb1a6b04cf2e08aca1e0fd2f8d5dcbb559946cc4423e2",
+  "modules": [
+    {
+      "id": "trail-boot-l-imagegen-v1",
+      "sha256": "c55353eee402720b22b7f617b5720d9c79f1015a4279941be4e4af086f1527e7"
+    },
+    {
+      "id": "anchor-sabot-r-imagegen-v1",
+      "sha256": "6ae615adf623f426945f9149420d166bd48f824588172bd028485770773b0782"
+    }
+  ]
+}

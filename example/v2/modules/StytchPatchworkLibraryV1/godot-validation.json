@@ -1,0 +1,299 @@
+{
+  "body_assembly": {
+    "install_remove_cycles": 15,
+    "mask_checks": 480,
+    "negative_actions": 5,
+    "ok": true,
+    "original_state_preserved": true,
+    "presence_frames": 160,
+    "preset_count": 5,
+    "presets": [
+      {
+        "id": "artisan-baseline",
+        "modules": [
+          "artisan-head-imagegen-v1",
+          "harvest-arm-imagegen-v1",
+          "trail-boot-l-imagegen-v1",
+          "anchor-sabot-r-imagegen-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 128,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-arm",
+          "left-leg",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "celestial-duo",
+        "modules": [
+          "celestial-head-imagegen-v1",
+          "celestial-leg-l-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "forge-duo",
+        "modules": [
+          "forge-arm-r-imagegen-v1",
+          "forge-boot-l-imagegen-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "right-arm",
+          "left-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "amethyst-duo",
+        "modules": [
+          "amethyst-arm-l-v1",
+          "amethyst-leg-r-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "left-arm",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "patchwork-five-regions",
+        "modules": [
+          "celestial-head-imagegen-v1",
+          "amethyst-arm-l-v1",
+          "forge-arm-r-imagegen-v1",
+          "forge-boot-l-imagegen-v1",
+          "amethyst-leg-r-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 160,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-arm",
+          "right-arm",
+          "left-leg",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      }
+    ],
+    "torso_visibility_preserved": true
+  },
+  "consumer_admission": false,
+  "exact_duo_sizes": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "godot_version": "4.7.1-stable (official)",
+  "individual_color_checks": 10,
+  "individual_install_remove_cycles": 10,
+  "module_artifacts": {
+    "amethyst-arm-l-v1": {
+      "runtime_scene": "4629c8e881dcffde7e87190055120d88997c40598f00180f98ae614defb7b7e1",
+      "skinned": "978384f626507b490cb22d523a03670728b2d85bd931d52f175b49edc14fbd76"
+    },
+    "amethyst-leg-r-v1": {
+      "runtime_scene": "0a1603cfaaf7e6467fe03b7ea7d1a5c044f2cba69f2f8b778ce8c9bdc6bb9eab",
+      "skinned": "907da0689e3f311f2cf9deadc3e4ee97b19a5c2e864ff65f2638a0efe1f01cee"
+    },
+    "anchor-sabot-r-imagegen-v1": {
+      "runtime_scene": "23ae02ca032530e1d48504528f5b6df158ea564a8793cd104fc2e65803d7c99a",
+      "skinned": "bed9f5afe5fe8363bdc1535fae831faf8b3127f1a759155281eb6c901c13fcff"
+    },
+    "artisan-head-imagegen-v1": {
+      "runtime_scene": "5e47cf81f2adbd88eb55eb377c5ca0e0eb5b283339beade58603297edf087883",
+      "skinned": "4441880a126192abe4ac1d7040a0806dff9be1d20f45a53ca27458c1cca7f871"
+    },
+    "celestial-head-imagegen-v1": {
+      "runtime_scene": "7b41d1bc10d64b8fa0e1f9866ccfdd696d4aee309af77d8b17b4379a49a96720",
+      "skinned": "de5d0d5413b2921b68a7a83c5ec0e1a77325acbbf7f9dd052564b6c079cda89d"
+    },
+    "celestial-leg-l-v1": {
+      "runtime_scene": "fe8766ab3ea0ae57d5b7b576543da57f79871f18db86dcdbfd60000e0e8faf59",
+      "skinned": "91dbc08576c4e7890743a9c5e733cea69f6bc88b652146564e0494197c64fa1d"
+    },
+    "forge-arm-r-imagegen-v1": {
+      "runtime_scene": "d6ce67cc57349823fa1e4de451954012d793fd9a50408cf0d5ee5e47a6e7e640",
+      "skinned": "95a83337d4a5888baff0b7cbde4607db9e13ca6d7ef7c12a08f6d8b6fa45406c"
+    },
+    "forge-boot-l-imagegen-v1": {
+      "runtime_scene": "591990121d7ad5a61054dc05435a11bccd9d2899e144a6950ba997f2689a8ef5",
+      "skinned": "b787411d805486ef4c6f42961696a96ed952650a8d9b68e67a334d43f2d86115"
+    },
+    "harvest-arm-imagegen-v1": {
+      "runtime_scene": "b62d790e5fa611f75b26da5ef30f2f277498b3fd1801c09dce51cd1335b98823",
+      "skinned": "22ef0846d4bc78c0c496e521329434b26fba03c5b8f0060c6a4a1225ffdb91a4"
+    },
+    "trail-boot-l-imagegen-v1": {
+      "runtime_scene": "0d0ae8b096314843c3fef0ca73d9f00003209bc3a71937d7aca1f8401bcec0b7",
+      "skinned": "a1b997f1303fac38e50d19c863573bdf526ad4f0e14a9620b565ecb9c508a037"
+    }
+  },
+  "module_texture_pixels_preserved": true,
+  "native_reference_remap_available": true,
+  "native_reference_route": "derived-producer-preview",
+  "native_reference_sha256": "b289301e810e1cd0ea120be8515cf53ead6d27f1a80ca15601453ad5ad1e7dbf",
+  "native_reference_source_bytes_available": true,
+  "native_rests_preserved": true,
+  "native_skeletons": 1,
+  "negative_actions": 25,
+  "original_state_preserved": true,
+  "owner_presence_checks": 320,
+  "schema_version": 1,
+  "scope": "Producer install/remove, native bind/profile, exact material pixels and explicit 32-state anatomical presence; no consumer/gameplay/contact or universal pose certification",
+  "skinned_modules": 10,
+  "source_free_pck": true,
+  "source_glbs_available": false,
+  "static_attachments": 0,
+  "style_sets_verified": 5,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "torso_visibility_preserved": true,
+  "verification_status": "unknown",
+  "runtime_modules": 10,
+  "runtime_owner_presence_checks": 320,
+  "runtime_individual_install_remove_cycles": 10,
+  "runtime_native_rests_preserved": true,
+  "runtime_texture_pixels_preserved": true,
+  "runtime_body_assembly": {
+    "install_remove_cycles": 15,
+    "mask_checks": 480,
+    "negative_actions": 5,
+    "ok": true,
+    "original_state_preserved": true,
+    "presence_frames": 160,
+    "preset_count": 5,
+    "presets": [
+      {
+        "id": "artisan-baseline",
+        "modules": [
+          "artisan-head-imagegen-v1",
+          "harvest-arm-imagegen-v1",
+          "trail-boot-l-imagegen-v1",
+          "anchor-sabot-r-imagegen-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 128,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-arm",
+          "left-leg",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "celestial-duo",
+        "modules": [
+          "celestial-head-imagegen-v1",
+          "celestial-leg-l-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "forge-duo",
+        "modules": [
+          "forge-arm-r-imagegen-v1",
+          "forge-boot-l-imagegen-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "right-arm",
+          "left-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "amethyst-duo",
+        "modules": [
+          "amethyst-arm-l-v1",
+          "amethyst-leg-r-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 64,
+        "presence_frames": 32,
+        "regions": [
+          "left-arm",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      },
+      {
+        "id": "patchwork-five-regions",
+        "modules": [
+          "celestial-head-imagegen-v1",
+          "amethyst-arm-l-v1",
+          "forge-arm-r-imagegen-v1",
+          "forge-boot-l-imagegen-v1",
+          "amethyst-leg-r-v1"
+        ],
+        "original_state_preserved": true,
+        "owner_presence_checks": 160,
+        "presence_frames": 32,
+        "regions": [
+          "head",
+          "left-arm",
+          "right-arm",
+          "left-leg",
+          "right-leg"
+        ],
+        "same_region_conflict_rejected": true,
+        "torso_visibility_preserved": true
+      }
+    ],
+    "torso_visibility_preserved": true
+  },
+  "runtime_native_reference_sha256": "b289301e810e1cd0ea120be8515cf53ead6d27f1a80ca15601453ad5ad1e7dbf",
+  "runtime_native_reference_remap_available": true,
+  "runtime_style_sets_verified": 5,
+  "runtime_rigid_attachments": 0,
+  "runtime_cache_rejections": 9,
+  "stale_import_rejected": true,
+  "tampered_import_rejected": true,
+  "runtime_failure_exit_verified": true,
+  "runtime_texture_negative_verified": true,
+  "runtime_missing_region_negative_verified": true,
+  "texture_import_policy": {
+    "fix_alpha_border": false,
+    "premult_alpha": false,
+    "scope": "Producer exact embedded color compilation; consumer imports remain separate"
+  }
+}

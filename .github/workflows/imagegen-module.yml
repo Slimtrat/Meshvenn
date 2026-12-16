@@ -5,6 +5,17 @@ on:
     paths:
       - 'extensions/meshvenn_sketch/**'
       - 'scripts/*imagegen*'
+      - 'scripts/*character_set*'
+      - 'scripts/*style_library*'
+      - 'scripts/generate_dummy_variant.py'
+      - 'example/v2/appearance/StytchTorsoV1/**'
+      - 'example/v2/modules/StytchPatchworkLibraryV1/**'
+      - 'example/v2/modules/StytchCelestial*/**'
+      - 'example/v2/modules/StytchForge*/**'
+      - 'example/v2/modules/StytchCrystal*/**'
+      - 'example/v2/modules/StytchImagegenHeadV1/**'
+      - 'example/v2/modules/StytchImagegenLegsV1/**'
+      - 'example/v2/modules/StytchImagegenCharacterSetV1/**'
       - 'scripts/*workshop_godot.py'
       - 'example/v2/modules/StytchImagegenHarvestV1/**'
       - 'core/**'
@@ -16,6 +27,17 @@ on:
     paths:
       - 'extensions/meshvenn_sketch/**'
       - 'scripts/*imagegen*'
+      - 'scripts/*character_set*'
+      - 'scripts/*style_library*'
+      - 'scripts/generate_dummy_variant.py'
+      - 'example/v2/appearance/StytchTorsoV1/**'
+      - 'example/v2/modules/StytchPatchworkLibraryV1/**'
+      - 'example/v2/modules/StytchCelestial*/**'
+      - 'example/v2/modules/StytchForge*/**'
+      - 'example/v2/modules/StytchCrystal*/**'
+      - 'example/v2/modules/StytchImagegenHeadV1/**'
+      - 'example/v2/modules/StytchImagegenLegsV1/**'
+      - 'example/v2/modules/StytchImagegenCharacterSetV1/**'
       - 'scripts/*workshop_godot.py'
       - 'example/v2/modules/StytchImagegenHarvestV1/**'
       - 'core/**'
@@ -33,7 +55,20 @@ concurrency:
 
 jobs:
   reconstruct:
-    name: Frozen images to articulated textured module
+    name: Image-derived asset qualification (${{ matrix.catalog }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - catalog: harvest
+            tests: imagegen
+            script: qualify_imagegen_module.py
+          - catalog: character-set
+            tests: character_set
+            script: qualify_character_set.py
+          - catalog: style-library
+            tests: style_library
+            script: qualify_style_library.py
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -46,8 +81,9 @@ jobs:
       - name: Install image authoring dependency
         run: python -m pip install "Pillow>=11,<14"
       - name: Check immutable delivery and negative receipts
-        run: python -m unittest discover -s extensions/meshvenn_sketch/tests -p test_imagegen_pack.py -v
+        run: python -m unittest discover -s extensions/meshvenn_sketch/tests -p test_${{ matrix.tests }}_pack.py -v
       - name: Build current native engine
+        if: matrix.catalog != 'style-library'
         run: |
           cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
           cmake --build build/native --config Release --parallel 2
@@ -78,15 +114,20 @@ jobs:
             https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
           python -m zipfile -e "${RUNNER_TEMP}/godot-imagegen.zip" .godot-bin
           chmod +x .godot-bin/Godot_v4.7.1-stable_linux.x86_64
-      - name: Reconstruct, articulate, compile, render and re-export the actual module
+      - name: Reconstruct or assemble, qualify and re-export actual saved modules
         run: |
-          python scripts/qualify_imagegen_module.py --blender .blender/blender \
+          python scripts/${{ matrix.script }} --blender .blender/blender \
             --godot .godot-bin/Godot_v4.7.1-stable_linux.x86_64 \
             --native-library "${RUNNER_TEMP}/imagegen-native/libbpt_core.so" \
             --output "${RUNNER_TEMP}/imagegen-qualification"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stytch-imagegen-harvest-qualification
-          path: ${{ runner.temp }}/imagegen-qualification/
+          name: stytch-imagegen-${{ matrix.catalog }}-qualification
+          path: |
+            ${{ runner.temp }}/imagegen-qualification/stytch-*.zip
+            ${{ runner.temp }}/imagegen-qualification/**/*.log
+            ${{ runner.temp }}/imagegen-qualification/qualification.json
+            ${{ runner.temp }}/imagegen-qualification/torso-native-uv2.json
+            ${{ runner.temp }}/imagegen-qualification/torso-0042/generation.json
           if-no-files-found: warn

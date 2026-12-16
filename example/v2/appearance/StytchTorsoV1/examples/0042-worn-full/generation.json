@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "appearance": {
+    "contract": "meshvenn.sketch.torso-appearance-instance",
+    "version": 1,
+    "catalog_id": "stytch-torso-v1",
+    "catalog_sha256": "194b2644c61be53db70abb9d94ce1f639014931bcedb5fcde5a1cf7ab9ae3a6b",
+    "appearance_id": "stytch-torso-v1:a1f5cb2f702bbc67",
+    "record_id": "canvas-night",
+    "selection_sha256": "a1f5cb2f702bbc67d34d868438efa12000ed8fc9fbc717a4af0119d1bb89a128",
+    "seed": "stytch",
+    "generation_number": 42,
+    "serial_text": "#0042",
+    "damage_visual": 1.0,
+    "damage_transfer": "base-patina-plus-scaled-mask-v1",
+    "damage_transfer_coefficients": {
+      "base_patina": 0.25,
+      "mask_scale": 4.0,
+      "mask_weight": 0.75,
+      "color_scale": 0.45,
+      "tint_rgb": [
+        0.17,
+        0.14,
+        0.12
+      ]
+    },
+    "albedo": {
+      "file": "inputs/canvas-night.png",
+      "sha256": "d15a96143a75fa7740b4b3d91f2ce71eb734ae50b95dd96a86c0699f293624ac",
+      "width": 1254,
+      "height": 1254,
+      "pixel_sha256_rgba8": "cd5840982248fe0157de13fb67b367015edb58462fa6ae7454fea03c9dca2c58"
+    },
+    "wear_mask": {
+      "file": "inputs/wear-mask.png",
+      "sha256": "5534387d624cf4dddb74b3cc7cf29dc2d92028eee54deb168c92f61bfd640f1b",
+      "width": 1254,
+      "height": 1254,
+      "pixel_sha256_rgba8": "e8f5d94494fdfe1ad13ad3c4f159ddb7c9db2f86cb7ee58fd8c954bcbbd2d8ca"
+    },
+    "roughness": 0.8,
+    "uv_tiling": [
+      3.0,
+      3.0
+    ],
+    "requires_body_uv2": true,
+    "cosmetic_only": true
+  },
+  "badge": {
+    "file": "serial-badge.png",
+    "sha256": "f169f89be4e58c6120f54c14b35c5972d57296573d424ce64dbc12a229077f57",
+    "width": 320,
+    "height": 96,
+    "pixel_sha256_rgba8": "bee260eb17d97659927fd9752cef8fbc22c673d5188d7840ac7dfbbeb666e06d",
+    "generation_number": 42,
+    "serial_text": "#0042",
+    "typography": "procedural-5x7-monospace",
+    "opaque": true
+  },
+  "source_template_sha256": "4c95121b0c294b7241fcafe738f0b707c1056ebfcb2199900f973f114aa5068e",
+  "source_preserved": true,
+  "torso_geometry_preserved": true,
+  "torso_geometry_sha256": "0b20dc6ade4f4eb230997e49036f55a1bd6f0210e06f03eb7110941fe2518ed0",
+  "uv2_layout_id": "meshvenn-torso-front-serial-v1",
+  "uv2_exported": true,
+  "uv2_proof": {
+    "verified": true,
+    "vertices": 3665,
+    "max_error": 4.76837158203125e-07,
+    "scope": "Actual GLB TEXCOORD_1 compared against source UV2 at the same skinned world-rest vertex; no metadata-only inference"
+  },
+  "serial_zone": {
+    "center_x_m": 0.005942434072494507,
+    "center_z_m": 1.245,
+    "width_m": 0.16,
+    "height_m": 0.054,
+    "front_normal_y_max": -0.25
+  },
+  "character": {
+    "file": "character.glb",
+    "sha256": "a381649f1b850ca12006160c22279c4a41dd61f1ab7122fddf5a574337470dcc"
+  },
+  "editable_source": {
+    "sha256": "a4c46b8811026ff2ef7edd3dd6493ed29291eba19de5e377074756089c31dba9",
+    "availability": "producer-local-only; omitted from this public example to avoid repeating the same editable source"
+  },
+  "cosmetic_only": true,
+  "consumer_admission": false,
+  "verification_status": "unknown",
+  "publication": {
+    "derived_variant": true,
+    "source_library": "example/v2/modules/StytchPatchworkLibraryV1",
+    "source_library_preserved": true,
+    "consumer_admission": false,
+    "visual_acceptance": false,
+    "physical_contact_qualified": false
+  }
+}

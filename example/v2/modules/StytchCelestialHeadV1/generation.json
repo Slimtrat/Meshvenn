@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "method": "ImageGen-alpha-native-head-hull-surface-nets-v1",
+  "verification_status": "unknown",
+  "input": {
+    "file": "inputs/head-concept-v1.png",
+    "sha256": "e25062fc83553dc11bd2ff77a1158e5d7231c3aead3eba4b1b0492f182318e40"
+  },
+  "inputs": {
+    "head-concept-v1.png": "e25062fc83553dc11bd2ff77a1158e5d7231c3aead3eba4b1b0492f182318e40",
+    "head-opposite45-v1.png": "9882121af6f775e7b8ddce82157752854cbf0bd365240a68c48a91968a96d151"
+  },
+  "views": [
+    {
+      "id": "front",
+      "crop": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "bbox": [
+        57,
+        28,
+        569,
+        577
+      ],
+      "nominal_azimuth": 0.0,
+      "nominal_elevation": 0.0,
+      "camera_verified": false,
+      "noise_filter": {
+        "threshold_alpha": 128,
+        "components": 1,
+        "retained_pixels": 201822,
+        "discarded_pixels": 0
+      }
+    },
+    {
+      "id": "side",
+      "crop": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "bbox": [
+        59,
+        28,
+        563,
+        577
+      ],
+      "nominal_azimuth": 90.0,
+      "nominal_elevation": 0.0,
+      "camera_verified": false,
+      "noise_filter": {
+        "threshold_alpha": 128,
+        "components": 1,
+        "retained_pixels": 203451,
+        "discarded_pixels": 0
+      }
+    },
+    {
+      "id": "back",
+      "crop": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "bbox": [
+        41,
+        21,
+        571,
+        584
+      ],
+      "nominal_azimuth": 180.0,
+      "nominal_elevation": 0.0,
+      "camera_verified": false,
+      "noise_filter": {
+        "threshold_alpha": 128,
+        "components": 1,
+        "retained_pixels": 213539,
+        "discarded_pixels": 0
+      }
+    },
+    {
+      "id": "front-45",
+      "crop": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "bbox": [
+        43,
+        22,
+        558,
+        585
+      ],
+      "nominal_azimuth": 45.0,
+      "nominal_elevation": 0.0,
+      "camera_verified": false,
+      "noise_filter": {
+        "threshold_alpha": 128,
+        "components": 1,
+        "retained_pixels": 210907,
+        "discarded_pixels": 0
+      }
+    },
+    {
+      "id": "front-opposite-45",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "bbox": [
+        186,
+        121,
+        1067,
+        1094
+      ],
+      "nominal_azimuth": -45.0,
+      "nominal_elevation": 0.0,
+      "camera_verified": false,
+      "noise_filter": {
+        "threshold_alpha": 128,
+        "components": 1,
+        "retained_pixels": 630004,
+        "discarded_pixels": 0
+      }
+    }
+  ],
+  "texture_projection_policy": "Position-based frontal/back/side sectors: frontal carrier owns both cyan eyes; side uses neutral rear portion of nominal profile RGB to avoid duplicated facial features. Derived color rows padded at alpha boundary.",
+  "image_region": "head shell only; generated connector below bottom12percent of each silhouette excluded",
+  "camera_calibration": "unverified nominal ImageGen views; side view is approximate, not calibrated",
+  "photometry": "unknown; generated RGB contains shading",
+  "mask_sha256": {
+    "front": "262b2c02267cc8e6f7b88da6aa4e4a5f880e36ccca741c4d1308a6e6563a4e2e",
+    "side": "cb04eeed3ec3024b0b69d2af6daa018c2cc581b4f056ccd388f60036ce06f733",
+    "back": "fdb5c46e4b4ce56a459bee1cb64dcb1ee79bf3f00e6ac266339482aa668bab6d",
+    "front-45": "3da767cf89af8bef11ff931c8f16266ab1cbb8f49ba2a821d23f53b81a48b839",
+    "front-opposite-45": "3c59490cde3f27ccd25efce61ba847f42a916458fe56bdc3cd7fb061c7106243"
+  },
+  "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+  "backend_state": "complete",
+  "resolution": 64,
+  "volume_sha256": "08e514f129cc3c357024061ab38bc26fb06606186230761d7bf433252c5e3f38",
+  "occupied_voxels": 60923,
+  "experiments": [
+    {
+      "id": "full",
+      "views": [
+        "back",
+        "front",
+        "front-45",
+        "front-opposite-45",
+        "side"
+      ],
+      "volume_sha256": "08e514f129cc3c357024061ab38bc26fb06606186230761d7bf433252c5e3f38",
+      "occupied_voxels": 60923
+    },
+    {
+      "id": "without-back",
+      "views": [
+        "front",
+        "front-45",
+        "front-opposite-45",
+        "side"
+      ],
+      "volume_sha256": "79c6af7a7fd30becbbf337eb399c18a47cddeb8f3298746c98203f7fef44cc3a",
+      "occupied_voxels": 61003
+    },
+    {
+      "id": "without-front",
+      "views": [
+        "back",
+        "front-45",
+        "front-opposite-45",
+        "side"
+      ],
+      "volume_sha256": "32b017f8679b48fecbbddb724dead2cb8aed5e4c20dd1b88441f8f825648250d",
+      "occupied_voxels": 61237
+    },
+    {
+      "id": "without-front-45",
+      "views": [
+        "back",
+        "front",
+        "front-opposite-45",
+        "side"
+      ],
+      "volume_sha256": "1ce7c54f9fa12f5359c3ce2cbfc8a9c19c49b1709ecd2c915b9c79693827b1b3",
+      "occupied_voxels": 67331
+    },
+    {
+      "id": "without-front-opposite-45",
+      "views": [
+        "back",
+        "front",
+        "front-45",
+        "side"
+      ],
+      "volume_sha256": "9924d74c61a85db58cb56c2be215046385438fe60a2eb533ef2b9cdeb3761104",
+      "occupied_voxels": 67577
+    },
+    {
+      "id": "without-side",
+      "views": [
+        "back",
+        "front",
+        "front-45",
+        "front-opposite-45"
+      ],
+      "volume_sha256": "6fff5b3b934e6e7fef9a578f702451e600d90e5ec0c806f63db7e938278e1523",
+      "occupied_voxels": 67061
+    },
+    {
+      "id": "source-order",
+      "views": [
+        "front",
+        "side",
+        "back",
+        "front-45",
+        "front-opposite-45"
+      ],
+      "volume_sha256": "08e514f129cc3c357024061ab38bc26fb06606186230761d7bf433252c5e3f38",
+      "occupied_voxels": 60923
+    }
+  ],
+  "action": "geometry.mesh",
+  "provenance": {
+    "native_abi": 1,
+    "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+    "source_volume_sha256": "08e514f129cc3c357024061ab38bc26fb06606186230761d7bf433252c5e3f38",
+    "mesh_mode": "surface-nets",
+    "isolation": "subprocess",
+    "worker_pid": 35040,
+    "elapsed_seconds": 0.08925200000157929
+  },
+  "mesh_sha256": "41d9502da06d16b806f84a0b77e3ca2ccd951219ac4dd0681c20a5c1c4376355",
+  "smoothing_max_movement_normalized": 0.002287938137342764,
+  "texture_camera_faces": {
+    "front": 3692,
+    "side": 3605,
+    "back": 3851,
+    "front-45": 0,
+    "front-opposite-45": 0
+  },
+  "atlas": {
+    "file": "projection-atlas.png",
+    "sha256": "52166eda0657ba236bfa702e97449e84c5360ed51a0802087649ac6bea7ad387",
+    "width": 2048,
+    "height": 2048,
+    "pixel_sha256_rgba8": "93950a650201b112c749f51c95518d631df46dfe3d8c05677698c32175b572e3"
+  },
+  "design_family": "celestial-porcelain-v1",
+  "emission": {
+    "file": "emission-atlas.png",
+    "sha256": "4d1372451b61ddae43a14b8fd1b5e5191f6fd736f95e94fa580e23342bbeca7b",
+    "width": 2048,
+    "height": 2048,
+    "pixel_sha256_rgba8": "1b3bffe9c1707f898054bac4e478d045374255814d07bf5d0035bd34009d8377",
+    "cyan_pixels": 14813,
+    "authoring_rule": "G-R>35,G>135,B>150 in generated RGB8",
+    "strength": 0.35
+  }
+}
