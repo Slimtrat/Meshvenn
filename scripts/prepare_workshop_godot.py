@@ -1,5 +1,6 @@
 """Prepare a disposable Godot project to test the public module delivery."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -20,7 +21,18 @@ def prepare(pack,output):
     else:(output/'attachments').mkdir()
     if (pack/'runtime').is_dir():shutil.copytree(pack/'runtime',output/'runtime')
     if (pack/'runtime-rigid').is_dir():shutil.copytree(pack/'runtime-rigid',output/'runtime-rigid')
-    shutil.copy2(ROOT/'example/v2/modular/StytchDollDistalChains/character.glb',output/'reference.glb')
+    manifest=json.loads((pack/'pack.json').read_bytes())
+    targets={
+        "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0":"StytchDummyClothJoints",
+    }
+    # Existing public reference digest is authoritative, never an arbitrary path.
+    legacy=ROOT/'example/v2/modular/StytchDollDistalChains/character.glb'
+    targets[hashlib.sha256(legacy.read_bytes()).hexdigest()]="StytchDollDistalChains"
+    identity=manifest['target']['character_sha256']
+    if identity not in targets:raise ValueError('Unknown immutable reference character')
+    reference=ROOT/'example/v2/modular'/targets[identity]/'character.glb'
+    if hashlib.sha256(reference.read_bytes()).hexdigest()!=identity:raise ValueError('Reference bytes changed')
+    shutil.copy2(reference,output/'reference.glb')
     shutil.copy2(EXAMPLES/'godot_module_adapter.gd',output/'godot_module_adapter.gd')
     shutil.copy2(EXAMPLES/'compile_runtime.gd',output/'compile_runtime.gd')
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_smoke.gd',output/'check.gd')
@@ -28,6 +40,7 @@ def prepare(pack,output):
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_cache_smoke.gd',output/'cache_check.gd')
     shutil.copy2(EXAMPLES/'godot_body_assembly.gd',output/'godot_body_assembly.gd')
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_body_assembly_smoke.gd',output/'body_assembly_check.gd')
+    shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_module_texture_check.gd',output/'texture_check.gd')
     return output
 
 

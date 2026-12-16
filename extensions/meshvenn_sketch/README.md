@@ -1,5 +1,10 @@
 # Meshvenn Sketch
 
+[ImageGen → MeshVenn whole arm](../../example/v2/modules/StytchImagegenHarvestV1/README.md)
+uses generated alpha silhouettes and colors, then the native MeshVenn hull/mesh APIs,
+with a separate native-rig fitting adapter. The engine is unchanged.
+
+
 The [Stytch Workshop Modules V1](https://github.com/Slimtrat/Meshvenn/tree/main/example/v2/modules/StytchWorkshopV1)
 delivery contains ten editable equipment, replacement and accessory designs,
 plus a separate Godot adapter tested on the public native doll.
@@ -11,8 +16,8 @@ Meshvenn engine installed.
 
 ## Install
 
-Install **meshvenn_sketch-0.1.0.zip** through Blender's **Preferences → Get
-Extensions → Install from Disk**, then enable **Meshvenn Sketch**. Its sidebar
+Install **meshvenn_sketch-0.1.0.zip** through Blender's **Preferences â†’ Get
+Extensions â†’ Install from Disk**, then enable **Meshvenn Sketch**. Its sidebar
 tab appears in both the 3D View and the Image Editor. This ZIP is separate from
 the Meshvenn reconstruction extension.
 

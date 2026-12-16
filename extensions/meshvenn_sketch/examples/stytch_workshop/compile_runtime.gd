@@ -26,6 +26,8 @@ func import_is_current(source: String) -> bool:
 func save_scene(resource: Resource, path: String, stamp: Dictionary) -> bool:
     if not require(resource is PackedScene,"Imported module scene is missing"):return false
     var node: Node3D = resource.instantiate()
+    if not embed_material_images(node):
+        node.free();return false
     node.scene_file_path=""
     own_children(node,node)
     for key in stamp:node.set_meta(key,stamp[key])
@@ -35,6 +37,31 @@ func save_scene(resource: Resource, path: String, stamp: Dictionary) -> bool:
     if not require(ResourceSaver.save(compiled,path,ResourceSaver.FLAG_BUNDLE_RESOURCES|ResourceSaver.FLAG_COMPRESS)==OK,"Could not save native module scene"):
         node.free();return false
     node.free()
+    return true
+
+# Imported GLB textures may retain binary-scene external resource references.
+# Material images are explicitly embedded as ImageTexture before source-free save.
+# Geometry, skin, normals and the original source images are never rewritten.
+func embed_material_images(node: Node) -> bool:
+    if node is MeshInstance3D and node.mesh!=null:
+        var mesh: ArrayMesh = node.mesh.duplicate()
+        for surface in mesh.get_surface_count():
+            var original: Material = node.get_active_material(surface)
+            if original==null:continue
+            var material: Material = original.duplicate(true)
+            for property in material.get_property_list():
+                if property["type"]!=TYPE_OBJECT:continue
+                var value = material.get(property["name"])
+                if value is Texture2D:
+                    var image: Image = value.get_image()
+                    if not require(image!=null and not image.is_empty(),"Material texture has no readable pixels"):return false
+                    if image.is_compressed() and not require(image.decompress()==OK,"Material texture cannot be decompressed"):return false
+                    material.set(property["name"],ImageTexture.create_from_image(image))
+            mesh.surface_set_material(surface,material)
+            node.set_surface_override_material(surface,null)
+        node.mesh=mesh
+    for child in node.get_children():
+        if not embed_material_images(child):return false
     return true
 
 func own_children(node: Node, owner: Node):

@@ -1,0 +1,92 @@
+name: ImageGen module reconstruction
+
+on:
+  pull_request:
+    paths:
+      - 'extensions/meshvenn_sketch/**'
+      - 'scripts/*imagegen*'
+      - 'scripts/*workshop_godot.py'
+      - 'example/v2/modules/StytchImagegenHarvestV1/**'
+      - 'core/**'
+      - 'lib/meshvenn_engine/**'
+      - 'native/**'
+      - '.github/workflows/imagegen-module.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/meshvenn_sketch/**'
+      - 'scripts/*imagegen*'
+      - 'scripts/*workshop_godot.py'
+      - 'example/v2/modules/StytchImagegenHarvestV1/**'
+      - 'core/**'
+      - 'lib/meshvenn_engine/**'
+      - 'native/**'
+      - '.github/workflows/imagegen-module.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: imagegen-module-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reconstruct:
+    name: Frozen images to articulated textured module
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image authoring dependency
+        run: python -m pip install "Pillow>=11,<14"
+      - name: Check immutable delivery and negative receipts
+        run: python -m unittest discover -s extensions/meshvenn_sketch/tests -p test_imagegen_pack.py -v
+      - name: Build current native engine
+        run: |
+          cmake -S native -B build/native -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build/native --config Release --parallel 2
+          cmake --install build/native --prefix "${RUNNER_TEMP}/imagegen-native"
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: .blender
+          key: blender-linux-x64-5.2.1
+      - name: Download Blender
+        if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .blender
+          curl --fail --show-error --location --retry 5 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            --output "${RUNNER_TEMP}/blender-imagegen.tar.xz" \
+            https://download.blender.org/release/Blender5.2/blender-5.2.1-linux-x64.tar.xz
+          tar -xJf "${RUNNER_TEMP}/blender-imagegen.tar.xz" -C .blender --strip-components=1
+      - uses: actions/cache@v4
+        id: godot
+        with:
+          path: .godot-bin
+          key: godot-linux-x64-4.7.1
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --show-error --location --retry 5 --retry-all-errors \
+            --output "${RUNNER_TEMP}/godot-imagegen.zip" \
+            https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          python -m zipfile -e "${RUNNER_TEMP}/godot-imagegen.zip" .godot-bin
+          chmod +x .godot-bin/Godot_v4.7.1-stable_linux.x86_64
+      - name: Reconstruct, articulate, compile, render and re-export the actual module
+        run: |
+          python scripts/qualify_imagegen_module.py --blender .blender/blender \
+            --godot .godot-bin/Godot_v4.7.1-stable_linux.x86_64 \
+            --native-library "${RUNNER_TEMP}/imagegen-native/libbpt_core.so" \
+            --output "${RUNNER_TEMP}/imagegen-qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stytch-imagegen-harvest-qualification
+          path: ${{ runner.temp }}/imagegen-qualification/
+          if-no-files-found: warn
