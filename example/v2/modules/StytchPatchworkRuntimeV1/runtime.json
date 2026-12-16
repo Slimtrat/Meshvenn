@@ -20,7 +20,7 @@
   },
   "applicator": {
     "file": "helpers/patchwork_torso_runtime.gd",
-    "sha256": "0503a71e6756c7aa56ee13e5538726a6c8deb90ff4ab4a689ed82657b2ca02cb"
+    "sha256": "63021e2ff70824966cce47ef6b513de4d51f4fb3918faffbe600a91dcd5ba940"
   },
   "uv2_contract": {
     "layout_id": "meshvenn-torso-front-serial-v1",

@@ -25,11 +25,12 @@ func _find_torso(node: Node) -> MeshInstance3D:
         var result: MeshInstance3D=_find_torso(child)
         if result!=null:return result
     return null
-func _actor() -> Node3D:
+func _actor(attach: bool=true) -> Node3D:
     var scene=ResourceLoader.load(base_path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE)
     if not scene is PackedScene:return null
     var actor: Node3D=scene.instantiate()
-    root.add_child(actor);actors.append(actor)
+    if attach:root.add_child(actor)
+    actors.append(actor)
     return actor
 func _mesh_fingerprint(torso: MeshInstance3D) -> String:
     var source: Array=[]
@@ -38,6 +39,10 @@ func _mesh_fingerprint(torso: MeshInstance3D) -> String:
     var skeleton: Skeleton3D=torso.get_node(torso.skeleton)
     for bone in skeleton.get_bone_count():source.append([skeleton.get_bone_name(bone),skeleton.get_bone_parent(bone),skeleton.get_bone_rest(bone)])
     return Runtime._hash(var_to_bytes(source))
+func _scene_owners(node: Node) -> Array:
+    var result: Array=[{"node":node,"owner":node.owner}]
+    for child in node.get_children():result.append_array(_scene_owners(child))
+    return result
 func _copy_mesh_without_good_uv(torso: MeshInstance3D,missing: bool) -> ArrayMesh:
     var mesh:=ArrayMesh.new()
     for surface in torso.mesh.get_surface_count():
@@ -48,6 +53,97 @@ func _copy_mesh_without_good_uv(torso: MeshInstance3D,missing: bool) -> ArrayMes
             uv.fill(Vector2.ZERO);arrays[Mesh.ARRAY_TEX_UV2]=uv
         mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
     return mesh
+
+func _verify_detached_lifecycle() -> bool:
+    var actor: Node3D=_actor(false)
+    if not _check(actor!=null and not actor.is_inside_tree(),"real runtime base instantiated without SceneTree insertion"):return false
+    var torso: MeshInstance3D=_find_torso(actor)
+    if not _check(torso!=null,"detached native torso found"):return false
+    var skeleton: Skeleton3D=torso.get_node(torso.skeleton)
+    var fingerprint: String=_mesh_fingerprint(torso)
+    var initial: Material=StandardMaterial3D.new();torso.set_surface_override_material(0,initial)
+    var controller=Runtime.new()
+    var installed: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",42)
+    if not _check(installed["ok"],"apply succeeds before SceneTree insertion: "+str(installed.get("error",""))):return false
+    var material: ShaderMaterial=installed["material"]
+    var base_texture: Texture2D=material.get_shader_parameter("base_texture")
+    var wear_texture: Texture2D=material.get_shader_parameter("wear_texture")
+    var numbered: Dictionary=controller.update_generation_number(43)
+    if not _check(numbered["ok"] and numbered["material"]==material and numbered["receipt"]["serial_text"]=="#0043" and numbered["receipt"]["selection_sha256"]==installed["receipt"]["selection_sha256"],"detached generation update preserves material and appearance"):return false
+    var badge: Texture2D=material.get_shader_parameter("badge_texture")
+    var worn: Dictionary=controller.update_damage_visual(.75)
+    if not _check(worn["ok"] and worn["material"]==material and material.get_shader_parameter("base_texture")==base_texture and material.get_shader_parameter("wear_texture")==wear_texture and material.get_shader_parameter("badge_texture")==badge and float(material.get_shader_parameter("damage_visual"))==.75,"detached wear update preserves exact textures and badge"):return false
+    controller.release()
+    if not _check(not actor.is_inside_tree() and torso.get_surface_override_material(0)==initial and not torso.has_meta(Runtime.OWNER_META) and _mesh_fingerprint(torso)==fingerprint,"detached release restores material without tree entry or mesh/skin/rest changes"):return false
+    var local_frame: Dictionary=Runtime._owner_local_frame(actor,skeleton)
+    if not _check(local_frame["ok"],"detached owner-local skeleton frame composed"):return false
+    if not _check(Runtime._owner_local_frame(skeleton,skeleton)["frame"]==Transform3D.IDENTITY,"Skeleton3D may itself be the reference owner"):return false
+    var outer:=Node3D.new();outer.name="TransformOuter"
+    outer.position=Vector3(2.4,-1.7,3.8);outer.rotation=Vector3(.3,-.4,.15);outer.scale=Vector3(1.7,.65,1.2)
+    var inner:=Node3D.new();inner.name="TransformInner"
+    inner.position=Vector3(-.8,2.1,-.4);inner.rotation=Vector3(-.2,.35,-.3);inner.scale=Vector3(.75,1.4,.85)
+    root.add_child(outer);actors.append(outer);outer.add_child(inner)
+    actor.position=Vector3(3,-.5,1.4);actor.rotation=Vector3(.1,-.23,.17);actor.scale=Vector3(.9,1.05,1.2)
+    inner.add_child(actor)
+    var attached_frame: Dictionary=Runtime._owner_local_frame(actor,skeleton)
+    if not _check(attached_frame["ok"] and attached_frame["frame"]==local_frame["frame"],"owner-local frame is unchanged under two rotated nonuniformly scaled ancestors"):return false
+    # Only this attached test reads world transforms; the production helper never does.
+    var previous_formula: Transform3D=actor.global_transform.affine_inverse()*skeleton.global_transform
+    if not _check(attached_frame["frame"].is_equal_approx(previous_formula),"attached local composition matches former global inverse formula"):return false
+    var attached: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",43,.75)
+    if not _check(attached["ok"] and attached["receipt"]["selection_sha256"]==installed["receipt"]["selection_sha256"] and attached["receipt"]["uv2_qualification"]["max_uv_error"]==installed["receipt"]["uv2_qualification"]["max_uv_error"],"same avatar validates after attachment without source-frame drift"):return false
+    var attached_badge: Dictionary=controller.update_generation_number(44)
+    var attached_wear: Dictionary=controller.update_damage_visual(1.)
+    if not _check(attached_badge["ok"] and attached_wear["ok"] and attached_badge["material"]==attached["material"] and attached_wear["material"]==attached["material"],"attached badge and wear updates retain the installed material"):return false
+    controller.release()
+    if not _check(torso.get_surface_override_material(0)==initial and _mesh_fingerprint(torso)==fingerprint,"attached release preserves exact original arrays and material"):return false
+    # The owner's own world-inheritance policy is excluded from the reference frame.
+    actor.top_level=true
+    var owner_top: Dictionary=Runtime.validate_body_uv2(actor,torso,wrapper["uv2_contract"])
+    actor.top_level=false
+    if not _check(owner_top["ok"],"owner itself may be top_level because its transform is excluded"):return false
+    inner.remove_child(actor)
+    var harness:=Node3D.new();harness.name="DetachedOwnershipHarness";actors.append(harness);harness.add_child(actor)
+    var donor: Node3D=_actor(false);harness.add_child(donor)
+    var external: Skeleton3D=_find_torso(donor).get_node(_find_torso(donor).skeleton)
+    var saved_skeleton: NodePath=torso.skeleton
+    torso.skeleton=torso.get_path_to(external)
+    if not _check(not torso.skeleton.is_absolute() and torso.get_node_or_null(torso.skeleton)==external and external.get_bone_count()==18 and not actor.is_ancestor_of(external),"relative NodePath resolves a real eighteen-bone Skeleton3D outside owner"):return false
+    for attached_negative in [false,true]:
+        if attached_negative:root.add_child(harness)
+        var rejected: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",44)
+        if not _check(not rejected["ok"] and rejected["error"]=="Native Skeleton3D lies outside avatar owner" and torso.get_surface_override_material(0)==initial and not torso.has_meta(Runtime.OWNER_META),"external Skeleton3D rejected before frame calculation, material intact; attached="+str(attached_negative)):return false
+    torso.skeleton=saved_skeleton
+    root.remove_child(harness)
+    if not _check(_mesh_fingerprint(torso)==fingerprint,"external-skeleton rejection leaves actual mesh, Skin and native rests intact"):return false
+    skeleton.top_level=true
+    var top_rejected: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",44)
+    skeleton.top_level=false
+    if not _check(not top_rejected["ok"] and top_rejected["error"].contains("top_level") and torso.get_surface_override_material(0)==initial,"top_level skeleton below owner is refused cleanly"):return false
+    torso.top_level=true
+    var torso_top: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",44)
+    torso.top_level=false
+    if not _check(not torso_top["ok"] and torso_top["error"].contains("top_level") and torso.get_surface_override_material(0)==initial,"top_level torso below owner is refused cleanly"):return false
+    for scaled_node in [skeleton,torso]:
+        scaled_node.set_disable_scale(true)
+        var scale_rejected: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",44)
+        scaled_node.set_disable_scale(false)
+        if not _check(not scale_rejected["ok"] and scale_rejected["error"].contains("disabled scale inheritance") and torso.get_surface_override_material(0)==initial,"disabled scale inheritance below owner is refused cleanly"):return false
+    var parent: Node=skeleton.get_parent();var original_index: int=skeleton.get_index()
+    var owners: Array=_scene_owners(skeleton)
+    # This fixture temporarily reparents a PackedScene subtree. Clear its scene
+    # ownership first, and restore it only after the original hierarchy is back.
+    for entry in owners:entry["node"].owner=null
+    var breaker:=Node.new();breaker.name="NonSpatialBreak"
+    parent.remove_child(skeleton);parent.add_child(breaker);breaker.add_child(skeleton)
+    var broken: Dictionary=controller.apply_generation(actor,torso,wrapper["uv2_contract"],bundle,"stytch",44)
+    breaker.remove_child(skeleton);parent.remove_child(breaker);breaker.free();parent.add_child(skeleton);parent.move_child(skeleton,original_index)
+    for entry in owners:entry["node"].owner=entry["owner"]
+    for entry in owners:
+        if not _check(entry["node"].owner==entry["owner"],"temporary nonspatial fixture restores PackedScene ownership"):return false
+    if not _check(not broken["ok"] and broken["error"].contains("non-Node3D") and torso.get_surface_override_material(0)==initial and _mesh_fingerprint(torso)==fingerprint,"non-Node3D inheritance break is refused without mutations"):return false
+    controller.release()
+    return true
 
 func _verify() -> bool:
     if not _check(mode in ["raw","pck"],"explicit raw/PCK qualification mode"):return false
@@ -99,6 +195,7 @@ func _verify() -> bool:
     var int_seed: Dictionary=Runtime.prepare_appearance(catalog,42,42)["appearance"]
     var str_seed: Dictionary=Runtime.prepare_appearance(catalog,"42",42)["appearance"]
     if not _check(int_seed["selection_sha256"]!=str_seed["selection_sha256"],"integer and string seeds remain distinct"):return false
+    if not _verify_detached_lifecycle():return false
     var first: Node3D=_actor();var second: Node3D=_actor()
     if not _check(first!=null and second!=null,"actual compiled GLB PackedScene instantiated twice"):return false
     var torso: MeshInstance3D=_find_torso(first);var peer: MeshInstance3D=_find_torso(second)

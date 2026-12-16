@@ -56,6 +56,8 @@ controller.update_damage_visual(0.5)     # cosmetic wear only
 controller.release()
 ```
 
+Application and UV2 validation accept an imported actor before it enters the SceneTree, as well as an actor already attached to the game. The validation frame is the explicit avatar owner, composed from local transforms beneath that owner. Translated, rotated or scaled ancestors outside the owner do not affect this reference frame. The torso and its resolved Skeleton must belong to that same owner; an external Skeleton or unsupported transform inheritance is rejected. No temporary SceneTree attachment is required.
+
 Keep the controller and texture bundle alive while this appearance is active. `release()` restores the original material overrides and clears the applicator's owned state; the game still owns the character node and imported resources. Check each returned `ok` result in production code.
 
 The supplied UV2 contract is exactly `runtime.uv2_contract`, copied from the frozen base manifest. It declares `TEXCOORD_1`, the torso front serial rectangle (0.16 × 0.054 m), glTF rest-space mapping and `(2,2)` outside-mask UVs. UV2 mask seams duplicate 124 torso vertices. Geometry, UV0, normals, joints, weights and triangle topology remain bit-identical **at every triangle corner**; original buffer bytes remain an unchanged prefix. Vertex IDs/counts are therefore intentionally not a compatibility oracle. The original skeleton rests, inverse binds, scale and eighteen native bone names remain unchanged from 47BC through B289. There is no 58BB rig compatibility claim and no second normalization step.

@@ -156,12 +156,32 @@ static func create_badge(generation_number) -> Dictionary:
     var texture:=ImageTexture.create_from_image(image)
     return {"ok":true,"texture":texture,"record":{"generation_number":generation_number,"serial_text":text,"width":width,"height":height,"pixel_sha256_rgba8":_hash(image.get_data()),"typography":"procedural-5x7-monospace","opaque":true,"generated_at_runtime":true}}
 
+static func _owner_local_frame(avatar_root: Node3D,node: Node3D) -> Dictionary:
+    # Local ancestry works both before and after SceneTree insertion. The owner
+    # transform is deliberately excluded, just as rootGlobal^-1 * nodeGlobal.
+    if node!=avatar_root and not avatar_root.is_ancestor_of(node):return _fail("Imported node lies outside avatar owner")
+    var frame:=Transform3D.IDENTITY
+    var current: Node=node
+    while current!=avatar_root:
+        if not current is Node3D:return _fail("Owner-local inheritance interrupted by a non-Node3D parent")
+        if current.top_level:return _fail("Owner-local inheritance interrupted by top_level")
+        if current.is_scale_disabled():return _fail("Owner-local inheritance interrupted by disabled scale inheritance")
+        frame=current.transform*frame
+        current=current.get_parent()
+    return {"ok":true,"frame":frame}
+
 static func validate_body_uv2(avatar_root: Node3D,torso: MeshInstance3D,contract: Dictionary) -> Dictionary:
     if not is_instance_valid(avatar_root) or not is_instance_valid(torso) or not avatar_root.is_ancestor_of(torso) or torso.mesh==null or torso.skin==null:return _fail("Actual imported torso and its avatar root/skin required")
     if contract.get("layout_id")!="meshvenn-torso-front-serial-v1" or contract.get("node_name")!=str(torso.name) or contract.get("coordinate_space")!="glTF-skinned-world-rest" or contract.get("v_origin")!="top" or contract.get("normalization")!="inherit-once":return _fail("Qualified UV2 projection contract required")
     var skeleton=torso.get_node_or_null(torso.skeleton)
-    if not skeleton is Skeleton3D or skeleton.get_bone_count()!=18 or torso.skin.get_bind_count()!=18:return _fail("Original eighteen-joint native skin required")
-    var frame: Transform3D=avatar_root.global_transform.affine_inverse()*skeleton.global_transform
+    if not skeleton is Skeleton3D:return _fail("Original eighteen-joint native skin required")
+    if skeleton!=avatar_root and not avatar_root.is_ancestor_of(skeleton):return _fail("Native Skeleton3D lies outside avatar owner")
+    if skeleton.get_bone_count()!=18 or torso.skin.get_bind_count()!=18:return _fail("Original eighteen-joint native skin required")
+    var skeleton_frame: Dictionary=_owner_local_frame(avatar_root,skeleton)
+    if not skeleton_frame["ok"]:return skeleton_frame
+    var torso_frame: Dictionary=_owner_local_frame(avatar_root,torso)
+    if not torso_frame["ok"]:return torso_frame
+    var frame: Transform3D=skeleton_frame["frame"]
     var palette: Array=[]
     for bind in torso.skin.get_bind_count():
         var name: String=str(torso.skin.get_bind_name(bind));var bone: int=skeleton.find_bone(name) if not name.is_empty() else torso.skin.get_bind_bone(bind)
@@ -205,7 +225,7 @@ static func validate_body_uv2(avatar_root: Node3D,torso: MeshInstance3D,contract
             else:masked+=1
         count+=vertices.size()
     if count!=int(contract.get("runtime_vertices")) or front!=int(contract.get("front_triangles")) or masked!=int(contract.get("masked_triangles")) or not coverage:return _fail("Qualified native torso counts or actual chest coverage changed")
-    return {"ok":true,"vertices":count,"front_triangles":front,"masked_triangles":masked,"max_uv_error":maximum_error,"actual_chest_covered":coverage,"max_weight_sum_error":max_weight_sum_error,"projection":"CPU diagnostic with normalized imported UNORM weights only; actual mesh/Skin arrays unchanged"}
+    return {"ok":true,"vertices":count,"front_triangles":front,"masked_triangles":masked,"max_uv_error":maximum_error,"actual_chest_covered":coverage,"frame_route":"composed-owner-local-transforms","scene_tree_required":false,"max_weight_sum_error":max_weight_sum_error,"projection":"CPU diagnostic with normalized imported UNORM weights only; actual mesh/Skin arrays unchanged"}
 
 func apply_generation(avatar_root: Node3D,torso: MeshInstance3D,uv2_contract: Dictionary,catalog_bundle: Dictionary,body_seed,generation_number,damage_visual=0) -> Dictionary:
     if not catalog_bundle.get("ok",false):return _fail("Load the explicit runtime catalogue first")
