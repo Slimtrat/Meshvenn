@@ -63,7 +63,7 @@ def render(name,category,back=False):
     scene.render.filepath=str(output/(name+'.png'));bpy.ops.render.render(write_still=True)
 
 
-if manifest['pack_id']=='stytch-gameplay-v1':
+if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1'):
     for definition in manifest['modules']:render(definition['id'],definition['id'])
     for obj,definition in modules.items():
         loadout(definition['id'])
@@ -78,10 +78,11 @@ if manifest['pack_id']=='stytch-gameplay-v1':
         floor.location.z=minimum.z-.01
         scene.render.filepath=str(output/(definition['id']+'-detail.png'));bpy.ops.render.render(write_still=True)
     camera_data.ortho_scale=2.75;floor.location.z=.1
+if manifest['pack_id']=='stytch-body-v1':render('native','native')
 render('equipment','equipment');render('replacements','replacement');render('accessories','accessory')
 render('accessories-back','accessory',back=True);render('complete','complete')
 for current in rigs:
     for name,angle in (('forearm.L',.95),('forearm.R',-.7),('thigh.R',-.45),('shin.R',1.15)):
         bone=current.pose.bones[name];bone.rotation_mode='XYZ';bone.rotation_euler.x=angle
 bpy.context.view_layer.update();render('articulated','complete')
-print('WORKSHOP RENDER PASS:',22 if manifest['pack_id']=='stytch-gameplay-v1' else 6,'reimported module/loadout views, including articulation.')
+print('WORKSHOP RENDER PASS:',len(manifest['modules'])*2+6+int(manifest['pack_id']=='stytch-body-v1') if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1') else 6,'reimported module/loadout views, including articulation.')

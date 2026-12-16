@@ -22,6 +22,8 @@ def prepare(pack,output):
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_smoke.gd',output/'check.gd')
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_runtime.gd',output/'runtime_check.gd')
     shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_workshop_cache_smoke.gd',output/'cache_check.gd')
+    shutil.copy2(EXAMPLES/'godot_body_assembly.gd',output/'godot_body_assembly.gd')
+    shutil.copy2(ROOT/'extensions/meshvenn_sketch/tests/godot_body_assembly_smoke.gd',output/'body_assembly_check.gd')
     return output
 
 

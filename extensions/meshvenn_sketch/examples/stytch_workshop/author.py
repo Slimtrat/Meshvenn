@@ -75,9 +75,11 @@ def export_module(obj,rig,destination):
 def run(output,from_blend=None,catalog='workshop'):
     if output.exists():raise FileExistsError('Choose a fresh pack output directory')
     previous=json.loads((from_blend.parent/'pack.json').read_text()) if from_blend else None
-    pack_id=previous['pack_id'] if previous else ('stytch-gameplay-v1' if catalog=='gameplay' else 'stytch-workshop-v1')
-    if pack_id not in ('stytch-workshop-v1','stytch-gameplay-v1'):raise ValueError('Unsupported authored module catalog')
+    pack_id=previous['pack_id'] if previous else {'gameplay':'stytch-gameplay-v1','body':'stytch-body-v1','workshop':'stytch-workshop-v1'}[catalog]
+    if pack_id not in ('stytch-workshop-v1','stytch-gameplay-v1','stytch-body-v1'):raise ValueError('Unsupported authored module catalog')
     gameplay=pack_id=='stytch-gameplay-v1'
+    body=pack_id=='stytch-body-v1'
+    measured=gameplay or body
     if previous:
         target=previous['target'];profile=target['joint_profile'];spec=target
     else:
@@ -99,16 +101,19 @@ def run(output,from_blend=None,catalog='workshop'):
         from meshvenn_sketch.geometry import ViewFrame
         frame=ViewFrame(*native_frame(source))
         joints={b.name:tuple(source.matrix_world.inverted() @ rig.matrix_world @ b.head_local) for b in rig.data.bones}
-        if gameplay:
+        if body:
+            from body_designs import designs as selected_designs
+        elif gameplay:
             from gameplay_designs import designs as selected_designs
         else:selected_designs=designs
         modules=selected_designs(joints,frame);palette=materials()
         collection=bpy.data.collections.new('Stytch Workshop Modules');bpy.context.scene.collection.children.link(collection)
         objects=[create(module,source,rig,palette,collection) for module in modules]
-    count=8 if gameplay else 10
+    count=4 if body else (8 if gameplay else 10)
     if len(objects)!=count or len({m['id'] for m in modules})!=count:raise ValueError('Module catalog is incomplete or ambiguous')
-    if gameplay:
-        from gameplay_catalog import definitions
+    if measured:
+        if body:from body_catalog import definitions
+        else:from gameplay_catalog import definitions
         expected={d['id']:d for d in definitions()}
         if {m['id'] for m in modules}!=set(expected):raise ValueError('Gameplay catalog IDs changed')
         for module in modules:
@@ -130,7 +135,7 @@ def run(output,from_blend=None,catalog='workshop'):
             mount=glb.attachment(path,static,module,sockets.get(module['socket_id']))
             glb.module_metadata(static,{**metadata,'binding':mount})
             record['attachment']={'file':static.relative_to(output).as_posix(),'sha256':glb.digest(static),'binding':mount}
-        if gameplay:
+        if measured:
             from mathutils import Matrix
             worlds=glb.worlds(doc);skin=doc['skins'][0]
             inverse=[Matrix([v[i:i+4] for i in range(0,16,4)]).transposed() for v in glb.values(doc,data,skin['inverseBindMatrices'])]
@@ -162,7 +167,7 @@ def run(output,from_blend=None,catalog='workshop'):
     for item in bpy.context.selected_objects:item.select_set(False)
     bpy.context.view_layer.objects.active=None
     bpy.ops.wm.save_as_mainfile(filepath=str(output/'source.blend'))
-    if gameplay:
+    if measured:
         manifest['authoring_mode']='saved-mesh-reexport' if from_blend else 'procedural-generation'
         manifest['editable_source']={'file':'source.blend','sha256':glb.digest(output/'source.blend')}
         (output/'pack.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')
@@ -172,5 +177,5 @@ def run(output,from_blend=None,catalog='workshop'):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--from-blend',type=Path)
-    parser.add_argument('--catalog',choices=('workshop','gameplay'),default='workshop')
+    parser.add_argument('--catalog',choices=('workshop','gameplay','body'),default='workshop')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);run(args.output.resolve(),args.from_blend,args.catalog)

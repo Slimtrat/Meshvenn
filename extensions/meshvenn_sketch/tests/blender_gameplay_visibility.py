@@ -25,6 +25,12 @@ scene = bpy.context.scene
 for obj in scene.objects:
     obj.hide_render = True
 source = bpy.data.objects["MeshvennScan"]
+body_replacements = pack["pack_id"] == "stytch-body-v1"
+regions = {
+    region: bpy.data.objects["Doll_" + region.replace("-", "_")]
+    for region in ("body-core", "left-arm", "right-arm", "left-leg", "right-leg")
+}
+occluders = list(regions.values()) if body_replacements else [source]
 models = {
     json.loads(o["meshvenn_workshop_module"])["id"]: o
     for o in scene.objects
@@ -56,9 +62,9 @@ def flat(name, color):
 white, black = flat("Diagnostic module", (1, 1, 1)), flat(
     "Diagnostic occluder", (0, 0, 0)
 )
-for obj in [source, *models.values()]:
+for obj in [*occluders, *models.values()]:
     obj.data.materials.clear()
-    obj.data.materials.append(black if obj == source else white)
+    obj.data.materials.append(black if obj in occluders else white)
     for face in obj.data.polygons:
         face.material_index = 0
 world = bpy.data.worlds.new("Diagnostic black")
@@ -102,7 +108,13 @@ for definition in pack["modules"]:
         )
         counts = []
         for body_visible in (False, True):
-            source.hide_render = not body_visible
+            if body_replacements:
+                for region, mesh in regions.items():
+                    mesh.hide_render = (
+                        not body_visible or region == definition["replaces_region"]
+                    )
+            else:
+                source.hide_render = not body_visible
             image_path = (
                 a.output
                 / f"{definition['id']}-{index}-{'worn' if body_visible else 'alone'}.png"
@@ -141,6 +153,7 @@ report = dict(
     modules=results,
     passed=all(r["passed"] for r in results),
     synthetic_hidden_control=a.negative_control,
+    replaced_regions_hidden=body_replacements,
     scope="Six matched source/occluder masks; a visibility guard, not a beauty, clearance or all-pose penetration certificate",
 )
 ((a.output if a.negative_control else a.pack) / "visibility.json").write_text(

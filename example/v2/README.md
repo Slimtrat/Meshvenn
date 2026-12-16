@@ -259,3 +259,5 @@ the final reimported GLB with SHA/run/attempt, separating modular 64 evidence fr
 geometry 128 and the folded legacy output. Automatic write-enabled publishing
 uses only trusted main-branch code after integration; the initial PR exposes
 summary and attempt-suffixed benchmark/preview artifacts.
+
+- [Whole-limb Stytch replacements](modules/StytchBodyV1/README.md): four articulated arms/legs with actual install/remove visibility; distinct from utility accessories.

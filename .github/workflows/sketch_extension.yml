@@ -7,10 +7,12 @@ on:
       - 'scripts/build_meshvenn_sketch.py'
       - 'scripts/build_stytch_workshop_pack.py'
       - 'scripts/build_stytch_gameplay_pack.py'
+      - 'scripts/build_stytch_body_pack.py'
       - 'scripts/prepare_workshop_godot.py'
       - 'scripts/run_workshop_godot.py'
       - 'example/v2/modules/StytchWorkshopV1/**'
       - 'example/v2/modules/StytchGameplayV1/**'
+      - 'example/v2/modules/StytchBodyV1/**'
       - 'blender_manifest.toml'
       - '.github/workflows/sketch_extension.yml'
   push:
@@ -20,10 +22,12 @@ on:
       - 'scripts/build_meshvenn_sketch.py'
       - 'scripts/build_stytch_workshop_pack.py'
       - 'scripts/build_stytch_gameplay_pack.py'
+      - 'scripts/build_stytch_body_pack.py'
       - 'scripts/prepare_workshop_godot.py'
       - 'scripts/run_workshop_godot.py'
       - 'example/v2/modules/StytchWorkshopV1/**'
       - 'example/v2/modules/StytchGameplayV1/**'
+      - 'example/v2/modules/StytchBodyV1/**'
       - 'blender_manifest.toml'
       - '.github/workflows/sketch_extension.yml'
   workflow_dispatch:
@@ -107,6 +111,10 @@ jobs:
             fixture: StytchWorkshopV1
             resolution: 800
             samples: 48
+          - catalog: body
+            fixture: StytchBodyV1
+            resolution: 512
+            samples: 16
           - catalog: gameplay
             fixture: StytchGameplayV1
             resolution: 512
@@ -148,10 +156,10 @@ jobs:
           .blender/blender --background --factory-startup --python-exit-code 1 \
             --python extensions/meshvenn_sketch/tests/blender_workshop_smoke.py -- \
             --pack "${RUNNER_TEMP}/workshop-pack" --compare-pack example/v2/modules/${{ matrix.fixture }}
-          if [ "${{ matrix.catalog }}" = gameplay ]; then
+          if [ "${{ matrix.catalog }}" != workshop ]; then
             .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
               --python extensions/meshvenn_sketch/tests/blender_gameplay_visibility.py -- \
-              --pack example/v2/modules/StytchGameplayV1 --output "${RUNNER_TEMP}/visibility-committed"
+              --pack example/v2/modules/${{ matrix.fixture }} --output "${RUNNER_TEMP}/visibility-committed"
             .blender/blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
               --python extensions/meshvenn_sketch/tests/blender_gameplay_visibility.py -- \
               --pack "${RUNNER_TEMP}/workshop-pack" --output "${RUNNER_TEMP}/visibility-regenerated"
@@ -181,13 +189,16 @@ jobs:
             https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
           python -m zipfile -e "${RUNNER_TEMP}/godot-workshop.zip" .godot-bin
           chmod +x .godot-bin/Godot_v4.7.1-stable_linux.x86_64
-      - name: Import all sixteen GLBs and bind on the existing native skeleton
+      - name: Import the catalogue and exercise native binding and source-free assembly
         shell: bash
         run: |
           set -euo pipefail
           python scripts/run_workshop_godot.py --godot .godot-bin/Godot_v4.7.1-stable_linux.x86_64 \
             --pack "${RUNNER_TEMP}/workshop-pack" --output "${RUNNER_TEMP}/workshop-godot"
-          if [ "${{ matrix.catalog }}" = gameplay ]; then
+          if [ "${{ matrix.catalog }}" = body ]; then
+            python scripts/build_stytch_body_pack.py --pack "${RUNNER_TEMP}/workshop-pack" --output dist/stytch-body-modules-v1.zip
+            python scripts/build_stytch_body_pack.py --pack "${RUNNER_TEMP}/workshop-pack" --with-starter --output dist/stytch-body-starter-v1.zip
+          elif [ "${{ matrix.catalog }}" = gameplay ]; then
             python scripts/build_stytch_gameplay_pack.py --pack "${RUNNER_TEMP}/workshop-pack" --output dist/stytch-gameplay-modules-v1.zip
             python scripts/build_stytch_gameplay_pack.py --pack "${RUNNER_TEMP}/workshop-pack" --with-chamber --output dist/stytch-gameplay-starter-v1.zip
           else
