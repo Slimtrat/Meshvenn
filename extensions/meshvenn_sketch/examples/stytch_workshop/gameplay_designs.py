@@ -6,7 +6,7 @@ from geometry import Model
 from gameplay_catalog import definitions
 
 
-def shell(model, center, radii, bone, material, *, rear=False):
+def shell(model, center, radii, bone, material, *, rear=False, cross_power=1.0):
     """Closed curved metal sheet, including a real inner surface and edge walls."""
     vertices = []
     faces = []
@@ -19,9 +19,17 @@ def shell(model, center, radii, bone, material, *, rear=False):
                 phi = math.radians(-72 + 144 * j / cols)
                 vertices.append(
                     (
-                        center[0] + rx * math.sin(phi) * math.cos(theta),
+                        center[0]
+                        + rx
+                        * math.copysign(
+                            abs(math.sin(phi)) ** cross_power, math.sin(phi)
+                        )
+                        * math.cos(theta),
                         center[1]
-                        + (1 if rear else -1) * ry * math.cos(phi) * math.cos(theta),
+                        + (1 if rear else -1)
+                        * ry
+                        * math.cos(phi) ** cross_power
+                        * math.cos(theta),
                         center[2] + rz * math.sin(theta),
                     )
                 )
@@ -89,7 +97,9 @@ def designs(joints, frame):
         foot = Vector(joints["foot." + side])
         bone = "foot." + side
         center_x = foot.x + (1.25 if side == "L" else -1.1)
-        shell(model, (center_x, -7.2, 5.2), (width, length, 8.3), bone, 0)
+        shell(
+            model, (center_x, -7.7, 5.2), (width, length, 8.3), bone, 0, cross_power=0.5
+        )
         for y in (-10, -4):
             model.sweep(
                 (

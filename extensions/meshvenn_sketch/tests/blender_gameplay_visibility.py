@@ -39,6 +39,7 @@ if a.negative_control:
     for vertex in hidden.data.vertices:
         vertex.co = center + (vertex.co - old_center) * 0.01
     hidden.data.update()
+    bpy.context.view_layer.update()
 
 
 def flat(name, color):
