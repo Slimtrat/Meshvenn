@@ -1,4 +1,4 @@
-"""Author/re-export explicit socket module catalogues without engine imports."""
+"""Author/re-export module catalogues; V3 opts into the trusted engine facade."""
 import argparse
 import hashlib
 import json

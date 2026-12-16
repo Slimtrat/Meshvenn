@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-body-v3",
+  "authoring_revision": "00673f2465f62a13e601a6e25132a18d55201ba0",
+  "module_geometry_and_materials": {
+    "origin": "Original MeshVenn native surface extraction from drawn V3 profiles",
+    "external_image_inputs": [],
+    "license": "GPL-3.0-or-later"
+  },
+  "reference_character": {
+    "sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+    "source_sha256": "cfb09d64305b4cb15e817c3c3e9caa8bc12a2c34dbe2bb40f90556acd92d7267",
+    "publication_authorization": "Previously authorized public complete-doll source; no consumer standalone/broadcast grant inferred"
+  },
+  "editable_source": {
+    "file": "source.blend",
+    "sha256": "d97dcea292de5a252162c3755e2f7ac8659aeb75cfe9fa548f7599963a40a9bc"
+  },
+  "consumer_admission": false,
+  "consumer_distribution_review": "pending",
+  "visual_acceptance": false,
+  "physical_contact_qualified": false,
+  "engine_generation": {
+    "file": "engine-generation.json",
+    "sha256": "404def185dc8aa6e1e5b67177e538aa5be594bfc3bc6a8052f0e550adc1b0d08"
+  },
+  "assets": {
+    "salvage-arm-l-v3": {
+      "skinned": "2d91507408474ac6f21f8f363d48c574bc0e470cca3853ac01e0fb7d5789b7eb",
+      "runtime_scene": "b76936d5aadb885110720a995483b7bdc4bc306cc2737d74efba535c53d447af"
+    },
+    "impact-arm-r-v3": {
+      "skinned": "92281e917b1c840176fbca42961f25bc3c41d4a4c84c1f144debac99aa2b56fa",
+      "runtime_scene": "77f96469088bb42e4134fcd1f4eb7c3b7c99e519bf0564cfeacabffcf5f6a547"
+    },
+    "trail-leg-l-v3": {
+      "skinned": "2b9eba6e7807d95db9d527a95365a341ed2a6a696cd47668380fc3dde1570188",
+      "runtime_scene": "140bb31a070403c2d1b2814ee64a83b24d4b163442e5e7480398067de5368912"
+    },
+    "anchor-leg-r-v3": {
+      "skinned": "4261ff6b274713dbd3894568122576f2b4ef95d5c98b23051a19a0cfd1d21c4e",
+      "runtime_scene": "166bc6795217279462dd8093d465921533dc947dbbd954cfb454f2ee4829c7e6"
+    }
+  }
+}

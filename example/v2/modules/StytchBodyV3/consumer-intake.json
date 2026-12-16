@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "pack_id": "stytch-body-v3",
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "primary_route": "Whole native-chain skin on the original eighteen-joint skeleton; not a rigid socket attachment",
+  "install": "Hide exactly replaces_region once, retain original mesh/materials and its native presence",
+  "remove": "Reveal the original native state only if currently present; never heal or regrow an absent limb",
+  "normalization": "inherit-once",
+  "consumer_catalogue_activated": false,
+  "gameplay_rules": null,
+  "mass_or_collision_override": null,
+  "modules": [
+    {
+      "id": "salvage-arm-l-v3",
+      "label": "Bras pince Bourgeon",
+      "category": "replacement",
+      "family": "body",
+      "parent_joint": "upper_arm.L",
+      "owner_region": "left-arm",
+      "replaces_region": "left-arm",
+      "socket_id": null,
+      "consumer_mount": null,
+      "native_chain": [
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L"
+      ],
+      "compatibility": {
+        "exclusive_region": "left-arm",
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "design_intent": {
+        "implemented_gameplay": false
+      },
+      "style_profile": "drawn-workshop-v3",
+      "skinned": {
+        "file": "skinned/salvage-arm-l-v3.glb",
+        "sha256": "2d91507408474ac6f21f8f363d48c574bc0e470cca3853ac01e0fb7d5789b7eb",
+        "binding": "reuse-native-skin-by-name",
+        "deform_bones": [
+          "forearm.L",
+          "hand.L",
+          "upper_arm.L"
+        ]
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          0.13750037550926208,
+          1.2491954565048218,
+          -0.049117300659418106
+        ],
+        "bounds_max_m": [
+          0.9945745468139648,
+          1.4209586381912231,
+          0.05341460183262825
+        ],
+        "dimensions_m": [
+          0.8570741713047028,
+          0.17176318168640137,
+          0.10253190249204636
+        ],
+        "triangles": 7524,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "runtime_scene": {
+        "file": "runtime/salvage-arm-l-v3.scn",
+        "sha256": "b76936d5aadb885110720a995483b7bdc4bc306cc2737d74efba535c53d447af",
+        "source_sha256": "2d91507408474ac6f21f8f363d48c574bc0e470cca3853ac01e0fb7d5789b7eb",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "impact-arm-r-v3",
+      "label": "Bras maillet Tambour",
+      "category": "replacement",
+      "family": "body",
+      "parent_joint": "upper_arm.R",
+      "owner_region": "right-arm",
+      "replaces_region": "right-arm",
+      "socket_id": null,
+      "consumer_mount": null,
+      "native_chain": [
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R"
+      ],
+      "compatibility": {
+        "exclusive_region": "right-arm",
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "design_intent": {
+        "implemented_gameplay": false
+      },
+      "style_profile": "drawn-workshop-v3",
+      "skinned": {
+        "file": "skinned/impact-arm-r-v3.glb",
+        "sha256": "92281e917b1c840176fbca42961f25bc3c41d4a4c84c1f144debac99aa2b56fa",
+        "binding": "reuse-native-skin-by-name",
+        "deform_bones": [
+          "forearm.R",
+          "hand.R",
+          "upper_arm.R"
+        ]
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.893082857131958,
+          1.256388545036316,
+          -0.12935152649879456
+        ],
+        "bounds_max_m": [
+          -0.12468906491994858,
+          1.4013885259628296,
+          0.11970505118370056
+        ],
+        "dimensions_m": [
+          0.7683937922120094,
+          0.14499998092651367,
+          0.24905657768249512
+        ],
+        "triangles": 9284,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "runtime_scene": {
+        "file": "runtime/impact-arm-r-v3.scn",
+        "sha256": "77f96469088bb42e4134fcd1f4eb7c3b7c99e519bf0564cfeacabffcf5f6a547",
+        "source_sha256": "92281e917b1c840176fbca42961f25bc3c41d4a4c84c1f144debac99aa2b56fa",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "trail-leg-l-v3",
+      "label": "Jambe Bottine",
+      "category": "replacement",
+      "family": "body",
+      "parent_joint": "thigh.L",
+      "owner_region": "left-leg",
+      "replaces_region": "left-leg",
+      "socket_id": null,
+      "consumer_mount": null,
+      "native_chain": [
+        "thigh.L",
+        "shin.L",
+        "foot.L"
+      ],
+      "compatibility": {
+        "exclusive_region": "left-leg",
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "design_intent": {
+        "implemented_gameplay": false
+      },
+      "style_profile": "drawn-workshop-v3",
+      "skinned": {
+        "file": "skinned/trail-leg-l-v3.glb",
+        "sha256": "2b9eba6e7807d95db9d527a95365a341ed2a6a696cd47668380fc3dde1570188",
+        "binding": "reuse-native-skin-by-name",
+        "deform_bones": [
+          "foot.L",
+          "shin.L",
+          "thigh.L"
+        ]
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          0.050699010491371155,
+          0.011350113898515701,
+          -0.07544960826635361
+        ],
+        "bounds_max_m": [
+          0.2792434096336365,
+          0.8955625295639038,
+          0.2912501394748688
+        ],
+        "dimensions_m": [
+          0.22854439914226532,
+          0.8842124156653881,
+          0.3666997477412224
+        ],
+        "triangles": 7156,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "runtime_scene": {
+        "file": "runtime/trail-leg-l-v3.scn",
+        "sha256": "140bb31a070403c2d1b2814ee64a83b24d4b163442e5e7480398067de5368912",
+        "source_sha256": "2b9eba6e7807d95db9d527a95365a341ed2a6a696cd47668380fc3dde1570188",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    },
+    {
+      "id": "anchor-leg-r-v3",
+      "label": "Jambe Sabot",
+      "category": "replacement",
+      "family": "body",
+      "parent_joint": "thigh.R",
+      "owner_region": "right-leg",
+      "replaces_region": "right-leg",
+      "socket_id": null,
+      "consumer_mount": null,
+      "native_chain": [
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "compatibility": {
+        "exclusive_region": "right-leg",
+        "normalization": "inherit-once",
+        "physical_contact_qualified": false
+      },
+      "design_intent": {
+        "implemented_gameplay": false
+      },
+      "style_profile": "drawn-workshop-v3",
+      "skinned": {
+        "file": "skinned/anchor-leg-r-v3.glb",
+        "sha256": "4261ff6b274713dbd3894568122576f2b4ef95d5c98b23051a19a0cfd1d21c4e",
+        "binding": "reuse-native-skin-by-name",
+        "deform_bones": [
+          "foot.R",
+          "shin.R",
+          "thigh.R"
+        ]
+      },
+      "geometry": {
+        "frame": "normalized-gltf-world-rest",
+        "bounds_min_m": [
+          -0.28672555088996887,
+          0.01135002076625824,
+          -0.07567344605922699
+        ],
+        "bounds_max_m": [
+          -0.03135504573583603,
+          0.8958001732826233,
+          0.29077333211898804
+        ],
+        "dimensions_m": [
+          0.25537050515413284,
+          0.884450152516365,
+          0.366446778178215
+        ],
+        "triangles": 7484,
+        "primitives": 3,
+        "mass_kg": null,
+        "collision_shape": null
+      },
+      "runtime_scene": {
+        "file": "runtime/anchor-leg-r-v3.scn",
+        "sha256": "166bc6795217279462dd8093d465921533dc947dbbd954cfb454f2ee4829c7e6",
+        "source_sha256": "4261ff6b274713dbd3894568122576f2b4ef95d5c98b23051a19a0cfd1d21c4e",
+        "godot_version": "4.7.1-stable (official)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d97dcea292de5a252162c3755e2f7ac8659aeb75cfe9fa548f7599963a40a9bc",
+  "attachment_tolerance_m": 0.003,
+  "synthetic_control": false,
+  "modules": [
+    {
+      "id": "salvage-arm-l-v3",
+      "sha256": "2d91507408474ac6f21f8f363d48c574bc0e470cca3853ac01e0fb7d5789b7eb",
+      "components": 11,
+      "attached_components": 11,
+      "passed": true,
+      "unattached": []
+    },
+    {
+      "id": "impact-arm-r-v3",
+      "sha256": "92281e917b1c840176fbca42961f25bc3c41d4a4c84c1f144debac99aa2b56fa",
+      "components": 11,
+      "attached_components": 11,
+      "passed": true,
+      "unattached": []
+    },
+    {
+      "id": "trail-leg-l-v3",
+      "sha256": "2b9eba6e7807d95db9d527a95365a341ed2a6a696cd47668380fc3dde1570188",
+      "components": 11,
+      "attached_components": 11,
+      "passed": true,
+      "unattached": []
+    },
+    {
+      "id": "anchor-leg-r-v3",
+      "sha256": "4261ff6b274713dbd3894568122576f2b4ef95d5c98b23051a19a0cfd1d21c4e",
+      "components": 11,
+      "attached_components": 11,
+      "passed": true,
+      "unattached": []
+    }
+  ],
+  "passed": true,
+  "scope": "Closed-component intersection, containment or <=3mm proximity graph in the rest assembly; visual attachment only, no physics/contact/union-volume certificate"
+}

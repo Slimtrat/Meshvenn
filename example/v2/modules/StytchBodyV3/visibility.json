@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "min_best_visible_fraction": 0.6,
+  "source_sha256": "d97dcea292de5a252162c3755e2f7ac8659aeb75cfe9fa548f7599963a40a9bc",
+  "modules": [
+    {
+      "id": "salvage-arm-l-v3",
+      "sha256": "2d91507408474ac6f21f8f363d48c574bc0e470cca3853ac01e0fb7d5789b7eb",
+      "best_visible_fraction": 1.0,
+      "views": [
+        {
+          "view": 0,
+          "alone_pixels": 612,
+          "visible_pixels": 575,
+          "fraction": 0.9395424836601307
+        },
+        {
+          "view": 1,
+          "alone_pixels": 611,
+          "visible_pixels": 576,
+          "fraction": 0.9427168576104746
+        },
+        {
+          "view": 2,
+          "alone_pixels": 461,
+          "visible_pixels": 461,
+          "fraction": 1.0
+        },
+        {
+          "view": 3,
+          "alone_pixels": 469,
+          "visible_pixels": 358,
+          "fraction": 0.7633262260127932
+        },
+        {
+          "view": 4,
+          "alone_pixels": 467,
+          "visible_pixels": 467,
+          "fraction": 1.0
+        },
+        {
+          "view": 5,
+          "alone_pixels": 464,
+          "visible_pixels": 345,
+          "fraction": 0.7435344827586207
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "impact-arm-r-v3",
+      "sha256": "92281e917b1c840176fbca42961f25bc3c41d4a4c84c1f144debac99aa2b56fa",
+      "best_visible_fraction": 1.0,
+      "views": [
+        {
+          "view": 0,
+          "alone_pixels": 797,
+          "visible_pixels": 750,
+          "fraction": 0.9410288582183187
+        },
+        {
+          "view": 1,
+          "alone_pixels": 793,
+          "visible_pixels": 746,
+          "fraction": 0.9407313997477932
+        },
+        {
+          "view": 2,
+          "alone_pixels": 729,
+          "visible_pixels": 589,
+          "fraction": 0.8079561042524005
+        },
+        {
+          "view": 3,
+          "alone_pixels": 737,
+          "visible_pixels": 737,
+          "fraction": 1.0
+        },
+        {
+          "view": 4,
+          "alone_pixels": 734,
+          "visible_pixels": 584,
+          "fraction": 0.7956403269754768
+        },
+        {
+          "view": 5,
+          "alone_pixels": 728,
+          "visible_pixels": 728,
+          "fraction": 1.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "trail-leg-l-v3",
+      "sha256": "2b9eba6e7807d95db9d527a95365a341ed2a6a696cd47668380fc3dde1570188",
+      "best_visible_fraction": 0.9596774193548387,
+      "views": [
+        {
+          "view": 0,
+          "alone_pixels": 904,
+          "visible_pixels": 867,
+          "fraction": 0.959070796460177
+        },
+        {
+          "view": 1,
+          "alone_pixels": 868,
+          "visible_pixels": 833,
+          "fraction": 0.9596774193548387
+        },
+        {
+          "view": 2,
+          "alone_pixels": 932,
+          "visible_pixels": 880,
+          "fraction": 0.944206008583691
+        },
+        {
+          "view": 3,
+          "alone_pixels": 926,
+          "visible_pixels": 789,
+          "fraction": 0.8520518358531317
+        },
+        {
+          "view": 4,
+          "alone_pixels": 906,
+          "visible_pixels": 867,
+          "fraction": 0.956953642384106
+        },
+        {
+          "view": 5,
+          "alone_pixels": 888,
+          "visible_pixels": 657,
+          "fraction": 0.7398648648648649
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "anchor-leg-r-v3",
+      "sha256": "4261ff6b274713dbd3894568122576f2b4ef95d5c98b23051a19a0cfd1d21c4e",
+      "best_visible_fraction": 0.9625390218522373,
+      "views": [
+        {
+          "view": 0,
+          "alone_pixels": 961,
+          "visible_pixels": 925,
+          "fraction": 0.9625390218522373
+        },
+        {
+          "view": 1,
+          "alone_pixels": 926,
+          "visible_pixels": 889,
+          "fraction": 0.9600431965442765
+        },
+        {
+          "view": 2,
+          "alone_pixels": 959,
+          "visible_pixels": 811,
+          "fraction": 0.8456725755995829
+        },
+        {
+          "view": 3,
+          "alone_pixels": 974,
+          "visible_pixels": 927,
+          "fraction": 0.9517453798767967
+        },
+        {
+          "view": 4,
+          "alone_pixels": 917,
+          "visible_pixels": 668,
+          "fraction": 0.7284623773173392
+        },
+        {
+          "view": 5,
+          "alone_pixels": 921,
+          "visible_pixels": 872,
+          "fraction": 0.9467969598262758
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "synthetic_hidden_control": false,
+  "replaced_regions_hidden": true,
+  "scope": "Six matched source/occluder masks; a visibility guard, not a beauty, clearance or all-pose penetration certificate"
+}

@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "target_character_sha256": "47bcd4a8d9965584d8fca38399a2e680b6277522061c5dce7f11743b991757f0",
+  "source_sha256": "d97dcea292de5a252162c3755e2f7ac8659aeb75cfe9fa548f7599963a40a9bc",
+  "calls": [
+    {
+      "label": "salvage-arm-l-v3/upper",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 32260,
+        "elapsed_seconds": 0.01052730000083102
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "salvage-arm-l-v3/lower",
+      "sections": [
+        [
+          0,
+          0.055,
+          0.055,
+          0,
+          0
+        ],
+        [
+          0.22,
+          0.15,
+          0.13,
+          0,
+          0
+        ],
+        [
+          0.58,
+          0.235,
+          0.18,
+          0.025,
+          -0.02
+        ],
+        [
+          0.82,
+          0.22,
+          0.17,
+          0.045,
+          -0.01
+        ],
+        [
+          1,
+          0.07,
+          0.07,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5c86e33d838060201d7f55a7b560d7ab995b9723dece74ebc026bb36d6d6d282",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 32116,
+        "elapsed_seconds": 0.010223400000541005
+      },
+      "mesh_sha256": "bae7ae5393e453dc269814ba982c8735b426944a4a9a5bafcf77680c8254880a",
+      "polish_max_movement_normalized": 0.021118629856565263
+    },
+    {
+      "label": "salvage-arm-l-v3/palm",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 32640,
+        "elapsed_seconds": 0.009957799997209804
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "salvage-arm-l-v3/finger-1",
+      "sections": [
+        [
+          0,
+          0.06,
+          0.09,
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.095,
+          0.085,
+          -0.12,
+          0
+        ],
+        [
+          0.58,
+          0.085,
+          0.075,
+          -0.19,
+          0
+        ],
+        [
+          0.86,
+          0.06,
+          0.06,
+          -0.1,
+          0
+        ],
+        [
+          1,
+          0.015,
+          0.025,
+          0.06,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5abe73969c8ede6febadc199c373420563de8605c816f3e1d970e8d4661073bb",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 27336,
+        "elapsed_seconds": 0.010560899998381501
+      },
+      "mesh_sha256": "7fa382c03623bfe8f1226a7603c6c274a5b0fd512dc02bfc734c8ae83cbb4e76",
+      "polish_max_movement_normalized": 0.020257003161476817
+    },
+    {
+      "label": "salvage-arm-l-v3/finger1",
+      "sections": [
+        [
+          0,
+          0.06,
+          0.09,
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.095,
+          0.085,
+          0.12,
+          0
+        ],
+        [
+          0.58,
+          0.085,
+          0.075,
+          0.19,
+          0
+        ],
+        [
+          0.86,
+          0.06,
+          0.06,
+          0.1,
+          0
+        ],
+        [
+          1,
+          0.015,
+          0.025,
+          -0.06,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "d5d0170b965ea457b7b60976bc7d4f1f3c8319a05243f770c4545d4ab2259909",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 34948,
+        "elapsed_seconds": 0.009607500000129221
+      },
+      "mesh_sha256": "3af45134870f0f2c0715b59c7dc6f1fdd680b5277620e7a54d39a11b893a86c8",
+      "polish_max_movement_normalized": 0.02025701956491338
+    },
+    {
+      "label": "impact-arm-r-v3/upper",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 33940,
+        "elapsed_seconds": 0.011444300002040109
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "impact-arm-r-v3/lower",
+      "sections": [
+        [
+          0,
+          0.055,
+          0.055,
+          0,
+          0
+        ],
+        [
+          0.22,
+          0.15,
+          0.13,
+          0,
+          0
+        ],
+        [
+          0.58,
+          0.235,
+          0.18,
+          0.025,
+          -0.02
+        ],
+        [
+          0.82,
+          0.22,
+          0.17,
+          0.045,
+          -0.01
+        ],
+        [
+          1,
+          0.07,
+          0.07,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5c86e33d838060201d7f55a7b560d7ab995b9723dece74ebc026bb36d6d6d282",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 31412,
+        "elapsed_seconds": 0.009383700002217665
+      },
+      "mesh_sha256": "bae7ae5393e453dc269814ba982c8735b426944a4a9a5bafcf77680c8254880a",
+      "polish_max_movement_normalized": 0.021118629856565263
+    },
+    {
+      "label": "impact-arm-r-v3/palm",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 7812,
+        "elapsed_seconds": 0.010737399999925401
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "impact-arm-r-v3/drum",
+      "sections": [
+        [
+          0,
+          0.12,
+          0.17,
+          0,
+          0
+        ],
+        [
+          0.12,
+          0.27,
+          0.34,
+          0,
+          0
+        ],
+        [
+          0.28,
+          0.29,
+          0.35,
+          0,
+          0
+        ],
+        [
+          0.72,
+          0.29,
+          0.35,
+          0,
+          0
+        ],
+        [
+          0.88,
+          0.27,
+          0.34,
+          0,
+          0
+        ],
+        [
+          1,
+          0.12,
+          0.17,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5c60933004efc739b4ec468cf842580401b540c138ed3336b6b3e51ffe17563a",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 34996,
+        "elapsed_seconds": 0.01228619999892544
+      },
+      "mesh_sha256": "a21cf74b88531cfc22d7af1f0770dbccea7d93013cc99569d756545383495ebb",
+      "polish_max_movement_normalized": 0.029570955435785702
+    },
+    {
+      "label": "trail-leg-l-v3/upper",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 34024,
+        "elapsed_seconds": 0.011544299999513896
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "trail-leg-l-v3/lower",
+      "sections": [
+        [
+          0,
+          0.055,
+          0.055,
+          0,
+          0
+        ],
+        [
+          0.22,
+          0.15,
+          0.13,
+          0,
+          0
+        ],
+        [
+          0.58,
+          0.235,
+          0.18,
+          0.025,
+          -0.02
+        ],
+        [
+          0.82,
+          0.22,
+          0.17,
+          0.045,
+          -0.01
+        ],
+        [
+          1,
+          0.07,
+          0.07,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5c86e33d838060201d7f55a7b560d7ab995b9723dece74ebc026bb36d6d6d282",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 34856,
+        "elapsed_seconds": 0.010749100001703482
+      },
+      "mesh_sha256": "bae7ae5393e453dc269814ba982c8735b426944a4a9a5bafcf77680c8254880a",
+      "polish_max_movement_normalized": 0.021118629856565263
+    },
+    {
+      "label": "trail-leg-l-v3/boot",
+      "sections": [
+        [
+          0,
+          0.08,
+          0.08,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.22,
+          0,
+          -0.1
+        ],
+        [
+          0.45,
+          0.25,
+          0.23,
+          0,
+          -0.16
+        ],
+        [
+          0.72,
+          0.29,
+          0.18,
+          0.02,
+          -0.16
+        ],
+        [
+          1,
+          0.035,
+          0.04,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5771dcd6e1b4e216ac19c91cc243792303866cc3610aba14d7f213adc9e6a933",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 13604,
+        "elapsed_seconds": 0.012744499999826076
+      },
+      "mesh_sha256": "56791cacc4e8d99258b2093a6eb264169edb496ba87fb13355b03eec548545d2",
+      "polish_max_movement_normalized": 0.02536306162103942
+    },
+    {
+      "label": "trail-leg-l-v3/sole",
+      "sections": [
+        [
+          0,
+          0.025,
+          0.02,
+          0,
+          0
+        ],
+        [
+          0.15,
+          0.16,
+          0.035,
+          0,
+          0
+        ],
+        [
+          0.55,
+          0.25,
+          0.035,
+          0,
+          0
+        ],
+        [
+          0.85,
+          0.23,
+          0.035,
+          0,
+          0
+        ],
+        [
+          1,
+          0.025,
+          0.02,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "092e0b2947610ba624557e9eaa51db75176e179b2e9c1c4fcfd5426d45fd1805",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 13736,
+        "elapsed_seconds": 0.009130500002356712
+      },
+      "mesh_sha256": "35977861807bf23e019ce9df4a0ec6b1f6a2200cd11bc87b6be0246a5a0d1582",
+      "polish_max_movement_normalized": 0.05153772392096455
+    },
+    {
+      "label": "anchor-leg-r-v3/upper",
+      "sections": [
+        [
+          0,
+          0.045,
+          0.045,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.16,
+          -0.025,
+          0
+        ],
+        [
+          0.48,
+          0.235,
+          0.19,
+          0.015,
+          0.015
+        ],
+        [
+          0.78,
+          0.16,
+          0.14,
+          0.025,
+          0
+        ],
+        [
+          1,
+          0.055,
+          0.055,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "498df99f9a3ce4234e5199cfc2dfdf7ca4dd73ec8253cafbba127553a72ca119",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 23732,
+        "elapsed_seconds": 0.010707800000091083
+      },
+      "mesh_sha256": "21fcf324f402b1fb61bc2237a7b036aa290b1196ce14418056ccdc69bc7d4e93",
+      "polish_max_movement_normalized": 0.02359021743207204
+    },
+    {
+      "label": "anchor-leg-r-v3/lower",
+      "sections": [
+        [
+          0,
+          0.055,
+          0.055,
+          0,
+          0
+        ],
+        [
+          0.22,
+          0.15,
+          0.13,
+          0,
+          0
+        ],
+        [
+          0.58,
+          0.235,
+          0.18,
+          0.025,
+          -0.02
+        ],
+        [
+          0.82,
+          0.22,
+          0.17,
+          0.045,
+          -0.01
+        ],
+        [
+          1,
+          0.07,
+          0.07,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "5c86e33d838060201d7f55a7b560d7ab995b9723dece74ebc026bb36d6d6d282",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 16660,
+        "elapsed_seconds": 0.011688000002322951
+      },
+      "mesh_sha256": "bae7ae5393e453dc269814ba982c8735b426944a4a9a5bafcf77680c8254880a",
+      "polish_max_movement_normalized": 0.021118629856565263
+    },
+    {
+      "label": "anchor-leg-r-v3/boot",
+      "sections": [
+        [
+          0,
+          0.08,
+          0.08,
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.2,
+          0.22,
+          0,
+          -0.1
+        ],
+        [
+          0.45,
+          0.3,
+          0.23,
+          0,
+          -0.16
+        ],
+        [
+          0.72,
+          0.35,
+          0.18,
+          0.02,
+          -0.16
+        ],
+        [
+          1,
+          0.035,
+          0.04,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "6de1aefa96d55ada19e7140f14f5259709c77836aa6f7691b3f5a9cec9c988ba",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 34236,
+        "elapsed_seconds": 0.011290899998130044
+      },
+      "mesh_sha256": "aa95f9feb84e3f0accb481d9c51984700527b6da9380db9c8fdcdc92891adc06",
+      "polish_max_movement_normalized": 0.025363955672948885
+    },
+    {
+      "label": "anchor-leg-r-v3/sole",
+      "sections": [
+        [
+          0,
+          0.025,
+          0.02,
+          0,
+          0
+        ],
+        [
+          0.15,
+          0.16,
+          0.035,
+          0,
+          0
+        ],
+        [
+          0.55,
+          0.29,
+          0.035,
+          0,
+          0
+        ],
+        [
+          0.85,
+          0.28,
+          0.035,
+          0,
+          0
+        ],
+        [
+          1,
+          0.025,
+          0.02,
+          0,
+          0
+        ]
+      ],
+      "resolution": 24,
+      "action": "geometry.mesh",
+      "finishing": "bounded-taubin-and-authored-contour-fit-v1",
+      "provenance": {
+        "native_abi": 1,
+        "native_library_sha256": "e0091dff329a6c7c093194af7c69d07b3dfd9fd51f5210bed0081d7cd1980fdd",
+        "source_volume_sha256": "7fc497e967b50046c6bd1c978b8efa9de6ea9ce7d030edda6b2fe48fe20ac1d5",
+        "mesh_mode": "surface-nets",
+        "isolation": "subprocess",
+        "worker_pid": 32348,
+        "elapsed_seconds": 0.00979130000268924
+      },
+      "mesh_sha256": "d791535d55198f5e20178eabb7375c002f878f5518a751d772a32ef86d0d02b7",
+      "polish_max_movement_normalized": 0.06206020349159076
+    }
+  ],
+  "current_source_mode": "engine-generated",
+  "trusted_native_build": {
+    "workflow_run": 49851320130,
+    "head_sha": "c080040e30afdbc296d416904de6b11ed2564596",
+    "native_source_tree": "337a24dbc84e74ef9734ea9a14f604dddb8f543b",
+    "artifact": "native-windows",
+    "all_native_mesh_hashes_replayed_equal": true
+  }
+}

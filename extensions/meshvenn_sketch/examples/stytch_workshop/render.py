@@ -11,6 +11,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--pack',type=Path,required=True)
 parser.add_argument('--resolution',type=int,default=800)
 parser.add_argument('--samples',type=int,default=48)
+parser.add_argument('--only-turnaround',action='store_true')
 args=parser.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=args.pack.resolve()
 bpy.ops.wm.open_mainfile(filepath=str(folder/'source.blend'),use_scripts=False)
 scene=bpy.context.scene;source=bpy.data.objects['MeshvennScan'];rig=source.find_armature()
@@ -64,6 +65,17 @@ def render(name,category,back=False):
     scene.render.filepath=str(output/(name+'.png'));bpy.ops.render.render(write_still=True)
 
 
+def turnaround():
+    loadout('complete')
+    for name,location in (('front',(0,-6,1.3)),('side',(6,0,1.3)),('back',(0,6,1.3))):
+        camera.location=location;camera.rotation_euler=(Vector((0,0,1.0))-camera.location).to_track_quat('-Z','Y').to_euler()
+        scene.render.filepath=str(output/(name+'.png'));bpy.ops.render.render(write_still=True)
+
+
+if args.only_turnaround:
+    if manifest['pack_id']!='stytch-body-v3':raise ValueError('Turnaround-only is a V3 review operation')
+    turnaround();print('V3 TURNAROUND PASS');raise SystemExit(0)
+
 if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3'):
     for definition in manifest['modules']:render(definition['id'],definition['id'])
     for obj,definition in modules.items():
@@ -79,6 +91,7 @@ if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3
         floor.location.z=minimum.z-.01
         scene.render.filepath=str(output/(definition['id']+'-detail.png'));bpy.ops.render.render(write_still=True)
     camera_data.ortho_scale=2.75;floor.location.z=ground
+if manifest['pack_id']=='stytch-body-v3':turnaround()
 if manifest['pack_id'] in ('stytch-body-v1','stytch-body-v3'):render('native','native')
 render('equipment','equipment');render('replacements','replacement');render('accessories','accessory')
 render('accessories-back','accessory',back=True);render('complete','complete')
@@ -86,4 +99,4 @@ for current in rigs:
     for name,angle in (('forearm.L',.95),('forearm.R',-.7),('thigh.R',-.45),('shin.R',1.15)):
         bone=current.pose.bones[name];bone.rotation_mode='XYZ';bone.rotation_euler.x=angle
 bpy.context.view_layer.update();render('articulated','complete')
-print('WORKSHOP RENDER PASS:',len(manifest['modules'])*2+6+int(manifest['pack_id'] in ('stytch-body-v1','stytch-body-v3')) if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3') else 6,'reimported module/loadout views, including articulation.')
+print('WORKSHOP RENDER PASS:',len(manifest['modules'])*2+6+int(manifest['pack_id'] in ('stytch-body-v1','stytch-body-v3'))+3*int(manifest['pack_id']=='stytch-body-v3') if manifest['pack_id'] in ('stytch-gameplay-v1','stytch-body-v1','stytch-body-v3') else 6,'reimported module/loadout views, including articulation.')

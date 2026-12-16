@@ -172,6 +172,19 @@ def verify(root):
         "Limb triangle budget exceeded",
     )
     if body3:
+        from body_v3_catalog import SOURCE_SHA
+
+        require(
+            pack["target"]["source_sha256"] == SOURCE_SHA, "Foreign latest dummy source"
+        )
+        require(
+            pack["target"]["region_nodes"]
+            == {
+                r: "Cloth_" + r.replace("-", "_")
+                for r in ("body-core", "left-arm", "right-arm", "left-leg", "right-leg")
+            },
+            "Changed latest dummy region identities",
+        )
         generation = json.loads(checked_file(root, pack["engine_generation"]))
         require(
             generation["source_sha256"] == pack["editable_source"]["sha256"]

@@ -108,6 +108,9 @@ def build(pack, output, *, with_starter=False, revision=None):
     )
     expected_media.add("previews/index.html")
     if body3:
+        expected_media.update(
+            "previews/" + v + ".png" for v in ("front", "side", "back")
+        )
         generation = json.loads(files["engine-generation.json"])
         expected_media.update(
             "drawings/" + c["label"].replace("/", "--") + ".svg"
@@ -143,6 +146,13 @@ def build(pack, output, *, with_starter=False, revision=None):
         for name, data in files.items():
             combined["BodyModules/" + name] = data
         target = ROOT / "example/v2/modular/StytchDummyClothJoints"
+        if (
+            hashlib.sha256((target / "character.glb").read_bytes()).hexdigest()
+            != current["target"]["character_sha256"]
+            or hashlib.sha256((target / "source.blend").read_bytes()).hexdigest()
+            != current["target"]["source_sha256"]
+        ):
+            raise ValueError("Latest starter dummy bytes changed")
         for name in (
             "character.glb",
             "source.blend",
@@ -190,7 +200,7 @@ def build(pack, output, *, with_starter=False, revision=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "--pack", type=Path, default=ROOT / "example/v2/modules/StytchBodyV1"
+        "--pack", type=Path, default=ROOT / "example/v2/modules/StytchBodyV3"
     )
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--with-starter", action="store_true")

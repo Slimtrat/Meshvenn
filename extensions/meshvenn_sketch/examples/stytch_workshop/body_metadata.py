@@ -135,6 +135,27 @@ def finalize(folder, revision):
             )
             + "</div></html>"
         )
+    if body3:
+        page = page.replace(
+            "<h2>Les quatre pieces</h2>",
+            '<h2>Quatre angles</h2><div class="cards">'
+            + "".join(
+                '<figure><img src="'
+                + name
+                + '.png" alt="'
+                + label
+                + '"><figcaption>'
+                + label
+                + "</figcaption></figure>"
+                for name, label in (
+                    ("front", "Face"),
+                    ("side", "Profil"),
+                    ("back", "Dos"),
+                    ("complete", "Trois-quarts"),
+                )
+            )
+            + "</div><h2>Les quatre pieces</h2>",
+        )
     (folder / "previews/index.html").write_text(page, encoding="utf-8", newline="\n")
     save(
         "preview-files.json",
