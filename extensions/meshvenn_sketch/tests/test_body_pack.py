@@ -33,6 +33,17 @@ class BodyPackTests(unittest.TestCase):
         change(doc)
         path.write_text(json.dumps(doc), encoding="utf-8")
 
+    def test_prepare_without_an_untracked_empty_rigid_folder(self):
+        from prepare_workshop_godot import prepare
+
+        folder = self.copied()
+        rigid = folder / "attachments"
+        if rigid.exists():
+            rigid.rmdir()
+        project = prepare(folder, folder.parent / "project")
+        self.assertTrue((project / "attachments").is_dir())
+        self.assertTrue((project / "godot_body_assembly.gd").is_file())
+
     def test_exact_four_whole_regions(self):
         p = verify(PACK)
         self.assertEqual(
