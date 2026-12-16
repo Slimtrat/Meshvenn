@@ -1,0 +1,90 @@
+{
+  "contract": "meshvenn.patchwork.runtime",
+  "version": 1,
+  "pack_id": "stytch-patchwork-runtime-v1",
+  "base_manifest": {
+    "file": "manifest.json",
+    "sha256": "b25232901dd6d317f2c755b049397ed0451507f6f224c15f9ac07d5b41996dba"
+  },
+  "base": {
+    "file": "character.glb",
+    "sha256": "725100edc88a1b63276595e6e3f0b407b965deeff3d42ce111cf6a828a337c52"
+  },
+  "catalog": {
+    "file": "torso/catalog.json",
+    "sha256": "cf8f61597bc838ea896abe8d86d0732564fb1e2299bea4fa1d0b094ab8e0e377"
+  },
+  "vectors": {
+    "file": "torso/vectors.json",
+    "sha256": "1d082147fdf406a58969cb929b0f4cd9ff75b61095f4bb1a882386d61c86fbad"
+  },
+  "applicator": {
+    "file": "helpers/patchwork_torso_runtime.gd",
+    "sha256": "0503a71e6756c7aa56ee13e5538726a6c8deb90ff4ab4a689ed82657b2ca02cb"
+  },
+  "uv2_contract": {
+    "layout_id": "meshvenn-torso-front-serial-v1",
+    "region_id": "body-core",
+    "node_name": "Cloth_body_core",
+    "semantic": "TEXCOORD_1",
+    "coordinate_space": "glTF-skinned-world-rest",
+    "torso_node": "Cloth_body_core",
+    "spine_x_m": 0.005942434072494507,
+    "front_normal_z_min": 0.25,
+    "normalization": "inherit-once",
+    "center_x_m": 0.005942434072494507,
+    "center_y_m": 1.245,
+    "width_m": 0.16,
+    "height_m": 0.054,
+    "front_face_normal_z_min": 0.25,
+    "v_origin": "top",
+    "outside_uv": [
+      2.0,
+      2.0
+    ],
+    "masking": "whole-triangle-face-normal; duplicated only UV2 mask seam vertices",
+    "primitives": [
+      {
+        "primitive": 0,
+        "uv2_accessor": 42,
+        "source_vertices": 3541,
+        "runtime_vertices": 3665
+      }
+    ],
+    "front_triangles": 2216,
+    "masked_triangles": 3514,
+    "source_vertices": 3541,
+    "runtime_vertices": 3665,
+    "seam_vertex_increase": 124,
+    "chest_coverage_samples": 45,
+    "chest_coverage_grid": [
+      9,
+      5
+    ],
+    "badge_text": null,
+    "runtime_badge_required": true,
+    "vertex_identity_preserved": false,
+    "original_bin_prefix_preserved": true,
+    "triangle_corner_attributes_bit_exact": true
+  },
+  "module_dependency": {
+    "pack_id": "stytch-patchwork-library-v1",
+    "pack_manifest_sha256": "d2b14cec6fe7015a5c37af5182b1447329b72aa2ea593527b0b0482956d5e14f",
+    "included": false,
+    "required_only_for_equipped_modules": true
+  },
+  "state_semantics": {
+    "body_selection": "typed-body-seed-only-sha256-v1",
+    "generation_number": "caller-owned-positive-integer-badge-only",
+    "death": "caller-increments-number; same-body-seed-retains-material-and-tiling",
+    "abandon": "caller-selects-new-body-seed-and-resets-number-to-one",
+    "persistence_owner": "consumer",
+    "relics_owner": "consumer",
+    "global_counter": false,
+    "gameplay_bonus": null
+  },
+  "consumer_admission": false,
+  "consumer_default": false,
+  "verification_status": "unknown",
+  "gameplay_bonus": null
+}
